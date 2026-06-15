@@ -7,31 +7,64 @@ class ChatRequest(BaseModel):
     session_id: Optional[str] = None
     execute: bool = True
     explain: bool = False
+    schema_name: Optional[str] = None
+    debug: bool = False
+
+class FastAPIChatRouter:
+    def __init__(self, bot_instance):
+        self.bot = bot_instance
+        self.router = APIRouter(prefix="/nql", tags=["NQL"])
+        self._setup_routes()
+
+    def _setup_routes(self):
+        @self.router.post("/chat")
+        async def chat(request: ChatRequest):
+            try:
+                response = self.bot.ask(
+                    question=request.question,
+                    session_id=request.session_id,
+                    execute=request.execute,
+                    explain=request.explain,
+                    schema=request.schema_name,
+                    debug=request.debug
+                )
+                return response.model_dump()
+            except Exception as e:
+                raise HTTPException(status_code=500, detail=str(e))
+
+        @self.router.post("/sql")
+        async def get_sql(request: ChatRequest):
+            # Export mode
+            try:
+                response = self.bot.ask(
+                    question=request.question,
+                    session_id=request.session_id,
+                    execute=False,
+                    explain=request.explain,
+                    schema=request.schema_name
+                )
+                return {"sql": response.sql}
+            except Exception as e:
+                raise HTTPException(status_code=500, detail=str(e))
+
+        @self.router.get("/schema")
+        async def schema_report(schema_name: Optional[str] = None):
+            try:
+                return self.bot.schema_report(schema=schema_name)
+            except Exception as e:
+                raise HTTPException(status_code=500, detail=str(e))
+
+        @self.router.get("/health")
+        async def health():
+            return {"status": "healthy", "version": "2.0.0"}
+
+        @self.router.get("/report")
+        async def full_report():
+            # Diagnostic report
+            return {
+                "bot_config": self.bot.config.model_dump(),
+                "schemas": list(self.bot._schema_instances.keys())
+            }
 
 def get_nql_router(bot_instance) -> APIRouter:
-    """
-    Creates a FastAPI router for an NQL bot instance.
-    """
-    router = APIRouter(prefix="/nql", tags=["NQL"])
-
-    @router.post("/chat")
-    async def chat(request: ChatRequest):
-        try:
-            response = bot_instance.ask(
-                question=request.question,
-                session_id=request.session_id,
-                execute=request.execute,
-                explain=request.explain
-            )
-            return response.model_dump()
-        except Exception as e:
-            raise HTTPException(status_code=500, detail=str(e))
-
-    @router.get("/schema")
-    async def schema_report():
-        try:
-            return bot_instance.get_schema_report()
-        except Exception as e:
-            raise HTTPException(status_code=500, detail=str(e))
-
-    return router
+    return FastAPIChatRouter(bot_instance).router

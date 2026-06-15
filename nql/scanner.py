@@ -4,34 +4,14 @@ from typing import Optional, List, Dict
 import re
 import hashlib
 
-# Simple lightweight synonym generator
-SYNONYMS: Dict[str, List[str]] = {
-    "student": ["students", "pupil", "learner"],
-    "course": ["courses", "class", "subject"],
-    "enrollment": ["enrollments", "registration", "joined"],
-    "fee": ["fees", "payment", "pending fee", "balance"],
-    "amount": ["total", "value", "cost"],
-    "name": ["title", "label"],
-    "gender": ["sex", "boy", "girl", "male", "female"],
-    "marks": ["score", "grade", "result"]
-}
-
 def generate_aliases(name: str) -> List[str]:
     aliases = []
     # Split by underscore or camel case
     words = re.split(r'_|(?=[A-Z])', name)
     clean_name = " ".join([w.lower() for w in words if w]).strip()
-    aliases.append(clean_name)
-    
-    # Check for synonyms
-    for word in words:
-        w_low = word.lower()
-        if w_low in SYNONYMS:
-            aliases.extend(SYNONYMS[w_low])
+    if clean_name:
+        aliases.append(clean_name)
             
-    if name.lower() in SYNONYMS:
-        aliases.extend(SYNONYMS[name.lower()])
-        
     return list(set(aliases))
 
 class SchemaScanner:
@@ -39,32 +19,67 @@ class SchemaScanner:
         self.connection_url = connection_url
         self.engine = create_engine(connection_url)
 
-    def get_schema_hash(self) -> str:
-        """Generates a stable hash of the current database structure."""
+    def _get_dialect_schema(self, schema_name: Optional[str]) -> Optional[str]:
+        """Handles dialect-specific schema naming (e.g. SQLite doesn't use 'public')."""
+        if self.engine.dialect.name == "sqlite" and schema_name == "public":
+            return None
+        return schema_name
+
+    def get_schema_hash(self, schema_name: Optional[str] = None) -> str:
+        """Generates a stable hash of the specified database schema."""
         inspector = inspect(self.engine)
         fingerprint = []
-        for table_name in sorted(inspector.get_table_names()):
+        
+        target_schema = self._get_dialect_schema(schema_name)
+        
+        # Sort for stable hashing
+        table_names = sorted(inspector.get_table_names(schema=target_schema))
+        for table_name in table_names:
             fingerprint.append(f"t:{table_name}")
-            for col in sorted(inspector.get_columns(table_name), key=lambda x: x['name']):
+            columns = sorted(inspector.get_columns(table_name, schema=target_schema), key=lambda x: x['name'])
+            for col in columns:
                 fingerprint.append(f"c:{col['name']}:{col['type']}")
         
         return hashlib.sha256(",".join(fingerprint).encode()).hexdigest()
 
-    def scan(self) -> DatabaseSchema:
+    def build_context_string(self, schema: DatabaseSchema) -> str:
+        """Generates a rich, human-readable summary of the schema for the intent planner."""
+        lines = [f"DATABASE: {self.engine.url.database or 'Connected DB'}", f"TABLES: {len(schema.tables)}", ""]
+        
+        for table in schema.tables:
+            lines.append(f"\nTABLE: {table.name}")
+            for col in table.columns:
+                pk = " [PK]" if col.primary_key else ""
+                fk = f" → {col.foreign_key}" if col.foreign_key else ""
+                lines.append(f"  - {col.name}: {col.type}{pk}{fk}")
+                
+        return "\n".join(lines)
+
+    def list_schemas(self) -> List[str]:
+        """Lists all available schemas in the database."""
+        inspector = inspect(self.engine)
+        return inspector.get_schema_names()
+
+    def scan(self, schema_name: Optional[str] = None) -> DatabaseSchema:
+        """Introspects the specified schema."""
         inspector = inspect(self.engine)
         tables = []
         
-        for table_name in inspector.get_table_names():
+        target_schema = self._get_dialect_schema(schema_name)
+        
+        for table_name in inspector.get_table_names(schema=target_schema):
             columns = []
-            pk_cols = inspector.get_pk_constraint(table_name).get('constrained_columns', [])
-            fks = inspector.get_foreign_keys(table_name)
+            pk_cols = inspector.get_pk_constraint(table_name, schema=target_schema).get('constrained_columns', [])
+            fks = inspector.get_foreign_keys(table_name, schema=target_schema)
             
             fk_map = {}
             for fk in fks:
+                # Store full table.col path
+                ref_schema = fk.get('referred_schema') or target_schema
                 for col_name, ref_col in zip(fk['constrained_columns'], fk['referred_columns']):
-                    fk_map[col_name] = f"{fk['referred_table']}.{ref_col}"
+                    fk_map[col_name] = f"{ref_schema}.{fk['referred_table']}.{ref_col}" if ref_schema else f"{fk['referred_table']}.{ref_col}"
             
-            for col in inspector.get_columns(table_name):
+            for col in inspector.get_columns(table_name, schema=target_schema):
                 columns.append(ColumnSchema(
                     name=col['name'],
                     type=str(col['type']),
@@ -76,7 +91,12 @@ class SchemaScanner:
             tables.append(TableSchema(
                 name=table_name,
                 columns=columns,
-                aliases=generate_aliases(table_name)
+                aliases=generate_aliases(table_name),
+                schema_name=schema_name or "default"
             ))
             
-        return DatabaseSchema(tables=tables)
+        return DatabaseSchema(
+            tables=tables, 
+            schema_name=schema_name or "default", 
+            hash=self.get_schema_hash(schema_name)
+        )

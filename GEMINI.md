@@ -3,62 +3,38 @@
 This document provides essential context for agents and developers working on the `NQL` project.
 
 ## Core Mission
-`NQL` aims to provide a lightweight, high-performance, and privacy-focused Natural Language to SQL engine that runs entirely offline.
+`NQL` is a lightweight, offline-first Python framework that converts natural language into safe, deterministic SQL queries. It is specifically designed to power multi-tenant ERP chatbots using **less than 300MB of RAM**.
 
 **"Ask questions in plain English. Get safe SQL and results."**
 
-### Performance Targets
-- **Model Size:** 20–40 MB (Quantized)
-- **RAM Footprint:** 150–300 MB
-- **Inference Latency:** <100ms on standard CPUs (P50 goal)
-- **Environment:** Low-resource compatible (VPS, Docker, Raspberry Pi)
+## NQL v2.0 Release Candidate 1 (RC1)
 
-## Architectural Philosophy: "ML for Intent, Code for SQL"
-To ensure 100% reliability and zero hallucinations, the project follows a strict separation of concerns:
-1.  **Semantic Matcher (Enhanced):** Uses Alias Mapping, N-Gram matching, and optional Data Profiling to link user terms to schema entities. No embeddings or Vector DBs.
-2.  **ML Intent Planner (Decoupled):** Understands *intent* (Action, presence of Filters/Sort/Limit). Predicted via a quantized MiniLM multi-task encoder.
-3.  **Deterministic Builder:** A rule-based engine that assembles the final SQL string.
-4.  **SQL Validator (Safety Net):** A final security layer that blocks dangerous keywords and validates schema references before execution.
+This milestone addresses critical production gaps for SaaS and Enterprise deployments.
+
+### RC1 Key Achievements
+1.  **🛡️ Tenant-Safe Schema Resolution:** The API no longer accepts raw schema names. `ERPBot.ask()` uses a configurable `schema_resolver` to map `tenant_id` to isolated database schemas.
+2.  **🧠 Semantic Column Resolver:** Intelligent ranking prevents incorrect column selection (e.g., correctly picking `students.name` over `students.father_name` when "names" is requested).
+3.  **🔗 Semantic Join Intelligence:** Path discovery now uses Dijkstra's with semantic weights, prioritizing relationships that align with query tokens.
+4.  **❓ Ambiguity Clarification:** When multiple concepts match equally well, NQL returns a structured `clarification` object to the frontend rather than guessing.
+5.  **📊 Multi-Factor Confidence:** API responses now include a `confidence_details` breakdown (Matcher, Planner, Join) for full transparency.
+6.  **🔄 Versioned Caching:** The metadata cache now includes `model_version` and `plugin_version` to prevent stale fingerprints.
 
 ## System Architecture
 
 ### 1. Backend Components (`nql/`)
-- **Engine (`engine.py`):** Exposes `ERPBot`, the main entry point. Orchestrates the flow. Includes a **Clarification Engine** for low-confidence queries.
-- **Scanner (`scanner.py`):** Introspects database schemas, calculates a schema hash, and automatically generates aliases/synonyms.
-- **Graph (`graph.py`):** Maintains a relationship graph and uses Dijkstra's algorithm for shortest-path Join Discovery.
-- **Matcher (`matcher.py`):** Performs multi-word (N-Gram) semantic matching with fuzzy fallback.
-- **Planner (`ml_planner.py` / `planner.py`):** Combines ML intents with matcher entities. Handles regex-based filters, date resolution, and categorical filters.
-- **Validator (`validator.py`):** Ensures generated SQL is safe and valid.
-- **Confidence Engine (`confidence.py`):** Calculates unified scores using a 0.5/0.3/0.2 weighted formula.
-- **Executor (`executor.py`):** Safely executes SQL via SQLAlchemy, enforcing limits and timeouts.
-- **Memory (`enterprise/memory.py`):** Manages multi-turn conversations and inherited context.
+- **Engine (`engine.py`):** Exposes `ERPBot`. Orchestrates tenant-safe flows and multi-turn merging.
+- **Planner (`ml_planner.py`):** Features the **Semantic Column Resolver** and **Projection Engine**.
+- **Graph (`graph.py`):** Dijkstra-based **Semantic Join Discovery**.
+- **Matcher (`matcher.py`):** N-Gram matching with **Projection Concept detection**.
+- **Memory (`enterprise/memory.py`):** Context-aware SessionManager for ERP drill-downs.
 
-### 2. ML Stack (`nql/ml/`)
-- **Model (v3.1.0):** Based on `all-MiniLM-L6-v2`. Intent-only encoder.
-- **Optimization:** Quantized to `qint8` and traced via TorchScript.
+## Roadmap to Stable v2.0
 
-## Development Workflows
-
-### Environment Setup
-- Python: `pip install -e .`
-- JS: `cd frontend && npm install`
-
-### Training & Benchmarking
-- **Retrain:** `python -m nql.ml.train`
-- **Benchmark:** `python benchmark.py` (Crucial for validating accuracy and latency claims)
-
-### Running Tests
-```bash
-pytest
-```
-
-## Roadmap & Priorities
-
-1.  **Phase 4: Rigorous Benchmarking:** Expand the dataset of 500+ queries in `benchmarks/` to measure SQL correctness, result accuracy, and P95 latency.
-2.  **Phase 5: ERP Validation:** Test specifically against complex ERP schemas via plugins (`SchoolERP`, `HRMS`, `Inventory`).
-3.  **Phase 6: Advanced Clarification:** Refine interactive ambiguity-resolution workflows in the frontend based on the API's structured output.
+1.  **Large Scale Benchmarking:** Execute `benchmarks/large_scale_gen.py` and validate against 1000+ queries.
+2.  **Multi-Database Certification:** Confirm parity across PostgreSQL, MySQL, and SQL Server.
+3.  **Plugin Expansion:** Add 1000+ synonyms to the official ERP packs.
 
 ## Conventions
-- **Naming:** Follow PEP 8 for Python. Use `nql` for package naming.
-- **Safety:** Never execute raw SQL without passing through the `Executor`, `Scanner`, and `Validator` layers.
-- **Simplicity:** Prefer deterministic code over ML for logic. Keep RAM < 300MB. DO NOT introduce heavy agent workflows or LLM SQL generation.
+- **Safety First:** Never trust user input for schema names. Always use the `resolver`.
+- **Deterministic Logic:** Prefer the rule-based Column Resolver over ML guessing for sensitive projections.
+- **Resource Discipline:** Keep MiniLM quantized and RAM < 300MB.

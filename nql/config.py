@@ -1,25 +1,40 @@
 from pydantic import BaseModel, Field
-from typing import Optional
+from typing import Optional, Callable, Any, Dict
 
 class Config(BaseModel):
-    """Configuration for the nql engine."""
+    """Configuration for the NQL engine."""
     default_limit: int = 100
     max_limit: int = 1000
+    query_timeout: int = 5
+    max_rows_per_query: int = 1000
     
     # Confidence Tiers
     confidence_auto: float = 0.85
     confidence_confirm: float = 0.65
     confidence_clarify: float = 0.45
     
-    # Safety
-    query_timeout: int = 5
-    max_rows_per_query: int = 1000
+    # Multi-Schema & Multi-Tenancy (Phase 1 RC)
+    # SaaS Template Architecture
+    public_schema: str = "public"
+    tenant_template_schema: Optional[str] = None
+    
+    # Never accept arbitrary schema names from users. 
+    schema_resolver: Optional[Callable[[str], str]] = None
     
     # Features
     enable_profiler: bool = False
     enable_cache: bool = True
-    cache_path: str = "schema_cache.json"
+    enable_memory: bool = True
+    enable_explain: bool = True
+    enable_logging: bool = True
+    
+    # Versions (Phase 9 RC)
+    model_version: str = "3.1.0"
+    plugin_version: str = "1.0.0"
+    
+    # Paths
+    cache_dir: str = "cache"
     log_path: str = "query_logs.jsonl"
     
     # Context
-    max_session_history: int = 5
+    max_session_history: int = 10

@@ -1,0 +1,82 @@
+{
+  "hash": "3.1.0:1.0.0:c44a0f1c76842b08a4135b1a318a205b97cffc76e312def06702400dbcf3247e",
+  "schema_name": "public",
+  "data": {
+    "tables": [
+      {
+        "name": "courses",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "id"
+            ]
+          },
+          {
+            "name": "title",
+            "type": "VARCHAR",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "title"
+            ]
+          },
+          {
+            "name": "student_id",
+            "type": "INTEGER",
+            "primary_key": false,
+            "foreign_key": "students.id",
+            "aliases": [
+              "student id"
+            ]
+          }
+        ],
+        "aliases": [
+          "courses"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "students",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "id"
+            ]
+          },
+          {
+            "name": "name",
+            "type": "VARCHAR",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "name"
+            ]
+          },
+          {
+            "name": "marks",
+            "type": "INTEGER",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "marks"
+            ]
+          }
+        ],
+        "aliases": [
+          "students"
+        ],
+        "schema_name": "public"
+      }
+    ],
+    "schema_name": "public",
+    "hash": "3.1.0:1.0.0:c44a0f1c76842b08a4135b1a318a205b97cffc76e312def06702400dbcf3247e"
+  }
+}

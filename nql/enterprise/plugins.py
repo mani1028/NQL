@@ -1,31 +1,23 @@
-from typing import Callable, List, Dict, Any
+from typing import List, Any
+from nql.plugins import NQLPlugin, SchoolERPPlugin, HRMSPlugin, InventoryPlugin, HospitalPlugin
 
 class PluginRegistry:
-    """Enterprise plugin architecture for custom business logic."""
     def __init__(self):
-        self.matchers: List[Callable] = []
-        self.validators: List[Callable] = []
-        self.planners: List[Callable] = []
+        self.matchers = []
+        self.validators = []
 
-    def register_matcher(self, func: Callable):
-        self.matchers.append(func)
-        return func
+    def register_matcher(self, plugin):
+        self.matchers.append(plugin)
 
-    def register_validator(self, func: Callable):
-        self.validators.append(func)
-        return func
-
-    def register_planner_hook(self, func: Callable):
-        self.planners.append(func)
-        return func
+    def register_validator(self, validator_func):
+        self.validators.append(validator_func)
 
     def run_validators(self, sql: str, plan: Any) -> List[str]:
         errors = []
         for v in self.validators:
-            err = v(sql, plan)
-            if err:
-                errors.append(err)
+            res = v(sql, plan)
+            if res:
+                errors.extend(res)
         return errors
 
-# Global instance for the platform
 registry = PluginRegistry()

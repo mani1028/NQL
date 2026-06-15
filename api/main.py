@@ -1,11 +1,11 @@
 from fastapi import FastAPI, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from nql import ChatSQL, ChatResponse
+from nql import ERPBot, ChatResponse
 from typing import Optional, List, Dict, Any
 import os
 
-app = FastAPI(title="nql API")
+app = FastAPI(title="NQL API")
 
 app.add_middleware(
     CORSMiddleware,
@@ -17,7 +17,7 @@ app.add_middleware(
 
 # Global store for the engine instance
 # In a real production app, you might use a more robust session/storage mechanism
-engines: Dict[str, ChatSQL] = {}
+engines: Dict[str, ERPBot] = {}
 
 class ConnectRequest(BaseModel):
     connection_url: str
@@ -36,9 +36,10 @@ class FeedbackRequest(BaseModel):
 @app.post("/connect")
 async def connect(req: ConnectRequest):
     try:
-        engine = ChatSQL(req.connection_url)
+        engine = ERPBot(req.connection_url)
         engines[req.connection_url] = engine
-        return {"status": "connected", "schema": engine.schema}
+        report = engine.schema_report()
+        return {"status": "connected", "schema": report}
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
 
@@ -46,7 +47,7 @@ async def connect(req: ConnectRequest):
 async def ask(req: AskRequest):
     if req.connection_url not in engines:
         try:
-            engines[req.connection_url] = ChatSQL(req.connection_url)
+            engines[req.connection_url] = ERPBot(req.connection_url)
         except Exception as e:
             raise HTTPException(status_code=400, detail=f"Failed to connect: {str(e)}")
     
