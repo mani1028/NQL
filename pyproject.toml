@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nql"
-version = "1.0.0"
+version = "1.0.1"
 description = "A lightweight offline Natural Language to SQL engine"
 readme = "README.md"
 requires-python = ">=3.11"

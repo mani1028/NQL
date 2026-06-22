@@ -2,6 +2,14 @@ from pydantic import BaseModel, Field, ConfigDict
 from typing import List, Dict, Any, Optional
 from enum import Enum
 
+
+class QueryIntent(str, Enum):
+    LIST = "list"
+    PROJECTION = "projection"
+    FILTER = "filter"
+    AGGREGATE = "aggregate"
+    COUNT = "count"
+
 class OutputMode(str, Enum):
     AUTO = "auto"
     TABLE = "table"

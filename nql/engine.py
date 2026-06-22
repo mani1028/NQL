@@ -108,7 +108,7 @@ class ERPBot:
         session_id = session_id or str(uuid.uuid4())
         
         
-        
+        public_inst = self._schema_instances.get("public") or next(iter(self._schema_instances.values()))
         active_tenant_schema = None
         if tenant_id and self.config.schema_resolver:
             active_tenant_schema = self.config.schema_resolver(tenant_id)

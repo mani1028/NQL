@@ -1,10 +1,1546 @@
 {
-  "hash": "3.1.0:1.0.0:c44a0f1c76842b08a4135b1a318a205b97cffc76e312def06702400dbcf3247e",
+  "hash": "3.1.0:1.0.0:92612e9a83af28e0d6bbfbbab37e4e6f6da076ceb8e1c6d4c36fd152003bab90",
   "schema_name": "public",
   "data": {
     "tables": [
       {
-        "name": "courses",
+        "name": "schema_bootstrap_log",
+        "columns": [
+          {
+            "name": "schema_name",
+            "type": "VARCHAR(100)",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "full name",
+              "label",
+              "title",
+              "schema name"
+            ]
+          },
+          {
+            "name": "is_complete",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "is complete"
+            ]
+          },
+          {
+            "name": "bootstrapped_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "bootstrapped at"
+            ]
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "updated at"
+            ]
+          }
+        ],
+        "aliases": [
+          "schema bootstrap log"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "directors",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "id"
+            ]
+          },
+          {
+            "name": "school_id",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": "public.schools.school_id",
+            "aliases": [
+              "school id"
+            ]
+          },
+          {
+            "name": "name",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "full name",
+              "name",
+              "label",
+              "title"
+            ]
+          },
+          {
+            "name": "email",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "email"
+            ]
+          },
+          {
+            "name": "password",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "password"
+            ]
+          },
+          {
+            "name": "phone",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "phone"
+            ]
+          },
+          {
+            "name": "is_active",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "is active"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "created at"
+            ]
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "updated at"
+            ]
+          }
+        ],
+        "aliases": [
+          "directors"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "school_payments",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "id"
+            ]
+          },
+          {
+            "name": "school_id",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": "public.schools.school_id",
+            "aliases": [
+              "school id"
+            ]
+          },
+          {
+            "name": "director_id",
+            "type": "INTEGER",
+            "primary_key": false,
+            "foreign_key": "public.directors.id",
+            "aliases": [
+              "director id"
+            ]
+          },
+          {
+            "name": "school_name",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "full name",
+              "title",
+              "label",
+              "school name"
+            ]
+          },
+          {
+            "name": "plan_code",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "plan code"
+            ]
+          },
+          {
+            "name": "plan_name",
+            "type": "VARCHAR(150)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "full name",
+              "label",
+              "title",
+              "plan name"
+            ]
+          },
+          {
+            "name": "billing_cycle",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "billing cycle"
+            ]
+          },
+          {
+            "name": "razorpay_order_id",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "razorpay order id"
+            ]
+          },
+          {
+            "name": "razorpay_payment_id",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "razorpay payment id"
+            ]
+          },
+          {
+            "name": "razorpay_signature",
+            "type": "TEXT",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "razorpay signature"
+            ]
+          },
+          {
+            "name": "amount",
+            "type": "NUMERIC(10, 2)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "total",
+              "cost",
+              "value",
+              "amount"
+            ]
+          },
+          {
+            "name": "payment_method",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "payment method"
+            ]
+          },
+          {
+            "name": "payment_type",
+            "type": "VARCHAR(30)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "payment type"
+            ]
+          },
+          {
+            "name": "status",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "status"
+            ]
+          },
+          {
+            "name": "paid_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "paid at"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "created at"
+            ]
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "updated at"
+            ]
+          },
+          {
+            "name": "headmaster_id",
+            "type": "INTEGER",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "headmaster id"
+            ]
+          },
+          {
+            "name": "subscription_id",
+            "type": "INTEGER",
+            "primary_key": false,
+            "foreign_key": "public.school_subscriptions.id",
+            "aliases": [
+              "subscription id"
+            ]
+          },
+          {
+            "name": "currency",
+            "type": "VARCHAR(10)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "currency"
+            ]
+          },
+          {
+            "name": "payment_status",
+            "type": "VARCHAR(30)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "payment status"
+            ]
+          },
+          {
+            "name": "razorpay_subscription_id",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "razorpay subscription id"
+            ]
+          },
+          {
+            "name": "agent_name",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "full name",
+              "agent name",
+              "title",
+              "label"
+            ]
+          },
+          {
+            "name": "note",
+            "type": "TEXT",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "note"
+            ]
+          }
+        ],
+        "aliases": [
+          "school payments"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "super_admin_accounts",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "id"
+            ]
+          },
+          {
+            "name": "username",
+            "type": "VARCHAR(120)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "username"
+            ]
+          },
+          {
+            "name": "display_name",
+            "type": "VARCHAR(160)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "full name",
+              "display name",
+              "label",
+              "title"
+            ]
+          },
+          {
+            "name": "password_hash",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "password hash"
+            ]
+          },
+          {
+            "name": "is_active",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "is active"
+            ]
+          },
+          {
+            "name": "last_login_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "last login at"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "created at"
+            ]
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "updated at"
+            ]
+          }
+        ],
+        "aliases": [
+          "super admin accounts"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "headmasters",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "id"
+            ]
+          },
+          {
+            "name": "school_id",
+            "type": "VARCHAR",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "school id"
+            ]
+          },
+          {
+            "name": "name",
+            "type": "VARCHAR",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "full name",
+              "name",
+              "label",
+              "title"
+            ]
+          },
+          {
+            "name": "email",
+            "type": "VARCHAR",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "email"
+            ]
+          },
+          {
+            "name": "password",
+            "type": "VARCHAR",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "password"
+            ]
+          }
+        ],
+        "aliases": [
+          "headmasters"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "employees",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "id"
+            ]
+          },
+          {
+            "name": "employee_id",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "staff",
+              "worker",
+              "colleague",
+              "employee id"
+            ]
+          },
+          {
+            "name": "name",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "full name",
+              "name",
+              "label",
+              "title"
+            ]
+          },
+          {
+            "name": "email",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "email"
+            ]
+          },
+          {
+            "name": "phone",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "phone"
+            ]
+          },
+          {
+            "name": "position",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "position"
+            ]
+          },
+          {
+            "name": "department",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "department"
+            ]
+          },
+          {
+            "name": "salary_amount",
+            "type": "NUMERIC(12, 2)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "pay",
+              "cost",
+              "wage",
+              "compensation",
+              "total",
+              "salary amount",
+              "value"
+            ]
+          },
+          {
+            "name": "salary_type",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "compensation",
+              "pay",
+              "salary type",
+              "wage"
+            ]
+          },
+          {
+            "name": "joining_date",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "joining date"
+            ]
+          },
+          {
+            "name": "is_active",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "is active"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "created at"
+            ]
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "updated at"
+            ]
+          }
+        ],
+        "aliases": [
+          "employees"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "salary_history",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "id"
+            ]
+          },
+          {
+            "name": "employee_id",
+            "type": "INTEGER",
+            "primary_key": false,
+            "foreign_key": "public.employees.id",
+            "aliases": [
+              "staff",
+              "worker",
+              "colleague",
+              "employee id"
+            ]
+          },
+          {
+            "name": "old_salary",
+            "type": "NUMERIC(12, 2)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "compensation",
+              "pay",
+              "old salary",
+              "wage"
+            ]
+          },
+          {
+            "name": "new_salary",
+            "type": "NUMERIC(12, 2)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "compensation",
+              "pay",
+              "new salary",
+              "wage"
+            ]
+          },
+          {
+            "name": "change_reason",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "change reason"
+            ]
+          },
+          {
+            "name": "effective_date",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "effective date"
+            ]
+          },
+          {
+            "name": "changed_by",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "changed by"
+            ]
+          },
+          {
+            "name": "notes",
+            "type": "TEXT",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "notes"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "created at"
+            ]
+          }
+        ],
+        "aliases": [
+          "salary history",
+          "compensation",
+          "pay",
+          "wage"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "super_admin_login_audit",
+        "columns": [
+          {
+            "name": "id",
+            "type": "BIGINT",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "id"
+            ]
+          },
+          {
+            "name": "username",
+            "type": "VARCHAR(120)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "username"
+            ]
+          },
+          {
+            "name": "source",
+            "type": "VARCHAR(40)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "source"
+            ]
+          },
+          {
+            "name": "status",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "status"
+            ]
+          },
+          {
+            "name": "ip_address",
+            "type": "VARCHAR(64)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "ip address"
+            ]
+          },
+          {
+            "name": "user_agent",
+            "type": "TEXT",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "user agent"
+            ]
+          },
+          {
+            "name": "detail",
+            "type": "TEXT",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "detail"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "created at"
+            ]
+          }
+        ],
+        "aliases": [
+          "super admin login audit"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "notify_table",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "id"
+            ]
+          },
+          {
+            "name": "school_id",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": "public.schools.school_id",
+            "aliases": [
+              "school id"
+            ]
+          },
+          {
+            "name": "title",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "title"
+            ]
+          },
+          {
+            "name": "message",
+            "type": "TEXT",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "message"
+            ]
+          },
+          {
+            "name": "notification_type",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "notification type"
+            ]
+          },
+          {
+            "name": "is_read",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "is read"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "created at"
+            ]
+          }
+        ],
+        "aliases": [
+          "notify table"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "payment_notifications",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "id"
+            ]
+          },
+          {
+            "name": "school_id",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": "public.schools.school_id",
+            "aliases": [
+              "school id"
+            ]
+          },
+          {
+            "name": "payment_id",
+            "type": "INTEGER",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "payment id"
+            ]
+          },
+          {
+            "name": "message",
+            "type": "TEXT",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "message"
+            ]
+          },
+          {
+            "name": "status",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "status"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "created at"
+            ]
+          }
+        ],
+        "aliases": [
+          "payment notifications"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "subscription_alerts",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "id"
+            ]
+          },
+          {
+            "name": "school_id",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": "public.schools.school_id",
+            "aliases": [
+              "school id"
+            ]
+          },
+          {
+            "name": "alert_type",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "alert type"
+            ]
+          },
+          {
+            "name": "message",
+            "type": "TEXT",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "message"
+            ]
+          },
+          {
+            "name": "is_sent",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "is sent"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "created at"
+            ]
+          },
+          {
+            "name": "sent_to",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "sent to"
+            ]
+          },
+          {
+            "name": "note",
+            "type": "TEXT",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "note"
+            ]
+          }
+        ],
+        "aliases": [
+          "subscription alerts"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "plan_extensions",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "id"
+            ]
+          },
+          {
+            "name": "school_id",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "school id"
+            ]
+          },
+          {
+            "name": "extended_by",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "extended by"
+            ]
+          },
+          {
+            "name": "days_extended",
+            "type": "INTEGER",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "days extended"
+            ]
+          },
+          {
+            "name": "reason",
+            "type": "TEXT",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "reason"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "created at"
+            ]
+          }
+        ],
+        "aliases": [
+          "plan extensions"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "school_notify",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "id"
+            ]
+          },
+          {
+            "name": "school_id",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "school id"
+            ]
+          },
+          {
+            "name": "title",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "title"
+            ]
+          },
+          {
+            "name": "message",
+            "type": "TEXT",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "message"
+            ]
+          },
+          {
+            "name": "type",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "type"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "created at"
+            ]
+          }
+        ],
+        "aliases": [
+          "school notify"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "schools",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "id"
+            ]
+          },
+          {
+            "name": "school_id",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "school id"
+            ]
+          },
+          {
+            "name": "name",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "full name",
+              "name",
+              "label",
+              "title"
+            ]
+          },
+          {
+            "name": "email",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "email"
+            ]
+          },
+          {
+            "name": "address",
+            "type": "TEXT",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "address"
+            ]
+          },
+          {
+            "name": "board",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "board"
+            ]
+          },
+          {
+            "name": "phone",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "phone"
+            ]
+          },
+          {
+            "name": "logo_url",
+            "type": "TEXT",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "logo url"
+            ]
+          },
+          {
+            "name": "current_plan_name",
+            "type": "VARCHAR(150)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "current plan name",
+              "label",
+              "title",
+              "full name"
+            ]
+          },
+          {
+            "name": "subscription_status",
+            "type": "VARCHAR(30)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "subscription status"
+            ]
+          },
+          {
+            "name": "trial_start_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "trial start at"
+            ]
+          },
+          {
+            "name": "trial_end_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "trial end at"
+            ]
+          },
+          {
+            "name": "subscription_start_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "subscription start at"
+            ]
+          },
+          {
+            "name": "subscription_end_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "subscription end at"
+            ]
+          },
+          {
+            "name": "last_payment_amount",
+            "type": "NUMERIC(12, 2)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "cost",
+              "total",
+              "last payment amount",
+              "value"
+            ]
+          },
+          {
+            "name": "last_payment_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "last payment at"
+            ]
+          },
+          {
+            "name": "access_enabled",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "access enabled"
+            ]
+          },
+          {
+            "name": "attendance_frequency",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "attendance frequency"
+            ]
+          },
+          {
+            "name": "enable_video_attendance",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "enable video attendance"
+            ]
+          },
+          {
+            "name": "enable_manual_attendance",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "enable manual attendance"
+            ]
+          },
+          {
+            "name": "enable_photo_attendance",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "enable photo attendance"
+            ]
+          },
+          {
+            "name": "aadhaar_verification_required",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "aadhaar verification required"
+            ]
+          },
+          {
+            "name": "backup_required",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "backup required"
+            ]
+          },
+          {
+            "name": "backup_type",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "backup type"
+            ]
+          },
+          {
+            "name": "backup_frequency",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "backup frequency"
+            ]
+          },
+          {
+            "name": "status",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "status"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "created at"
+            ]
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "updated at"
+            ]
+          },
+          {
+            "name": "backup_content",
+            "type": "VARCHAR(30)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "backup content"
+            ]
+          },
+          {
+            "name": "backup_schedule",
+            "type": "VARCHAR(30)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "backup schedule"
+            ]
+          },
+          {
+            "name": "custom_branding",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "custom branding"
+            ]
+          },
+          {
+            "name": "reports",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "reports"
+            ]
+          },
+          {
+            "name": "enable_storage_timeline",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "enable storage timeline"
+            ]
+          },
+          {
+            "name": "save_attendance_media",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "save attendance media"
+            ]
+          },
+          {
+            "name": "media_retention_timeline",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "media retention timeline"
+            ]
+          },
+          {
+            "name": "enable_promotion",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "enable promotion"
+            ]
+          },
+          {
+            "name": "subscription_type",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "subscription type"
+            ]
+          }
+        ],
+        "aliases": [
+          "schools"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "pricing_plans",
         "columns": [
           {
             "name": "id",
@@ -17,7 +1553,7 @@
           },
           {
             "name": "title",
-            "type": "VARCHAR",
+            "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
             "aliases": [
@@ -25,22 +1561,202 @@
             ]
           },
           {
-            "name": "student_id",
+            "name": "description",
+            "type": "TEXT",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "description"
+            ]
+          },
+          {
+            "name": "features",
+            "type": "ARRAY",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "features"
+            ]
+          },
+          {
+            "name": "monthly_price",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "monthly price"
+            ]
+          },
+          {
+            "name": "yearly_price",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "yearly price"
+            ]
+          },
+          {
+            "name": "price_label",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "price label"
+            ]
+          },
+          {
+            "name": "price_meta",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "price meta"
+            ]
+          },
+          {
+            "name": "promo_monthly",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "promo monthly"
+            ]
+          },
+          {
+            "name": "promo_yearly",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "promo yearly"
+            ]
+          },
+          {
+            "name": "active",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "active"
+            ]
+          },
+          {
+            "name": "highlighted",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "highlighted"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "created at"
+            ]
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "updated at"
+            ]
+          },
+          {
+            "name": "plan_code",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "plan code"
+            ]
+          },
+          {
+            "name": "max_branches",
             "type": "INTEGER",
             "primary_key": false,
-            "foreign_key": "students.id",
+            "foreign_key": null,
             "aliases": [
-              "student id"
+              "max branches"
+            ]
+          },
+          {
+            "name": "max_students",
+            "type": "INTEGER",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "max students"
+            ]
+          },
+          {
+            "name": "max_staff",
+            "type": "INTEGER",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "max staff"
+            ]
+          },
+          {
+            "name": "features_json",
+            "type": "JSONB",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "features json"
+            ]
+          },
+          {
+            "name": "media_retention_days",
+            "type": "INTEGER",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "media retention days"
+            ]
+          },
+          {
+            "name": "razorpay_plan_id_monthly",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "razorpay plan id monthly"
+            ]
+          },
+          {
+            "name": "razorpay_plan_id_yearly",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "razorpay plan id yearly"
+            ]
+          },
+          {
+            "name": "sort_order",
+            "type": "INTEGER",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "sort order"
             ]
           }
         ],
         "aliases": [
-          "courses"
+          "pricing plans"
         ],
         "schema_name": "public"
       },
       {
-        "name": "students",
+        "name": "agents",
         "columns": [
           {
             "name": "id",
@@ -52,31 +1768,516 @@
             ]
           },
           {
-            "name": "name",
-            "type": "VARCHAR",
+            "name": "username",
+            "type": "VARCHAR(120)",
             "primary_key": false,
             "foreign_key": null,
             "aliases": [
-              "name"
+              "username"
             ]
           },
           {
-            "name": "marks",
-            "type": "INTEGER",
+            "name": "full_name",
+            "type": "VARCHAR(200)",
             "primary_key": false,
             "foreign_key": null,
             "aliases": [
-              "marks"
+              "full name",
+              "label",
+              "title"
+            ]
+          },
+          {
+            "name": "email",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "email"
+            ]
+          },
+          {
+            "name": "password_hash",
+            "type": "VARCHAR(255)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "password hash"
+            ]
+          },
+          {
+            "name": "is_active",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "is active"
+            ]
+          },
+          {
+            "name": "can_register_school",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "can register school"
+            ]
+          },
+          {
+            "name": "can_view_payments",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "can view payments"
+            ]
+          },
+          {
+            "name": "can_edit_features",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "can edit features"
+            ]
+          },
+          {
+            "name": "last_login_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "last login at"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "created at"
+            ]
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "updated at"
             ]
           }
         ],
         "aliases": [
-          "students"
+          "agents"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "school_subscriptions",
+        "columns": [
+          {
+            "name": "id",
+            "type": "INTEGER",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "id"
+            ]
+          },
+          {
+            "name": "school_id",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": "public.schools.school_id",
+            "aliases": [
+              "school id"
+            ]
+          },
+          {
+            "name": "director_id",
+            "type": "INTEGER",
+            "primary_key": false,
+            "foreign_key": "public.directors.id",
+            "aliases": [
+              "director id"
+            ]
+          },
+          {
+            "name": "current_plan_code",
+            "type": "VARCHAR(50)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "current plan code"
+            ]
+          },
+          {
+            "name": "current_plan_name",
+            "type": "VARCHAR(150)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "current plan name",
+              "label",
+              "title",
+              "full name"
+            ]
+          },
+          {
+            "name": "billing_cycle",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "billing cycle"
+            ]
+          },
+          {
+            "name": "subscription_status",
+            "type": "VARCHAR(30)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "subscription status"
+            ]
+          },
+          {
+            "name": "trial_start_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "trial start at"
+            ]
+          },
+          {
+            "name": "trial_end_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "trial end at"
+            ]
+          },
+          {
+            "name": "subscription_start_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "subscription start at"
+            ]
+          },
+          {
+            "name": "subscription_end_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "subscription end at"
+            ]
+          },
+          {
+            "name": "grace_end_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "grace end at"
+            ]
+          },
+          {
+            "name": "access_enabled",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "access enabled"
+            ]
+          },
+          {
+            "name": "auto_renew",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "auto renew"
+            ]
+          },
+          {
+            "name": "trial_used",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "trial used"
+            ]
+          },
+          {
+            "name": "last_payment_id",
+            "type": "INTEGER",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "last payment id"
+            ]
+          },
+          {
+            "name": "last_payment_amount",
+            "type": "NUMERIC(12, 2)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "cost",
+              "total",
+              "last payment amount",
+              "value"
+            ]
+          },
+          {
+            "name": "last_payment_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "last payment at"
+            ]
+          },
+          {
+            "name": "next_due_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "next due at"
+            ]
+          },
+          {
+            "name": "notified_7d",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "notified 7d"
+            ]
+          },
+          {
+            "name": "notified_3d",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "notified 3d"
+            ]
+          },
+          {
+            "name": "notified_1d",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "notified 1d"
+            ]
+          },
+          {
+            "name": "notified_expired",
+            "type": "BOOLEAN",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "notified expired"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "created at"
+            ]
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "updated at"
+            ]
+          },
+          {
+            "name": "custom_max_branches",
+            "type": "INTEGER",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "custom max branches"
+            ]
+          },
+          {
+            "name": "plan_id",
+            "type": "INTEGER",
+            "primary_key": false,
+            "foreign_key": "public.pricing_plans.id",
+            "aliases": [
+              "plan id"
+            ]
+          },
+          {
+            "name": "razorpay_subscription_id",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "razorpay subscription id"
+            ]
+          },
+          {
+            "name": "razorpay_customer_id",
+            "type": "VARCHAR(100)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "razorpay customer id"
+            ]
+          }
+        ],
+        "aliases": [
+          "school subscriptions"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "academic_years",
+        "columns": [
+          {
+            "name": "year_id",
+            "type": "INTEGER",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "year id"
+            ]
+          },
+          {
+            "name": "year_label",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "year label"
+            ]
+          },
+          {
+            "name": "status",
+            "type": "VARCHAR(20)",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "status"
+            ]
+          },
+          {
+            "name": "start_date",
+            "type": "DATE",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "start date"
+            ]
+          },
+          {
+            "name": "end_date",
+            "type": "DATE",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "end date"
+            ]
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "created at"
+            ]
+          }
+        ],
+        "aliases": [
+          "academic years"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "system_settings",
+        "columns": [
+          {
+            "name": "key",
+            "type": "VARCHAR(100)",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "key"
+            ]
+          },
+          {
+            "name": "value",
+            "type": "TEXT",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "value"
+            ]
+          },
+          {
+            "name": "description",
+            "type": "TEXT",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "description"
+            ]
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMP",
+            "primary_key": false,
+            "foreign_key": null,
+            "aliases": [
+              "updated at"
+            ]
+          }
+        ],
+        "aliases": [
+          "system settings"
+        ],
+        "schema_name": "public"
+      },
+      {
+        "name": "alembic_version",
+        "columns": [
+          {
+            "name": "version_num",
+            "type": "VARCHAR(32)",
+            "primary_key": true,
+            "foreign_key": null,
+            "aliases": [
+              "version num"
+            ]
+          }
+        ],
+        "aliases": [
+          "alembic version"
         ],
         "schema_name": "public"
       }
     ],
     "schema_name": "public",
-    "hash": "3.1.0:1.0.0:c44a0f1c76842b08a4135b1a318a205b97cffc76e312def06702400dbcf3247e"
+    "hash": "3.1.0:1.0.0:92612e9a83af28e0d6bbfbbab37e4e6f6da076ceb8e1c6d4c36fd152003bab90"
   }
 }
