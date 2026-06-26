@@ -1,0 +1,6 @@
+[
+  {"schema": "chinook", "question": "show invoices with customers", "kind": "positive", "expect_contains": ["join", "invoices", "customers"]},
+  {"schema": "ecommerce", "question": "orders with customers", "kind": "positive", "expect_contains": ["join", "orders", "customers"]},
+  {"schema": "school", "question": "show directors with schools", "kind": "positive", "expect_contains": ["join", "directors", "schools"]},
+  {"schema": "school", "question": "students without attendance", "kind": "positive", "expect_contains": ["not exists", "attendance"]}
+]

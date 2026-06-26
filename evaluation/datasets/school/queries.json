@@ -1,0 +1,1343 @@
+[
+  {
+    "question": "show schools",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from schools"
+    ]
+  },
+  {
+    "question": "show students",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from students"
+    ]
+  },
+  {
+    "question": "show directors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from directors"
+    ]
+  },
+  {
+    "question": "show fees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from fees"
+    ]
+  },
+  {
+    "question": "show school names",
+    "category": "projection",
+    "tags": [
+      "projection"
+    ],
+    "expect_contains": [
+      "schools.name"
+    ]
+  },
+  {
+    "question": "director names",
+    "category": "projection",
+    "tags": [
+      "projection"
+    ],
+    "expect_contains": [
+      "directors.name"
+    ]
+  },
+  {
+    "question": "show student emails",
+    "category": "projection",
+    "tags": [
+      "projection"
+    ],
+    "expect_contains": [
+      "email",
+      "students"
+    ]
+  },
+  {
+    "question": "show father names of students",
+    "category": "projection",
+    "tags": [
+      "projection"
+    ],
+    "expect_contains": [
+      "father_name"
+    ]
+  },
+  {
+    "question": "show directors with schools",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "directors",
+      "schools"
+    ]
+  },
+  {
+    "question": "schools in hyderabad",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "hyderabad"
+    ]
+  },
+  {
+    "question": "schools in mumbai",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "mumbai"
+    ]
+  },
+  {
+    "question": "schools in pune",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "pune"
+    ]
+  },
+  {
+    "question": "schools opened after 2022",
+    "category": "filter",
+    "tags": [
+      "filter",
+      "numeric"
+    ],
+    "expect_contains": [
+      "2022",
+      ">"
+    ]
+  },
+  {
+    "question": "schools opened before 2020",
+    "category": "filter",
+    "tags": [
+      "filter",
+      "numeric"
+    ],
+    "expect_contains": [
+      "2020",
+      "<"
+    ]
+  },
+  {
+    "question": "active schools",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "active",
+      "schools"
+    ]
+  },
+  {
+    "question": "show female students",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "female",
+      "students"
+    ]
+  },
+  {
+    "question": "show male students",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "male",
+      "students"
+    ]
+  },
+  {
+    "question": "students with marks over 80",
+    "category": "filter",
+    "tags": [
+      "filter",
+      "numeric"
+    ],
+    "expect_contains": [
+      ">",
+      "students"
+    ]
+  },
+  {
+    "question": "students without attendance",
+    "category": "antijoin",
+    "tags": [
+      "antijoin"
+    ],
+    "expect_contains": [
+      "students",
+      "not exists"
+    ]
+  },
+  {
+    "question": "students with pending fees",
+    "category": "join",
+    "tags": [
+      "join",
+      "filter"
+    ],
+    "expect_contains": [
+      "join",
+      "students",
+      "fees"
+    ]
+  },
+  {
+    "question": "top 10 schools",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 10",
+      "schools"
+    ]
+  },
+  {
+    "question": "top 5 students",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 5",
+      "students"
+    ]
+  },
+  {
+    "question": "count schools",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "schools"
+    ]
+  },
+  {
+    "question": "count students",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "students"
+    ]
+  },
+  {
+    "question": "count directors",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "directors"
+    ]
+  },
+  {
+    "question": "average fees",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "avg"
+    ],
+    "expect_contains": [
+      "avg(",
+      "fees"
+    ]
+  },
+  {
+    "question": "mean marks",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "avg"
+    ],
+    "expect_contains": [
+      "avg(",
+      "marks"
+    ]
+  },
+  {
+    "question": "sum fees",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "sum"
+    ],
+    "expect_contains": [
+      "sum(",
+      "fees"
+    ]
+  },
+  {
+    "question": "highest marks",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "desc"
+    ]
+  },
+  {
+    "question": "lowest marks",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "asc"
+    ]
+  },
+  {
+    "question": "newest schools",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "desc"
+    ]
+  },
+  {
+    "question": "oldest schools",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "asc"
+    ]
+  },
+  {
+    "question": "what is the weather",
+    "category": "entity",
+    "tags": [
+      "negative"
+    ],
+    "expect_error": true
+  },
+  {
+    "question": "list schools",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from school"
+    ]
+  },
+  {
+    "question": "display schools",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from school"
+    ]
+  },
+  {
+    "question": "find schools",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from school"
+    ]
+  },
+  {
+    "question": "get schools",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from school"
+    ]
+  },
+  {
+    "question": "fetch schools",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from school"
+    ]
+  },
+  {
+    "question": "how many schools",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "school"
+    ]
+  },
+  {
+    "question": "list students",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from student"
+    ]
+  },
+  {
+    "question": "display students",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from student"
+    ]
+  },
+  {
+    "question": "find students",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from student"
+    ]
+  },
+  {
+    "question": "get students",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from student"
+    ]
+  },
+  {
+    "question": "fetch students",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from student"
+    ]
+  },
+  {
+    "question": "how many students",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "student"
+    ]
+  },
+  {
+    "question": "list directors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from director"
+    ]
+  },
+  {
+    "question": "display directors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from director"
+    ]
+  },
+  {
+    "question": "find directors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from director"
+    ]
+  },
+  {
+    "question": "get directors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from director"
+    ]
+  },
+  {
+    "question": "fetch directors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from director"
+    ]
+  },
+  {
+    "question": "how many directors",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "director"
+    ]
+  },
+  {
+    "question": "list fees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from fee"
+    ]
+  },
+  {
+    "question": "display fees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from fee"
+    ]
+  },
+  {
+    "question": "find fees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from fee"
+    ]
+  },
+  {
+    "question": "get fees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from fee"
+    ]
+  },
+  {
+    "question": "fetch fees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from fee"
+    ]
+  },
+  {
+    "question": "count fees",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "fee"
+    ]
+  },
+  {
+    "question": "how many fees",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "fee"
+    ]
+  },
+  {
+    "question": "show attendance",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from attendance"
+    ]
+  },
+  {
+    "question": "list attendance",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from attendance"
+    ]
+  },
+  {
+    "question": "display attendance",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from attendance"
+    ]
+  },
+  {
+    "question": "find attendance",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from attendance"
+    ]
+  },
+  {
+    "question": "get attendance",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from attendance"
+    ]
+  },
+  {
+    "question": "fetch attendance",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from attendance"
+    ]
+  },
+  {
+    "question": "count attendance",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "attendance"
+    ]
+  },
+  {
+    "question": "how many attendance",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "attendance"
+    ]
+  },
+  {
+    "question": "directors with schools",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "director",
+      "school"
+    ]
+  },
+  {
+    "question": "students with schools",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "student",
+      "school"
+    ]
+  },
+  {
+    "question": "show students with schools",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "student",
+      "school"
+    ]
+  },
+  {
+    "question": "fees with students",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "fee",
+      "student"
+    ]
+  },
+  {
+    "question": "show fees with students",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "fee",
+      "student"
+    ]
+  },
+  {
+    "question": "female students",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "female"
+    ]
+  },
+  {
+    "question": "top 1 schools",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "school"
+    ]
+  },
+  {
+    "question": "top 2 schools",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "school"
+    ]
+  },
+  {
+    "question": "top 3 schools",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "school"
+    ]
+  },
+  {
+    "question": "top 4 schools",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "school"
+    ]
+  },
+  {
+    "question": "top 6 schools",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "school"
+    ]
+  },
+  {
+    "question": "top 8 schools",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "school"
+    ]
+  },
+  {
+    "question": "top 15 schools",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "school"
+    ]
+  },
+  {
+    "question": "top 20 schools",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "school"
+    ]
+  },
+  {
+    "question": "top 25 schools",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "school"
+    ]
+  },
+  {
+    "question": "top 1 students",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "student"
+    ]
+  },
+  {
+    "question": "top 2 students",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "student"
+    ]
+  },
+  {
+    "question": "top 3 students",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "student"
+    ]
+  },
+  {
+    "question": "top 4 students",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "student"
+    ]
+  },
+  {
+    "question": "top 6 students",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "student"
+    ]
+  },
+  {
+    "question": "top 8 students",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "student"
+    ]
+  },
+  {
+    "question": "top 15 students",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "student"
+    ]
+  },
+  {
+    "question": "top 20 students",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "student"
+    ]
+  },
+  {
+    "question": "top 25 students",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "student"
+    ]
+  },
+  {
+    "question": "top 1 directors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "director"
+    ]
+  },
+  {
+    "question": "top 2 directors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "director"
+    ]
+  },
+  {
+    "question": "top 3 directors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "director"
+    ]
+  },
+  {
+    "question": "top 4 directors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "director"
+    ]
+  },
+  {
+    "question": "top 6 directors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "director"
+    ]
+  },
+  {
+    "question": "top 8 directors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "director"
+    ]
+  },
+  {
+    "question": "top 15 directors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "director"
+    ]
+  },
+  {
+    "question": "top 20 directors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "director"
+    ]
+  },
+  {
+    "question": "top 25 directors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "director"
+    ]
+  },
+  {
+    "question": "top 1 fees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "fee"
+    ]
+  },
+  {
+    "question": "top 2 fees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "fee"
+    ]
+  },
+  {
+    "question": "top 3 fees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "fee"
+    ]
+  },
+  {
+    "question": "top 4 fees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "fee"
+    ]
+  },
+  {
+    "question": "top 6 fees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "fee"
+    ]
+  },
+  {
+    "question": "top 8 fees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "fee"
+    ]
+  },
+  {
+    "question": "top 15 fees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "fee"
+    ]
+  },
+  {
+    "question": "top 20 fees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "fee"
+    ]
+  },
+  {
+    "question": "top 25 fees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "fee"
+    ]
+  },
+  {
+    "question": "top 1 attendance",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "attendance"
+    ]
+  },
+  {
+    "question": "top 2 attendance",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "attendance"
+    ]
+  },
+  {
+    "question": "top 3 attendance",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "attendance"
+    ]
+  },
+  {
+    "question": "top 4 attendance",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "attendance"
+    ]
+  },
+  {
+    "question": "top 6 attendance",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "attendance"
+    ]
+  },
+  {
+    "question": "top 8 attendance",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "attendance"
+    ]
+  },
+  {
+    "question": "top 15 attendance",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "attendance"
+    ]
+  },
+  {
+    "question": "top 20 attendance",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "attendance"
+    ]
+  },
+  {
+    "question": "top 25 attendance",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "attendance"
+    ]
+  },
+  {
+    "question": "list all schools",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from schools"
+    ]
+  },
+  {
+    "question": "list all students",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from students"
+    ]
+  },
+  {
+    "question": "list all directors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from directors"
+    ]
+  },
+  {
+    "question": "list all fees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from fees"
+    ]
+  },
+  {
+    "question": "schools from hyderabad",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "hyderabad"
+    ]
+  },
+  {
+    "question": "schools from mumbai",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "mumbai"
+    ]
+  },
+  {
+    "question": "schools from pune",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "pune"
+    ]
+  },
+  {
+    "question": "list all attendance",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from attendance"
+    ]
+  }
+]

@@ -1,4 +1,4 @@
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any, Optional, Tuple
 
 class ClarificationOption:
     def __init__(self, id: str, label: str, context: str):

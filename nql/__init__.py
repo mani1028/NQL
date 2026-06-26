@@ -1,5 +1,12 @@
+"""NQL — Natural Query Language.
+
+Offline-first, lightweight, plug-and-play Natural Language → SQL engine.
+"""
+from .api import NQL
 from .engine import ERPBot
 from .config import Config
 from .models import ChatResponse
 
-__all__ = ["ERPBot", "Config", "ChatResponse"]
+__version__ = "3.0.0"
+
+__all__ = ["NQL", "ERPBot", "Config", "ChatResponse", "__version__"]

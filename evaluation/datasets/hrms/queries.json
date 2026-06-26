@@ -1,0 +1,1324 @@
+[
+  {
+    "question": "show employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employees"
+    ]
+  },
+  {
+    "question": "show departments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from departments"
+    ]
+  },
+  {
+    "question": "show projects",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from projects"
+    ]
+  },
+  {
+    "question": "show payroll",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payroll"
+    ]
+  },
+  {
+    "question": "count employees",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "employees"
+    ]
+  },
+  {
+    "question": "count departments",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "departments"
+    ]
+  },
+  {
+    "question": "active employees",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "active",
+      "employees"
+    ]
+  },
+  {
+    "question": "female employees",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "female",
+      "employees"
+    ]
+  },
+  {
+    "question": "employees in engineering",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "employees"
+    ]
+  },
+  {
+    "question": "show employee names",
+    "category": "projection",
+    "tags": [
+      "projection"
+    ],
+    "expect_contains": [
+      "employees",
+      "name"
+    ]
+  },
+  {
+    "question": "employees with departments",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "employees",
+      "departments"
+    ]
+  },
+  {
+    "question": "assignments with projects",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "assignments",
+      "projects"
+    ]
+  },
+  {
+    "question": "average salary",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "avg"
+    ],
+    "expect_contains": [
+      "avg(",
+      "salary"
+    ]
+  },
+  {
+    "question": "total payroll amount",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "sum"
+    ],
+    "expect_contains": [
+      "sum(",
+      "payroll"
+    ]
+  },
+  {
+    "question": "highest salary",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "desc"
+    ]
+  },
+  {
+    "question": "lowest salary",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "asc"
+    ]
+  },
+  {
+    "question": "newest employees",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "desc"
+    ]
+  },
+  {
+    "question": "what is the weather",
+    "category": "entity",
+    "tags": [
+      "negative"
+    ],
+    "expect_error": true
+  },
+  {
+    "question": "list employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employee"
+    ]
+  },
+  {
+    "question": "display employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employee"
+    ]
+  },
+  {
+    "question": "find employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employee"
+    ]
+  },
+  {
+    "question": "get employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employee"
+    ]
+  },
+  {
+    "question": "fetch employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employee"
+    ]
+  },
+  {
+    "question": "how many employees",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "employee"
+    ]
+  },
+  {
+    "question": "list departments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from department"
+    ]
+  },
+  {
+    "question": "display departments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from department"
+    ]
+  },
+  {
+    "question": "find departments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from department"
+    ]
+  },
+  {
+    "question": "get departments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from department"
+    ]
+  },
+  {
+    "question": "fetch departments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from department"
+    ]
+  },
+  {
+    "question": "how many departments",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "department"
+    ]
+  },
+  {
+    "question": "list projects",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from project"
+    ]
+  },
+  {
+    "question": "display projects",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from project"
+    ]
+  },
+  {
+    "question": "find projects",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from project"
+    ]
+  },
+  {
+    "question": "get projects",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from project"
+    ]
+  },
+  {
+    "question": "fetch projects",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from project"
+    ]
+  },
+  {
+    "question": "count projects",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "project"
+    ]
+  },
+  {
+    "question": "how many projects",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "project"
+    ]
+  },
+  {
+    "question": "show assignments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from assignment"
+    ]
+  },
+  {
+    "question": "list assignments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from assignment"
+    ]
+  },
+  {
+    "question": "display assignments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from assignment"
+    ]
+  },
+  {
+    "question": "find assignments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from assignment"
+    ]
+  },
+  {
+    "question": "get assignments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from assignment"
+    ]
+  },
+  {
+    "question": "fetch assignments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from assignment"
+    ]
+  },
+  {
+    "question": "count assignments",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "assignment"
+    ]
+  },
+  {
+    "question": "how many assignments",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "assignment"
+    ]
+  },
+  {
+    "question": "list payroll",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payroll"
+    ]
+  },
+  {
+    "question": "display payroll",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payroll"
+    ]
+  },
+  {
+    "question": "find payroll",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payroll"
+    ]
+  },
+  {
+    "question": "get payroll",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payroll"
+    ]
+  },
+  {
+    "question": "fetch payroll",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payroll"
+    ]
+  },
+  {
+    "question": "count payroll",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "payroll"
+    ]
+  },
+  {
+    "question": "how many payroll",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "payroll"
+    ]
+  },
+  {
+    "question": "show leave_requests",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from leave_request"
+    ]
+  },
+  {
+    "question": "list leave_requests",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from leave_request"
+    ]
+  },
+  {
+    "question": "display leave_requests",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from leave_request"
+    ]
+  },
+  {
+    "question": "find leave_requests",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from leave_request"
+    ]
+  },
+  {
+    "question": "get leave_requests",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from leave_request"
+    ]
+  },
+  {
+    "question": "fetch leave_requests",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from leave_request"
+    ]
+  },
+  {
+    "question": "count leave_requests",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "leave_request"
+    ]
+  },
+  {
+    "question": "how many leave_requests",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "leave_request"
+    ]
+  },
+  {
+    "question": "show employees with departments",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "employee",
+      "department"
+    ]
+  },
+  {
+    "question": "show assignments with projects",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "assignment",
+      "project"
+    ]
+  },
+  {
+    "question": "top 10 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 10"
+    ]
+  },
+  {
+    "question": "top 1 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 2 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 3 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 4 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 6 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 8 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 15 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 20 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 25 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 1 departments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "department"
+    ]
+  },
+  {
+    "question": "top 2 departments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "department"
+    ]
+  },
+  {
+    "question": "top 3 departments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "department"
+    ]
+  },
+  {
+    "question": "top 4 departments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "department"
+    ]
+  },
+  {
+    "question": "top 6 departments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "department"
+    ]
+  },
+  {
+    "question": "top 8 departments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "department"
+    ]
+  },
+  {
+    "question": "top 15 departments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "department"
+    ]
+  },
+  {
+    "question": "top 20 departments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "department"
+    ]
+  },
+  {
+    "question": "top 25 departments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "department"
+    ]
+  },
+  {
+    "question": "top 1 projects",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "project"
+    ]
+  },
+  {
+    "question": "top 2 projects",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "project"
+    ]
+  },
+  {
+    "question": "top 3 projects",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "project"
+    ]
+  },
+  {
+    "question": "top 4 projects",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "project"
+    ]
+  },
+  {
+    "question": "top 6 projects",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "project"
+    ]
+  },
+  {
+    "question": "top 8 projects",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "project"
+    ]
+  },
+  {
+    "question": "top 15 projects",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "project"
+    ]
+  },
+  {
+    "question": "top 20 projects",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "project"
+    ]
+  },
+  {
+    "question": "top 25 projects",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "project"
+    ]
+  },
+  {
+    "question": "top 1 assignments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "assignment"
+    ]
+  },
+  {
+    "question": "top 2 assignments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "assignment"
+    ]
+  },
+  {
+    "question": "top 3 assignments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "assignment"
+    ]
+  },
+  {
+    "question": "top 4 assignments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "assignment"
+    ]
+  },
+  {
+    "question": "top 6 assignments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "assignment"
+    ]
+  },
+  {
+    "question": "top 8 assignments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "assignment"
+    ]
+  },
+  {
+    "question": "top 15 assignments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "assignment"
+    ]
+  },
+  {
+    "question": "top 20 assignments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "assignment"
+    ]
+  },
+  {
+    "question": "top 25 assignments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "assignment"
+    ]
+  },
+  {
+    "question": "top 1 payroll",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "payroll"
+    ]
+  },
+  {
+    "question": "top 2 payroll",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "payroll"
+    ]
+  },
+  {
+    "question": "top 3 payroll",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "payroll"
+    ]
+  },
+  {
+    "question": "top 4 payroll",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "payroll"
+    ]
+  },
+  {
+    "question": "top 6 payroll",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "payroll"
+    ]
+  },
+  {
+    "question": "top 8 payroll",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "payroll"
+    ]
+  },
+  {
+    "question": "top 15 payroll",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "payroll"
+    ]
+  },
+  {
+    "question": "top 20 payroll",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "payroll"
+    ]
+  },
+  {
+    "question": "top 25 payroll",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "payroll"
+    ]
+  },
+  {
+    "question": "top 1 leave_requests",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "leave_request"
+    ]
+  },
+  {
+    "question": "top 2 leave_requests",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "leave_request"
+    ]
+  },
+  {
+    "question": "top 3 leave_requests",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "leave_request"
+    ]
+  },
+  {
+    "question": "top 4 leave_requests",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "leave_request"
+    ]
+  },
+  {
+    "question": "top 6 leave_requests",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "leave_request"
+    ]
+  },
+  {
+    "question": "top 8 leave_requests",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "leave_request"
+    ]
+  },
+  {
+    "question": "top 15 leave_requests",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "leave_request"
+    ]
+  },
+  {
+    "question": "top 20 leave_requests",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "leave_request"
+    ]
+  },
+  {
+    "question": "top 25 leave_requests",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "leave_request"
+    ]
+  },
+  {
+    "question": "list all employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employees"
+    ]
+  },
+  {
+    "question": "list all departments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from departments"
+    ]
+  },
+  {
+    "question": "list all projects",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from projects"
+    ]
+  },
+  {
+    "question": "list all payroll",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payroll"
+    ]
+  },
+  {
+    "question": "employees from engineering",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "employees"
+    ]
+  },
+  {
+    "question": "list all assignments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from assignment"
+    ]
+  },
+  {
+    "question": "list all leave_requests",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from leave_request"
+    ]
+  }
+]

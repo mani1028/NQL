@@ -1,59 +1,88 @@
-from ..models import QueryPlan
+from typing import List, Optional, Dict, Any
+
+from ..models import QueryPlan, PlanTrace, MatchResult
+
 
 class QueryExplainer:
-    """Translates SQL query plans into natural language explanations."""
-    def explain(self, plan: QueryPlan) -> str:
+    """Translates query plans into structured, developer-facing explanations."""
+
+    def build_trace(
+        self,
+        plan: QueryPlan,
+        question: str = "",
+        matches: Optional[List[MatchResult]] = None,
+        confidence_details: Optional[Dict[str, float]] = None,
+        sql: str = "",
+    ) -> PlanTrace:
+        ml_meta = getattr(plan, "ml_metadata", {}) or {}
+        intent = ml_meta.get("query_intent", "list")
+
+        primary = plan.tables[0] if plan.tables else None
+        primary_conf = 0.0
+        if primary and matches:
+            table_scores = [m.score for m in matches if m.type == "table" and m.table == primary]
+            if table_scores:
+                primary_conf = min(max(table_scores[0] / 150.0, 0.0), 1.0)
+
+        projections = []
+        for sc in plan.select_columns:
+            col = sc.get("column", "*")
+            conf = 0.95 if col != "*" else 0.85
+            if matches and col != "*":
+                col_scores = [m.score for m in matches
+                              if m.type == "column" and m.column == col and m.table == sc.get("table")]
+                if col_scores:
+                    conf = min(max(col_scores[0] / 150.0, 0.0), 1.0)
+            projections.append({"table": sc.get("table"), "column": col, "confidence": round(conf, 2)})
+
+        filters = [
+            {"table": f.table, "column": f.column, "operator": f.operator, "value": f.value}
+            for f in plan.filters
+        ]
+
+        agg = None
+        for sc in plan.select_columns:
+            if sc.get("agg"):
+                agg = sc["agg"]
+                break
+        if not agg and plan.action in ("COUNT", "SUM", "AVG", "MIN", "MAX"):
+            agg = plan.action
+
+        return PlanTrace(
+            query=question or None,
+            intent=intent,
+            primary_entity=primary,
+            primary_entity_confidence=round(primary_conf, 2),
+            projections=projections,
+            filters=filters,
+            joins=plan.joins or [],
+            sort=plan.sort,
+            limit=plan.limit,
+            aggregate=agg,
+            not_exists=getattr(plan, "not_exists", []) or [],
+            confidence=confidence_details or {},
+            penalties=ml_meta.get("penalties", {}),
+            generated_sql=sql or getattr(plan, "generated_sql", None),
+            overall_confidence=round(
+                (confidence_details or {}).get("coverage", 0.0) * 0.3
+                + primary_conf * 0.3
+                + (confidence_details or {}).get("planner", 0.5) * 0.4,
+                3,
+            ) if confidence_details else round(primary_conf, 3),
+        )
+
+    def explain(
+        self,
+        plan: QueryPlan,
+        question: str = "",
+        matches: Optional[List[MatchResult]] = None,
+        confidence_details: Optional[Dict[str, float]] = None,
+        sql: str = "",
+    ) -> str:
+        trace = self.build_trace(plan, question, matches, confidence_details, sql)
         if not plan.tables:
-            return "I couldn't identify the specific data you're looking for. Please try rephrasing with table names like 'students' or 'employees'."
-
-        # Action & Entity
-        tables_str = " and ".join([f"'{t}'" for t in plan.tables])
-        
-        # Primary Intent
-        if plan.action == "COUNT":
-            intro = f"I am counting the total number of records in {tables_str}."
-        elif plan.action == "SUM":
-            intro = f"I am calculating the total sum from {tables_str}."
-        elif plan.action == "AVG":
-            intro = f"I am calculating the average value from {tables_str}."
-        else:
-            intro = f"I am retrieving information from {tables_str}."
-
-        # Selection
-        selection = ""
-        if plan.select_columns:
-            cols = [f"'{c.get('column')}'" for c in plan.select_columns if c.get('column') != '*']
-            if cols:
-                selection = f" Specifically, I'm looking at {', '.join(cols)}."
-
-        # Relationships
-        relations = ""
-        if plan.joins:
-            relations = f" I have automatically connected these tables based on their database relationships."
-
-        # Filters (Simplified for readability)
-        filters = ""
-        if plan.filters:
-            filter_parts = []
-            for f in plan.filters:
-                op_map = {"=": "is", ">": "is greater than", "<": "is less than", "LIKE": "matches"}
-                op_text = op_map.get(f.operator, f.operator)
-                filter_parts.append(f"where '{f.column}' {op_text} '{f.value}'")
-            filters = f" I am only including records {' and '.join(filter_parts)}."
-
-        # Limit
-        limit = ""
-        if plan.limit:
-            limit = f" I've limited the display to the first {plan.limit} results."
-
-        # Final Assembly
-        full_explanation = f"{intro}{selection}{relations}{filters}{limit}"
-        
-        # Add Semantic context if available
-        ml_meta = getattr(plan, 'ml_metadata', {}) or {}
-        decisions = ml_meta.get('match_decisions', [])
-        if decisions:
-            match_str = ", ".join([f"'{d['token']}' → {d['mapped_to']}" for d in decisions[:2]])
-            full_explanation += f" (Note: I matched {match_str})."
-
-        return full_explanation
+            return (
+                "I couldn't identify the specific data you're looking for. "
+                "Please try rephrasing with table names like 'students' or 'orders'."
+            )
+        return trace.format_text()

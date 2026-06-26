@@ -1,0 +1,921 @@
+[
+  {
+    "question": "show companies",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from companies"
+    ]
+  },
+  {
+    "question": "show contacts",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from contacts"
+    ]
+  },
+  {
+    "question": "show deals",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from deals"
+    ]
+  },
+  {
+    "question": "show activities",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from activities"
+    ]
+  },
+  {
+    "question": "count contacts",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "contacts"
+    ]
+  },
+  {
+    "question": "count deals",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "deals"
+    ]
+  },
+  {
+    "question": "active contacts",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "active",
+      "contacts"
+    ]
+  },
+  {
+    "question": "contacts in acme",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "contacts"
+    ]
+  },
+  {
+    "question": "closed deals",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "closed",
+      "deals"
+    ]
+  },
+  {
+    "question": "show contact names",
+    "category": "projection",
+    "tags": [
+      "projection"
+    ],
+    "expect_contains": [
+      "contacts",
+      "name"
+    ]
+  },
+  {
+    "question": "deals with contacts",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "deals",
+      "contacts"
+    ]
+  },
+  {
+    "question": "total deal amount",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "sum"
+    ],
+    "expect_contains": [
+      "sum(",
+      "deals"
+    ]
+  },
+  {
+    "question": "average deal amount",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "avg"
+    ],
+    "expect_contains": [
+      "avg(",
+      "deals"
+    ]
+  },
+  {
+    "question": "highest deal amount",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "desc"
+    ]
+  },
+  {
+    "question": "top 5 deals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 5",
+      "deals"
+    ]
+  },
+  {
+    "question": "who won the world cup",
+    "category": "entity",
+    "tags": [
+      "negative"
+    ],
+    "expect_error": true
+  },
+  {
+    "question": "list companies",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from companie"
+    ]
+  },
+  {
+    "question": "display companies",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from companie"
+    ]
+  },
+  {
+    "question": "find companies",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from companie"
+    ]
+  },
+  {
+    "question": "get companies",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from companie"
+    ]
+  },
+  {
+    "question": "fetch companies",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from companie"
+    ]
+  },
+  {
+    "question": "count companies",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "companie"
+    ]
+  },
+  {
+    "question": "how many companies",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "companie"
+    ]
+  },
+  {
+    "question": "list contacts",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from contact"
+    ]
+  },
+  {
+    "question": "display contacts",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from contact"
+    ]
+  },
+  {
+    "question": "find contacts",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from contact"
+    ]
+  },
+  {
+    "question": "get contacts",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from contact"
+    ]
+  },
+  {
+    "question": "fetch contacts",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from contact"
+    ]
+  },
+  {
+    "question": "how many contacts",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "contact"
+    ]
+  },
+  {
+    "question": "list deals",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from deal"
+    ]
+  },
+  {
+    "question": "display deals",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from deal"
+    ]
+  },
+  {
+    "question": "find deals",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from deal"
+    ]
+  },
+  {
+    "question": "get deals",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from deal"
+    ]
+  },
+  {
+    "question": "fetch deals",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from deal"
+    ]
+  },
+  {
+    "question": "how many deals",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "deal"
+    ]
+  },
+  {
+    "question": "list activities",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from activitie"
+    ]
+  },
+  {
+    "question": "display activities",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from activitie"
+    ]
+  },
+  {
+    "question": "find activities",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from activitie"
+    ]
+  },
+  {
+    "question": "get activities",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from activitie"
+    ]
+  },
+  {
+    "question": "fetch activities",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from activitie"
+    ]
+  },
+  {
+    "question": "count activities",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "activitie"
+    ]
+  },
+  {
+    "question": "how many activities",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "activitie"
+    ]
+  },
+  {
+    "question": "show deals with contacts",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "deal",
+      "contact"
+    ]
+  },
+  {
+    "question": "activities with contacts",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "activitie",
+      "contact"
+    ]
+  },
+  {
+    "question": "show activities with contacts",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "activitie",
+      "contact"
+    ]
+  },
+  {
+    "question": "top 1 companies",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "companie"
+    ]
+  },
+  {
+    "question": "top 2 companies",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "companie"
+    ]
+  },
+  {
+    "question": "top 3 companies",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "companie"
+    ]
+  },
+  {
+    "question": "top 4 companies",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "companie"
+    ]
+  },
+  {
+    "question": "top 6 companies",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "companie"
+    ]
+  },
+  {
+    "question": "top 8 companies",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "companie"
+    ]
+  },
+  {
+    "question": "top 15 companies",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "companie"
+    ]
+  },
+  {
+    "question": "top 20 companies",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "companie"
+    ]
+  },
+  {
+    "question": "top 25 companies",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "companie"
+    ]
+  },
+  {
+    "question": "top 1 contacts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "contact"
+    ]
+  },
+  {
+    "question": "top 2 contacts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "contact"
+    ]
+  },
+  {
+    "question": "top 3 contacts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "contact"
+    ]
+  },
+  {
+    "question": "top 4 contacts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "contact"
+    ]
+  },
+  {
+    "question": "top 6 contacts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "contact"
+    ]
+  },
+  {
+    "question": "top 8 contacts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "contact"
+    ]
+  },
+  {
+    "question": "top 15 contacts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "contact"
+    ]
+  },
+  {
+    "question": "top 20 contacts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "contact"
+    ]
+  },
+  {
+    "question": "top 25 contacts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "contact"
+    ]
+  },
+  {
+    "question": "top 1 deals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "deal"
+    ]
+  },
+  {
+    "question": "top 2 deals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "deal"
+    ]
+  },
+  {
+    "question": "top 3 deals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "deal"
+    ]
+  },
+  {
+    "question": "top 4 deals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "deal"
+    ]
+  },
+  {
+    "question": "top 6 deals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "deal"
+    ]
+  },
+  {
+    "question": "top 8 deals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "deal"
+    ]
+  },
+  {
+    "question": "top 15 deals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "deal"
+    ]
+  },
+  {
+    "question": "top 20 deals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "deal"
+    ]
+  },
+  {
+    "question": "top 25 deals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "deal"
+    ]
+  },
+  {
+    "question": "top 1 activities",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "activitie"
+    ]
+  },
+  {
+    "question": "top 2 activities",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "activitie"
+    ]
+  },
+  {
+    "question": "top 3 activities",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "activitie"
+    ]
+  },
+  {
+    "question": "top 4 activities",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "activitie"
+    ]
+  },
+  {
+    "question": "top 6 activities",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "activitie"
+    ]
+  },
+  {
+    "question": "top 8 activities",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "activitie"
+    ]
+  },
+  {
+    "question": "top 15 activities",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "activitie"
+    ]
+  },
+  {
+    "question": "top 20 activities",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "activitie"
+    ]
+  },
+  {
+    "question": "top 25 activities",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "activitie"
+    ]
+  },
+  {
+    "question": "list all companies",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from companies"
+    ]
+  },
+  {
+    "question": "list all contacts",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from contacts"
+    ]
+  },
+  {
+    "question": "list all deals",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from deals"
+    ]
+  },
+  {
+    "question": "list all activities",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from activities"
+    ]
+  },
+  {
+    "question": "contacts from acme",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "contacts"
+    ]
+  }
+]

@@ -4,20 +4,50 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "nql"
-version = "1.0.1"
-description = "A lightweight offline Natural Language to SQL engine"
+version = "3.0.0"
+description = "Offline-first, lightweight, plug-and-play Natural Language to SQL engine"
 readme = "README.md"
-requires-python = ">=3.11"
-authors = [
-  { name="Gemini CLI" },
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "NQL Contributors" }]
+keywords = ["nl2sql", "natural-language", "sql", "text-to-sql", "offline", "chatbot"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Database",
 ]
+
+# Core stays tiny and 100% offline: no torch, no transformers, no downloads.
 dependencies = [
-    "fastapi",
-    "uvicorn",
-    "sqlalchemy",
-    "rapidfuzz",
-    "pydantic",
+    "sqlalchemy>=2.0",
+    "rapidfuzz>=3.0",
+    "pydantic>=2.0",
 ]
+
+[project.optional-dependencies]
+# Recommended: static embeddings (numpy-only, ~30MB, no torch).
+semantic = ["model2vec>=0.1.0", "numpy>=1.23"]
+# ONNX quantized embeddings.
+onnx = ["fastembed>=0.3.0", "numpy>=1.23"]
+# Heavy local transformer embeddings (most accurate offline).
+torch = ["sentence-transformers>=2.2", "numpy>=1.23"]
+# LLM re-ranking via any OpenAI-compatible endpoint (never generates SQL).
+llm = ["httpx>=0.24"]
+# Database drivers.
+postgres = ["psycopg2-binary>=2.9"]
+mysql = ["pymysql>=1.1"]
+# HTTP server integration.
+server = ["fastapi>=0.110", "uvicorn>=0.29"]
+# Everything for local development/testing.
+dev = ["pytest>=8.0", "numpy>=1.23", "fastapi>=0.110", "httpx>=0.24"]
+
+[project.urls]
+Homepage = "https://github.com/nql/nql"
+Documentation = "https://github.com/nql/nql#readme"
+
+[tool.setuptools.packages.find]
+include = ["nql*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

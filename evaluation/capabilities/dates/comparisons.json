@@ -1,0 +1,6 @@
+[
+  {"schema": "school", "question": "schools opened after 2022", "kind": "positive", "expect_contains": ["2022", "schools"]},
+  {"schema": "school", "question": "schools opened before 2020", "kind": "positive", "expect_contains": ["2020", "schools"]},
+  {"schema": "ecommerce", "question": "orders after 2023", "kind": "positive", "expect_contains": [">", "2023"]},
+  {"schema": "hospital", "question": "appointments this year", "kind": "positive", "expect_contains": ["appointments"], "optional": true}
+]

@@ -1,0 +1,5 @@
+[
+  {"schema": "school", "question": "newest schools", "kind": "positive", "expect_contains": ["order by", "desc"]},
+  {"schema": "school", "question": "oldest schools", "kind": "positive", "expect_contains": ["order by", "asc"]},
+  {"schema": "ecommerce", "question": "latest orders", "kind": "positive", "expect_contains": ["order by", "desc"]}
+]

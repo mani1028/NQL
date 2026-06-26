@@ -15,11 +15,15 @@ class PluginManager:
         self.plugins.append(plugin)
         
     def get_all_synonyms(self) -> Dict[str, List[str]]:
-        combined = {}
+        combined: Dict[str, List[str]] = {}
         for p in self.plugins:
-            syns = p.get_synonyms()
+            # Support both the Plugin API (get_synonyms) and the NQLPlugin
+            # dataclass-style API (.synonyms attribute).
+            if hasattr(p, "get_synonyms") and callable(getattr(p, "get_synonyms")):
+                syns = p.get_synonyms() or {}
+            else:
+                syns = getattr(p, "synonyms", {}) or {}
             for k, v in syns.items():
-                if k not in combined:
-                    combined[k] = []
+                combined.setdefault(k, [])
                 combined[k].extend(v)
         return combined

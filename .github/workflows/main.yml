@@ -32,6 +32,15 @@ jobs:
     - name: Test with pytest
       run: |
         pytest
+    - name: Evaluation report (regression gate)
+      run: |
+        python -m evaluation.report --ci --min-accuracy 0.90 --json evaluation-results.json
+    - name: Upload evaluation results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: evaluation-results-py${{ matrix.python-version }}
+        path: evaluation-results.json
     - name: Build Package
       run: |
         python setup.py sdist bdist_wheel

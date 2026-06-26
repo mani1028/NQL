@@ -1,0 +1,1789 @@
+[
+  {
+    "question": "show products",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from products"
+    ]
+  },
+  {
+    "question": "show customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customers"
+    ]
+  },
+  {
+    "question": "show orders",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from orders"
+    ]
+  },
+  {
+    "question": "show employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employees"
+    ]
+  },
+  {
+    "question": "show categories",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from categories"
+    ]
+  },
+  {
+    "question": "show suppliers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from suppliers"
+    ]
+  },
+  {
+    "question": "count products",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "products"
+    ]
+  },
+  {
+    "question": "count orders",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "orders"
+    ]
+  },
+  {
+    "question": "count customers",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "customers"
+    ]
+  },
+  {
+    "question": "products over 15",
+    "category": "filter",
+    "tags": [
+      "filter",
+      "numeric"
+    ],
+    "expect_contains": [
+      ">",
+      "products"
+    ]
+  },
+  {
+    "question": "customers in Germany",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "germany",
+      "customers"
+    ]
+  },
+  {
+    "question": "customers in Canada",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "canada",
+      "customers"
+    ]
+  },
+  {
+    "question": "active customers",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "active",
+      "customers"
+    ]
+  },
+  {
+    "question": "pending orders",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "pending",
+      "orders"
+    ]
+  },
+  {
+    "question": "shipped orders",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "shipped",
+      "orders"
+    ]
+  },
+  {
+    "question": "show product names",
+    "category": "projection",
+    "tags": [
+      "projection"
+    ],
+    "expect_contains": [
+      "products",
+      "name"
+    ]
+  },
+  {
+    "question": "orders with customers",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "orders",
+      "customers"
+    ]
+  },
+  {
+    "question": "products with categories",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "products",
+      "categories"
+    ]
+  },
+  {
+    "question": "order details with products",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "order_details",
+      "products"
+    ]
+  },
+  {
+    "question": "average product price",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "avg"
+    ],
+    "expect_contains": [
+      "avg(",
+      "products"
+    ]
+  },
+  {
+    "question": "total freight",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "sum"
+    ],
+    "expect_contains": [
+      "sum(",
+      "freight"
+    ]
+  },
+  {
+    "question": "highest product price",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "desc"
+    ]
+  },
+  {
+    "question": "top 5 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 5",
+      "products"
+    ]
+  },
+  {
+    "question": "newest orders",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "desc"
+    ]
+  },
+  {
+    "question": "what is the weather",
+    "category": "entity",
+    "tags": [
+      "negative"
+    ],
+    "expect_error": true
+  },
+  {
+    "question": "list products",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from product"
+    ]
+  },
+  {
+    "question": "display products",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from product"
+    ]
+  },
+  {
+    "question": "find products",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from product"
+    ]
+  },
+  {
+    "question": "get products",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from product"
+    ]
+  },
+  {
+    "question": "fetch products",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from product"
+    ]
+  },
+  {
+    "question": "how many products",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "product"
+    ]
+  },
+  {
+    "question": "list customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "display customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "find customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "get customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "fetch customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "how many customers",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "customer"
+    ]
+  },
+  {
+    "question": "list orders",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order"
+    ]
+  },
+  {
+    "question": "display orders",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order"
+    ]
+  },
+  {
+    "question": "find orders",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order"
+    ]
+  },
+  {
+    "question": "get orders",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order"
+    ]
+  },
+  {
+    "question": "fetch orders",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order"
+    ]
+  },
+  {
+    "question": "how many orders",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "order"
+    ]
+  },
+  {
+    "question": "list employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employee"
+    ]
+  },
+  {
+    "question": "display employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employee"
+    ]
+  },
+  {
+    "question": "find employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employee"
+    ]
+  },
+  {
+    "question": "get employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employee"
+    ]
+  },
+  {
+    "question": "fetch employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employee"
+    ]
+  },
+  {
+    "question": "count employees",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "employee"
+    ]
+  },
+  {
+    "question": "how many employees",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "employee"
+    ]
+  },
+  {
+    "question": "list categories",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from categorie"
+    ]
+  },
+  {
+    "question": "display categories",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from categorie"
+    ]
+  },
+  {
+    "question": "find categories",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from categorie"
+    ]
+  },
+  {
+    "question": "get categories",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from categorie"
+    ]
+  },
+  {
+    "question": "fetch categories",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from categorie"
+    ]
+  },
+  {
+    "question": "count categories",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "categorie"
+    ]
+  },
+  {
+    "question": "how many categories",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "categorie"
+    ]
+  },
+  {
+    "question": "list suppliers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from supplier"
+    ]
+  },
+  {
+    "question": "display suppliers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from supplier"
+    ]
+  },
+  {
+    "question": "find suppliers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from supplier"
+    ]
+  },
+  {
+    "question": "get suppliers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from supplier"
+    ]
+  },
+  {
+    "question": "fetch suppliers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from supplier"
+    ]
+  },
+  {
+    "question": "count suppliers",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "supplier"
+    ]
+  },
+  {
+    "question": "how many suppliers",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "supplier"
+    ]
+  },
+  {
+    "question": "show shippers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from shipper"
+    ]
+  },
+  {
+    "question": "list shippers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from shipper"
+    ]
+  },
+  {
+    "question": "display shippers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from shipper"
+    ]
+  },
+  {
+    "question": "find shippers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from shipper"
+    ]
+  },
+  {
+    "question": "get shippers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from shipper"
+    ]
+  },
+  {
+    "question": "fetch shippers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from shipper"
+    ]
+  },
+  {
+    "question": "count shippers",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "shipper"
+    ]
+  },
+  {
+    "question": "how many shippers",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "shipper"
+    ]
+  },
+  {
+    "question": "show order_details",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order_detail"
+    ]
+  },
+  {
+    "question": "list order_details",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order_detail"
+    ]
+  },
+  {
+    "question": "display order_details",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order_detail"
+    ]
+  },
+  {
+    "question": "find order_details",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order_detail"
+    ]
+  },
+  {
+    "question": "get order_details",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order_detail"
+    ]
+  },
+  {
+    "question": "fetch order_details",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order_detail"
+    ]
+  },
+  {
+    "question": "count order_details",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "order_detail"
+    ]
+  },
+  {
+    "question": "how many order_details",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "order_detail"
+    ]
+  },
+  {
+    "question": "show orders with customers",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "order",
+      "customer"
+    ]
+  },
+  {
+    "question": "show products with categories",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "product",
+      "categorie"
+    ]
+  },
+  {
+    "question": "order_details with products",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "order_detail",
+      "product"
+    ]
+  },
+  {
+    "question": "show order_details with products",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "order_detail",
+      "product"
+    ]
+  },
+  {
+    "question": "top 10 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 10"
+    ]
+  },
+  {
+    "question": "top 1 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "product"
+    ]
+  },
+  {
+    "question": "top 2 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "product"
+    ]
+  },
+  {
+    "question": "top 3 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "product"
+    ]
+  },
+  {
+    "question": "top 4 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "product"
+    ]
+  },
+  {
+    "question": "top 6 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "product"
+    ]
+  },
+  {
+    "question": "top 8 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "product"
+    ]
+  },
+  {
+    "question": "top 15 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "product"
+    ]
+  },
+  {
+    "question": "top 20 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "product"
+    ]
+  },
+  {
+    "question": "top 25 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "product"
+    ]
+  },
+  {
+    "question": "top 1 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 2 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 3 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 4 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 6 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 8 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 15 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 20 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 25 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 1 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "order"
+    ]
+  },
+  {
+    "question": "top 2 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "order"
+    ]
+  },
+  {
+    "question": "top 3 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "order"
+    ]
+  },
+  {
+    "question": "top 4 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "order"
+    ]
+  },
+  {
+    "question": "top 6 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "order"
+    ]
+  },
+  {
+    "question": "top 8 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "order"
+    ]
+  },
+  {
+    "question": "top 15 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "order"
+    ]
+  },
+  {
+    "question": "top 20 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "order"
+    ]
+  },
+  {
+    "question": "top 25 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "order"
+    ]
+  },
+  {
+    "question": "top 1 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 2 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 3 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 4 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 6 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 8 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 15 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 20 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 25 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 1 categories",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "categorie"
+    ]
+  },
+  {
+    "question": "top 2 categories",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "categorie"
+    ]
+  },
+  {
+    "question": "top 3 categories",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "categorie"
+    ]
+  },
+  {
+    "question": "top 4 categories",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "categorie"
+    ]
+  },
+  {
+    "question": "top 6 categories",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "categorie"
+    ]
+  },
+  {
+    "question": "top 8 categories",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "categorie"
+    ]
+  },
+  {
+    "question": "top 15 categories",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "categorie"
+    ]
+  },
+  {
+    "question": "top 20 categories",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "categorie"
+    ]
+  },
+  {
+    "question": "top 25 categories",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "categorie"
+    ]
+  },
+  {
+    "question": "top 1 suppliers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "supplier"
+    ]
+  },
+  {
+    "question": "top 2 suppliers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "supplier"
+    ]
+  },
+  {
+    "question": "top 3 suppliers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "supplier"
+    ]
+  },
+  {
+    "question": "top 4 suppliers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "supplier"
+    ]
+  },
+  {
+    "question": "top 6 suppliers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "supplier"
+    ]
+  },
+  {
+    "question": "top 8 suppliers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "supplier"
+    ]
+  },
+  {
+    "question": "top 15 suppliers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "supplier"
+    ]
+  },
+  {
+    "question": "top 20 suppliers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "supplier"
+    ]
+  },
+  {
+    "question": "top 25 suppliers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "supplier"
+    ]
+  },
+  {
+    "question": "top 1 shippers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "shipper"
+    ]
+  },
+  {
+    "question": "top 2 shippers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "shipper"
+    ]
+  },
+  {
+    "question": "top 3 shippers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "shipper"
+    ]
+  },
+  {
+    "question": "top 4 shippers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "shipper"
+    ]
+  },
+  {
+    "question": "top 6 shippers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "shipper"
+    ]
+  },
+  {
+    "question": "top 8 shippers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "shipper"
+    ]
+  },
+  {
+    "question": "top 15 shippers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "shipper"
+    ]
+  },
+  {
+    "question": "top 20 shippers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "shipper"
+    ]
+  },
+  {
+    "question": "top 25 shippers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "shipper"
+    ]
+  },
+  {
+    "question": "top 1 order_details",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "order_detail"
+    ]
+  },
+  {
+    "question": "top 2 order_details",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "order_detail"
+    ]
+  },
+  {
+    "question": "top 3 order_details",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "order_detail"
+    ]
+  },
+  {
+    "question": "top 4 order_details",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "order_detail"
+    ]
+  },
+  {
+    "question": "top 6 order_details",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "order_detail"
+    ]
+  },
+  {
+    "question": "top 8 order_details",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "order_detail"
+    ]
+  },
+  {
+    "question": "top 15 order_details",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "order_detail"
+    ]
+  },
+  {
+    "question": "top 20 order_details",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "order_detail"
+    ]
+  },
+  {
+    "question": "top 25 order_details",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "order_detail"
+    ]
+  },
+  {
+    "question": "list all products",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from products"
+    ]
+  },
+  {
+    "question": "list all customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customers"
+    ]
+  },
+  {
+    "question": "list all orders",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from orders"
+    ]
+  },
+  {
+    "question": "list all employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employees"
+    ]
+  },
+  {
+    "question": "list all categories",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from categories"
+    ]
+  },
+  {
+    "question": "list all suppliers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from suppliers"
+    ]
+  },
+  {
+    "question": "customers from Germany",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "germany",
+      "customers"
+    ]
+  },
+  {
+    "question": "customers from Canada",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "canada",
+      "customers"
+    ]
+  },
+  {
+    "question": "list all shippers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from shipper"
+    ]
+  },
+  {
+    "question": "list all order_details",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order_detail"
+    ]
+  }
+]

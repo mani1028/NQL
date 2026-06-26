@@ -11,45 +11,70 @@
             "type": "VARCHAR(100)",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "full name",
-              "label",
-              "title",
-              "schema name"
-            ]
+              "schema name",
+              "schema names"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "is_complete",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "is complete"
-            ]
+              "is complete",
+              "is completes"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "bootstrapped_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "bootstrapped at"
-            ]
+              "bootstrapped at",
+              "bootstrapped ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "updated_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "updated at"
-            ]
+              "updated at",
+              "updated ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
+          "schema bootstrap logs",
           "schema bootstrap log"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [],
+        "unique_constraints": [],
+        "row_count": null
       },
       {
         "name": "directors",
@@ -59,90 +84,159 @@
             "type": "INTEGER",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "ids",
               "id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "school_id",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": "public.schools.school_id",
+            "nullable": false,
+            "unique": true,
             "aliases": [
+              "school ids",
               "school id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "name",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "full name",
-              "name",
-              "label",
-              "title"
-            ]
+              "names",
+              "name"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "email",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "email"
-            ]
+              "email",
+              "emails"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "password",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "passwords",
               "password"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "phone",
             "type": "VARCHAR(20)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "phones",
               "phone"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "is_active",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "is actives",
               "is active"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "created_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "created at"
-            ]
+              "created at",
+              "created ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "updated_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "updated at"
-            ]
+              "updated at",
+              "updated ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
-          "directors"
+          "directors",
+          "director"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [
+          [
+            "school_id"
+          ],
+          [
+            "school_id"
+          ],
+          [
+            "school_id"
+          ]
+        ],
+        "unique_constraints": [
+          [
+            "school_id"
+          ]
+        ],
+        "row_count": null
       },
       {
         "name": "school_payments",
@@ -152,234 +246,387 @@
             "type": "INTEGER",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "ids",
               "id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "school_id",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": "public.schools.school_id",
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "school ids",
               "school id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "director_id",
             "type": "INTEGER",
             "primary_key": false,
             "foreign_key": "public.directors.id",
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "director ids",
               "director id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "school_name",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "full name",
-              "title",
-              "label",
-              "school name"
-            ]
+              "school name",
+              "school names"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "plan_code",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "plan code"
-            ]
+              "plan code",
+              "plan codes"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "plan_name",
             "type": "VARCHAR(150)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "full name",
-              "label",
-              "title",
+              "plan names",
               "plan name"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "billing_cycle",
             "type": "VARCHAR(20)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "billing cycle"
-            ]
+              "billing cycle",
+              "billing cycles"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "razorpay_order_id",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": true,
             "aliases": [
-              "razorpay order id"
-            ]
+              "razorpay order id",
+              "razorpay order ids"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "razorpay_payment_id",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "razorpay payment ids",
               "razorpay payment id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "razorpay_signature",
             "type": "TEXT",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "razorpay signature"
-            ]
+              "razorpay signature",
+              "razorpay signatures"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "amount",
             "type": "NUMERIC(10, 2)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "total",
-              "cost",
-              "value",
-              "amount"
-            ]
+              "amount",
+              "amounts"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "payment_method",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "payment method"
-            ]
+              "payment method",
+              "payment methods"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "payment_type",
             "type": "VARCHAR(30)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "payment types",
               "payment type"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "status",
             "type": "VARCHAR(20)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "status"
-            ]
+              "status",
+              "statu"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "paid_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "paid at"
-            ]
+              "paid at",
+              "paid ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "created_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "created at"
-            ]
+              "created at",
+              "created ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "updated_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "updated at"
-            ]
+              "updated at",
+              "updated ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "headmaster_id",
             "type": "INTEGER",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "headmaster id"
-            ]
+              "headmaster id",
+              "headmaster ids"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "subscription_id",
             "type": "INTEGER",
             "primary_key": false,
             "foreign_key": "public.school_subscriptions.id",
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "subscription id"
-            ]
+              "subscription id",
+              "subscription ids"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "currency",
             "type": "VARCHAR(10)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "currency"
-            ]
+              "currency",
+              "currencys"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "payment_status",
             "type": "VARCHAR(30)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "payment statu",
               "payment status"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "razorpay_subscription_id",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "razorpay subscription ids",
               "razorpay subscription id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "agent_name",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "full name",
-              "agent name",
-              "title",
-              "label"
-            ]
+              "agent names",
+              "agent name"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "note",
             "type": "TEXT",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "note"
-            ]
+              "note",
+              "notes"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
-          "school payments"
+          "school payments",
+          "school payment"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [
+          [
+            "razorpay_order_id"
+          ],
+          [
+            "school_id"
+          ],
+          [
+            "razorpay_order_id"
+          ],
+          [
+            "razorpay_order_id"
+          ]
+        ],
+        "unique_constraints": [
+          [
+            "razorpay_order_id"
+          ]
+        ],
+        "row_count": null
       },
       {
         "name": "super_admin_accounts",
@@ -389,81 +636,138 @@
             "type": "INTEGER",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "ids",
               "id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "username",
             "type": "VARCHAR(120)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": true,
             "aliases": [
+              "usernames",
               "username"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "display_name",
             "type": "VARCHAR(160)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "full name",
               "display name",
-              "label",
-              "title"
-            ]
+              "display names"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "password_hash",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "password hash"
-            ]
+              "password hash",
+              "password hashs"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "is_active",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "is actives",
               "is active"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "last_login_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "last login at"
-            ]
+              "last login at",
+              "last login ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "created_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "created at"
-            ]
+              "created at",
+              "created ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "updated_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "updated at"
-            ]
+              "updated at",
+              "updated ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
-          "super admin accounts"
+          "super admin accounts",
+          "super admin account"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [
+          [
+            "username"
+          ]
+        ],
+        "unique_constraints": [
+          [
+            "username"
+          ]
+        ],
+        "row_count": null
       },
       {
         "name": "headmasters",
@@ -473,54 +777,96 @@
             "type": "INTEGER",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "ids",
               "id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "school_id",
             "type": "VARCHAR",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": true,
             "aliases": [
+              "school ids",
               "school id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "name",
             "type": "VARCHAR",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "full name",
-              "name",
-              "label",
-              "title"
-            ]
+              "names",
+              "name"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "email",
             "type": "VARCHAR",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "email"
-            ]
+              "email",
+              "emails"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "password",
             "type": "VARCHAR",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "passwords",
               "password"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
-          "headmasters"
+          "headmasters",
+          "headmaster"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [
+          [
+            "school_id"
+          ],
+          [
+            "id"
+          ]
+        ],
+        "unique_constraints": [
+          [
+            "school_id"
+          ]
+        ],
+        "row_count": null
       },
       {
         "name": "employees",
@@ -530,138 +876,219 @@
             "type": "INTEGER",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "ids",
               "id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "employee_id",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": true,
             "aliases": [
-              "staff",
-              "worker",
-              "colleague",
+              "employee ids",
               "employee id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "name",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "full name",
-              "name",
-              "label",
-              "title"
-            ]
+              "names",
+              "name"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "email",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "email"
-            ]
+              "email",
+              "emails"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "phone",
             "type": "VARCHAR(20)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "phones",
               "phone"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "position",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "positions",
               "position"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "department",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "department"
-            ]
+              "department",
+              "departments"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "salary_amount",
             "type": "NUMERIC(12, 2)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "pay",
-              "cost",
-              "wage",
-              "compensation",
-              "total",
-              "salary amount",
-              "value"
-            ]
+              "salary amounts",
+              "salary amount"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "salary_type",
             "type": "VARCHAR(20)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "compensation",
-              "pay",
               "salary type",
-              "wage"
-            ]
+              "salary types"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "joining_date",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "joining dates",
               "joining date"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "is_active",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "is actives",
               "is active"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "created_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "created at"
-            ]
+              "created at",
+              "created ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "updated_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "updated at"
-            ]
+              "updated at",
+              "updated ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
-          "employees"
+          "employees",
+          "employee"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [
+          [
+            "employee_id"
+          ],
+          [
+            "employee_id"
+          ],
+          [
+            "is_active"
+          ]
+        ],
+        "unique_constraints": [
+          [
+            "employee_id"
+          ]
+        ],
+        "row_count": null
       },
       {
         "name": "salary_history",
@@ -671,99 +1098,158 @@
             "type": "INTEGER",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "ids",
               "id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "employee_id",
             "type": "INTEGER",
             "primary_key": false,
             "foreign_key": "public.employees.id",
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "staff",
-              "worker",
-              "colleague",
+              "employee ids",
               "employee id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "old_salary",
             "type": "NUMERIC(12, 2)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "compensation",
-              "pay",
-              "old salary",
-              "wage"
-            ]
+              "old salarys",
+              "old salary"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "new_salary",
             "type": "NUMERIC(12, 2)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "compensation",
-              "pay",
-              "new salary",
-              "wage"
-            ]
+              "new salarys",
+              "new salary"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "change_reason",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "change reasons",
               "change reason"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "effective_date",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "effective date"
-            ]
+              "effective date",
+              "effective dates"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "changed_by",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "changed by"
-            ]
+              "changed by",
+              "changed bys"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "notes",
             "type": "TEXT",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "notes"
-            ]
+              "notes",
+              "note"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "created_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "created at"
-            ]
+              "created at",
+              "created ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
           "salary history",
-          "compensation",
-          "pay",
-          "wage"
+          "salary historys"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [
+          [
+            "effective_date"
+          ],
+          [
+            "effective_date"
+          ],
+          [
+            "employee_id"
+          ],
+          [
+            "employee_id"
+          ]
+        ],
+        "unique_constraints": [],
+        "row_count": null
       },
       {
         "name": "super_admin_login_audit",
@@ -773,78 +1259,135 @@
             "type": "BIGINT",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "ids",
               "id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "username",
             "type": "VARCHAR(120)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "usernames",
               "username"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "source",
             "type": "VARCHAR(40)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "sources",
               "source"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "status",
             "type": "VARCHAR(20)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "status"
-            ]
+              "status",
+              "statu"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "ip_address",
             "type": "VARCHAR(64)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "ip addres",
               "ip address"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "user_agent",
             "type": "TEXT",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "user agents",
               "user agent"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "detail",
             "type": "TEXT",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "details",
               "detail"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "created_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "created at"
-            ]
+              "created at",
+              "created ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
-          "super admin login audit"
+          "super admin login audit",
+          "super admin login audits"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [
+          [
+            "username",
+            "created_at"
+          ]
+        ],
+        "unique_constraints": [],
+        "row_count": null
       },
       {
         "name": "notify_table",
@@ -854,69 +1397,119 @@
             "type": "INTEGER",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "ids",
               "id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "school_id",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": "public.schools.school_id",
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "school ids",
               "school id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "title",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "title"
-            ]
+              "title",
+              "titles"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "message",
             "type": "TEXT",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "message"
-            ]
+              "message",
+              "messages"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "notification_type",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "notification type"
-            ]
+              "notification type",
+              "notification types"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "is_read",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "is read"
-            ]
+              "is read",
+              "is reads"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "created_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "created at"
-            ]
+              "created at",
+              "created ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
+          "notify tables",
           "notify table"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [
+          [
+            "school_id"
+          ]
+        ],
+        "unique_constraints": [],
+        "row_count": null
       },
       {
         "name": "payment_notifications",
@@ -926,60 +1519,104 @@
             "type": "INTEGER",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "ids",
               "id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "school_id",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": "public.schools.school_id",
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "school ids",
               "school id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "payment_id",
             "type": "INTEGER",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "payment id"
-            ]
+              "payment id",
+              "payment ids"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "message",
             "type": "TEXT",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "message"
-            ]
+              "message",
+              "messages"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "status",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "status"
-            ]
+              "status",
+              "statu"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "created_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "created at"
-            ]
+              "created at",
+              "created ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
-          "payment notifications"
+          "payment notifications",
+          "payment notification"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [
+          [
+            "school_id"
+          ]
+        ],
+        "unique_constraints": [],
+        "row_count": null
       },
       {
         "name": "subscription_alerts",
@@ -989,78 +1626,134 @@
             "type": "INTEGER",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "ids",
               "id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "school_id",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": "public.schools.school_id",
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "school ids",
               "school id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "alert_type",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "alert types",
               "alert type"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "message",
             "type": "TEXT",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "message"
-            ]
+              "message",
+              "messages"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "is_sent",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "is sent"
-            ]
+              "is sent",
+              "is sents"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "created_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "created at"
-            ]
+              "created at",
+              "created ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "sent_to",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "sent to"
-            ]
+              "sent to",
+              "sent tos"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "note",
             "type": "TEXT",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "note"
-            ]
+              "note",
+              "notes"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
+          "subscription alert",
           "subscription alerts"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [
+          [
+            "school_id"
+          ]
+        ],
+        "unique_constraints": [],
+        "row_count": null
       },
       {
         "name": "plan_extensions",
@@ -1070,60 +1763,100 @@
             "type": "INTEGER",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "ids",
               "id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "school_id",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "school ids",
               "school id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "extended_by",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "extended bys",
               "extended by"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "days_extended",
             "type": "INTEGER",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "days extended"
-            ]
+              "days extended",
+              "days extendeds"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "reason",
             "type": "TEXT",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "reason"
-            ]
+              "reason",
+              "reasons"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "created_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "created at"
-            ]
+              "created at",
+              "created ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
+          "plan extension",
           "plan extensions"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [],
+        "unique_constraints": [],
+        "row_count": null
       },
       {
         "name": "school_notify",
@@ -1133,60 +1866,100 @@
             "type": "INTEGER",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "ids",
               "id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "school_id",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "school ids",
               "school id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "title",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "title"
-            ]
+              "title",
+              "titles"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "message",
             "type": "TEXT",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "message"
-            ]
+              "message",
+              "messages"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "type",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "types",
               "type"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "created_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "created at"
-            ]
+              "created at",
+              "created ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
-          "school notify"
+          "school notify",
+          "school notifys"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [],
+        "unique_constraints": [],
+        "row_count": null
       },
       {
         "name": "schools",
@@ -1196,348 +1969,579 @@
             "type": "INTEGER",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "ids",
               "id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "school_id",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": true,
             "aliases": [
+              "school ids",
               "school id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "name",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "full name",
-              "name",
-              "label",
-              "title"
-            ]
+              "names",
+              "name"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "email",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "email"
-            ]
+              "email",
+              "emails"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "address",
             "type": "TEXT",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "address"
-            ]
+              "address",
+              "addres"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "board",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "board"
-            ]
+              "board",
+              "boards"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "phone",
             "type": "VARCHAR(20)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "phones",
               "phone"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "logo_url",
             "type": "TEXT",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "logo url"
-            ]
+              "logo url",
+              "logo urls"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "current_plan_name",
             "type": "VARCHAR(150)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "current plan name",
-              "label",
-              "title",
-              "full name"
-            ]
+              "current plan names",
+              "current plan name"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "subscription_status",
             "type": "VARCHAR(30)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "subscription statu",
               "subscription status"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "trial_start_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "trial start ats",
               "trial start at"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "trial_end_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "trial end ats",
               "trial end at"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "subscription_start_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "subscription start ats",
               "subscription start at"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "subscription_end_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "subscription end ats",
               "subscription end at"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "last_payment_amount",
             "type": "NUMERIC(12, 2)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "cost",
-              "total",
-              "last payment amount",
-              "value"
-            ]
+              "last payment amounts",
+              "last payment amount"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "last_payment_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "last payment at"
-            ]
+              "last payment at",
+              "last payment ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "access_enabled",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "access enabled"
-            ]
+              "access enabled",
+              "access enableds"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "attendance_frequency",
             "type": "VARCHAR(20)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "attendance frequency"
-            ]
+              "attendance frequency",
+              "attendance frequencys"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "enable_video_attendance",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "enable video attendances",
               "enable video attendance"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "enable_manual_attendance",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "enable manual attendance"
-            ]
+              "enable manual attendance",
+              "enable manual attendances"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "enable_photo_attendance",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "enable photo attendances",
               "enable photo attendance"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "aadhaar_verification_required",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "aadhaar verification required"
-            ]
+              "aadhaar verification required",
+              "aadhaar verification requireds"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "backup_required",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "backup requireds",
               "backup required"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "backup_type",
             "type": "VARCHAR(20)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "backup type"
-            ]
+              "backup type",
+              "backup types"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "backup_frequency",
             "type": "VARCHAR(20)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "backup frequencys",
               "backup frequency"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "status",
             "type": "VARCHAR(20)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "status"
-            ]
+              "status",
+              "statu"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "created_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "created at"
-            ]
+              "created at",
+              "created ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "updated_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "updated at"
-            ]
+              "updated at",
+              "updated ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "backup_content",
             "type": "VARCHAR(30)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "backup contents",
               "backup content"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "backup_schedule",
             "type": "VARCHAR(30)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "backup schedule"
-            ]
+              "backup schedule",
+              "backup schedules"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "custom_branding",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "custom brandings",
               "custom branding"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "reports",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "reports"
-            ]
+              "reports",
+              "report"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "enable_storage_timeline",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "enable storage timeline"
-            ]
+              "enable storage timeline",
+              "enable storage timelines"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "save_attendance_media",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "save attendance media"
-            ]
+              "save attendance media",
+              "save attendance medias"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "media_retention_timeline",
             "type": "VARCHAR(20)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "media retention timelines",
               "media retention timeline"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "enable_promotion",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "enable promotion"
-            ]
+              "enable promotion",
+              "enable promotions"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "subscription_type",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "subscription type"
-            ]
+              "subscription type",
+              "subscription types"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
+          "school",
           "schools"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [
+          [
+            "school_id"
+          ],
+          [
+            "school_id"
+          ],
+          [
+            "school_id"
+          ]
+        ],
+        "unique_constraints": [
+          [
+            "school_id"
+          ]
+        ],
+        "row_count": null
       },
       {
         "name": "pricing_plans",
@@ -1547,213 +2551,366 @@
             "type": "INTEGER",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "ids",
               "id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "title",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "title"
-            ]
+              "title",
+              "titles"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "description",
             "type": "TEXT",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "description"
-            ]
+              "description",
+              "descriptions"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "features",
             "type": "ARRAY",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "features"
-            ]
+              "features",
+              "feature"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "monthly_price",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "monthly price"
-            ]
+              "monthly price",
+              "monthly prices"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "yearly_price",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "yearly prices",
               "yearly price"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "price_label",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "price label"
-            ]
+              "price label",
+              "price labels"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "price_meta",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "price metas",
               "price meta"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "promo_monthly",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "promo monthly"
-            ]
+              "promo monthly",
+              "promo monthlys"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "promo_yearly",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "promo yearlys",
               "promo yearly"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "active",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "active"
-            ]
+              "active",
+              "actives"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "highlighted",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "highlighted"
-            ]
+              "highlighted",
+              "highlighteds"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "created_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "created at"
-            ]
+              "created at",
+              "created ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "updated_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "updated at"
-            ]
+              "updated at",
+              "updated ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "plan_code",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": true,
             "aliases": [
-              "plan code"
-            ]
+              "plan code",
+              "plan codes"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "max_branches",
             "type": "INTEGER",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "max branche",
               "max branches"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "max_students",
             "type": "INTEGER",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "max students"
-            ]
+              "max students",
+              "max student"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "max_staff",
             "type": "INTEGER",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "max staff"
-            ]
+              "max staff",
+              "max staffs"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "features_json",
             "type": "JSONB",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "features json"
-            ]
+              "features json",
+              "features jsons"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "media_retention_days",
             "type": "INTEGER",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "media retention day",
               "media retention days"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "razorpay_plan_id_monthly",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "razorpay plan id monthlys",
               "razorpay plan id monthly"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "razorpay_plan_id_yearly",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "razorpay plan id yearly"
-            ]
+              "razorpay plan id yearly",
+              "razorpay plan id yearlys"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "sort_order",
             "type": "INTEGER",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "sort orders",
               "sort order"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
-          "pricing plans"
+          "pricing plans",
+          "pricing plan"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [
+          [
+            "active"
+          ],
+          [
+            "plan_code"
+          ]
+        ],
+        "unique_constraints": [
+          [
+            "plan_code"
+          ]
+        ],
+        "row_count": null
       },
       {
         "name": "agents",
@@ -1763,116 +2920,204 @@
             "type": "INTEGER",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "ids",
               "id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "username",
             "type": "VARCHAR(120)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": true,
             "aliases": [
+              "usernames",
               "username"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "full_name",
             "type": "VARCHAR(200)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
               "full name",
-              "label",
-              "title"
-            ]
+              "full names"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "email",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": true,
             "aliases": [
-              "email"
-            ]
+              "email",
+              "emails"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "password_hash",
             "type": "VARCHAR(255)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "password hash"
-            ]
+              "password hash",
+              "password hashs"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "is_active",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "is actives",
               "is active"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "can_register_school",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "can register school"
-            ]
+              "can register school",
+              "can register schools"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "can_view_payments",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "can view payment",
               "can view payments"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "can_edit_features",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "can edit feature",
               "can edit features"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "last_login_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "last login at"
-            ]
+              "last login at",
+              "last login ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "created_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "created at"
-            ]
+              "created at",
+              "created ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "updated_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "updated at"
-            ]
+              "updated at",
+              "updated ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
+          "agent",
           "agents"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [
+          [
+            "email"
+          ],
+          [
+            "username"
+          ]
+        ],
+        "unique_constraints": [
+          [
+            "email"
+          ],
+          [
+            "username"
+          ]
+        ],
+        "row_count": null
       },
       {
         "name": "school_subscriptions",
@@ -1882,273 +3127,465 @@
             "type": "INTEGER",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "ids",
               "id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "school_id",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": "public.schools.school_id",
+            "nullable": false,
+            "unique": true,
             "aliases": [
+              "school ids",
               "school id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "director_id",
             "type": "INTEGER",
             "primary_key": false,
             "foreign_key": "public.directors.id",
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "director ids",
               "director id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "current_plan_code",
             "type": "VARCHAR(50)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "current plan code"
-            ]
+              "current plan code",
+              "current plan codes"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "current_plan_name",
             "type": "VARCHAR(150)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "current plan name",
-              "label",
-              "title",
-              "full name"
-            ]
+              "current plan names",
+              "current plan name"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "billing_cycle",
             "type": "VARCHAR(20)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "billing cycle"
-            ]
+              "billing cycle",
+              "billing cycles"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "subscription_status",
             "type": "VARCHAR(30)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "subscription statu",
               "subscription status"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "trial_start_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "trial start ats",
               "trial start at"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "trial_end_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "trial end ats",
               "trial end at"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "subscription_start_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "subscription start ats",
               "subscription start at"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "subscription_end_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "subscription end ats",
               "subscription end at"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "grace_end_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "grace end ats",
               "grace end at"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "access_enabled",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "access enabled"
-            ]
+              "access enabled",
+              "access enableds"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "auto_renew",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "auto renew"
-            ]
+              "auto renew",
+              "auto renews"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "trial_used",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "trial useds",
               "trial used"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "last_payment_id",
             "type": "INTEGER",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "last payment id"
-            ]
+              "last payment id",
+              "last payment ids"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "last_payment_amount",
             "type": "NUMERIC(12, 2)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "cost",
-              "total",
-              "last payment amount",
-              "value"
-            ]
+              "last payment amounts",
+              "last payment amount"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "last_payment_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "last payment at"
-            ]
+              "last payment at",
+              "last payment ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "next_due_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "next due at"
-            ]
+              "next due at",
+              "next due ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "notified_7d",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "notified 7d"
-            ]
+              "notified 7d",
+              "notified 7ds"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "notified_3d",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "notified 3ds",
               "notified 3d"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "notified_1d",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "notified 1d"
-            ]
+              "notified 1d",
+              "notified 1ds"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "notified_expired",
             "type": "BOOLEAN",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "notified expired"
-            ]
+              "notified expired",
+              "notified expireds"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "created_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "created at"
-            ]
+              "created at",
+              "created ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "updated_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "updated at"
-            ]
+              "updated at",
+              "updated ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "custom_max_branches",
             "type": "INTEGER",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "custom max branches"
-            ]
+              "custom max branches",
+              "custom max branche"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "plan_id",
             "type": "INTEGER",
             "primary_key": false,
             "foreign_key": "public.pricing_plans.id",
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "plan id"
-            ]
+              "plan id",
+              "plan ids"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "razorpay_subscription_id",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
+              "razorpay subscription ids",
               "razorpay subscription id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "razorpay_customer_id",
             "type": "VARCHAR(100)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "razorpay customer id"
-            ]
+              "razorpay customer id",
+              "razorpay customer ids"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
-          "school subscriptions"
+          "school subscriptions",
+          "school subscription"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [
+          [
+            "school_id"
+          ],
+          [
+            "school_id"
+          ],
+          [
+            "school_id"
+          ],
+          [
+            "subscription_status"
+          ],
+          [
+            "school_id"
+          ]
+        ],
+        "unique_constraints": [
+          [
+            "school_id"
+          ]
+        ],
+        "row_count": null
       },
       {
         "name": "academic_years",
@@ -2158,60 +3595,108 @@
             "type": "INTEGER",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "year ids",
               "year id"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "year_label",
             "type": "VARCHAR(20)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": true,
             "aliases": [
-              "year label"
-            ]
+              "year label",
+              "year labels"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "status",
             "type": "VARCHAR(20)",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "status"
-            ]
+              "status",
+              "statu"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "start_date",
             "type": "DATE",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "start dates",
               "start date"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "end_date",
             "type": "DATE",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "end date"
-            ]
+              "end date",
+              "end dates"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "created_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "created at"
-            ]
+              "created at",
+              "created ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
+          "academic year",
           "academic years"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [
+          [
+            "year_label"
+          ]
+        ],
+        "unique_constraints": [
+          [
+            "year_label"
+          ]
+        ],
+        "row_count": null
       },
       {
         "name": "system_settings",
@@ -2221,42 +3706,70 @@
             "type": "VARCHAR(100)",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "keys",
               "key"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "value",
             "type": "TEXT",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "value"
-            ]
+              "value",
+              "values"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "description",
             "type": "TEXT",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": true,
+            "unique": false,
             "aliases": [
-              "description"
-            ]
+              "description",
+              "descriptions"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           },
           {
             "name": "updated_at",
             "type": "TIMESTAMP",
             "primary_key": false,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
-              "updated at"
-            ]
+              "updated at",
+              "updated ats"
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
+          "system setting",
           "system settings"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [],
+        "unique_constraints": [],
+        "row_count": null
       },
       {
         "name": "alembic_version",
@@ -2266,15 +3779,25 @@
             "type": "VARCHAR(32)",
             "primary_key": true,
             "foreign_key": null,
+            "nullable": false,
+            "unique": false,
             "aliases": [
+              "version nums",
               "version num"
-            ]
+            ],
+            "sample_values": [],
+            "min_value": null,
+            "max_value": null
           }
         ],
         "aliases": [
-          "alembic version"
+          "alembic version",
+          "alembic versions"
         ],
-        "schema_name": "public"
+        "schema_name": "public",
+        "indexes": [],
+        "unique_constraints": [],
+        "row_count": null
       }
     ],
     "schema_name": "public",

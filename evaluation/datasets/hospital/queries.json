@@ -1,0 +1,910 @@
+[
+  {
+    "question": "show patients",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from patients"
+    ]
+  },
+  {
+    "question": "show doctors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from doctors"
+    ]
+  },
+  {
+    "question": "show appointments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from appointments"
+    ]
+  },
+  {
+    "question": "show prescriptions",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from prescriptions"
+    ]
+  },
+  {
+    "question": "count patients",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "patients"
+    ]
+  },
+  {
+    "question": "how many patients",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "patients"
+    ]
+  },
+  {
+    "question": "count doctors",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "doctors"
+    ]
+  },
+  {
+    "question": "female patients",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "female",
+      "patients"
+    ]
+  },
+  {
+    "question": "male patients",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "male",
+      "patients"
+    ]
+  },
+  {
+    "question": "scheduled appointments",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "scheduled",
+      "appointments"
+    ]
+  },
+  {
+    "question": "cardiology doctors",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "cardiology",
+      "doctors"
+    ]
+  },
+  {
+    "question": "show patient names",
+    "category": "projection",
+    "tags": [
+      "projection"
+    ],
+    "expect_contains": [
+      "patients",
+      "name"
+    ]
+  },
+  {
+    "question": "appointments with patients",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "appointments",
+      "patients"
+    ]
+  },
+  {
+    "question": "average patient age",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "avg"
+    ],
+    "expect_contains": [
+      "avg(",
+      "patients"
+    ]
+  },
+  {
+    "question": "oldest patients",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "asc"
+    ]
+  },
+  {
+    "question": "what is the weather",
+    "category": "entity",
+    "tags": [
+      "negative"
+    ],
+    "expect_error": true
+  },
+  {
+    "question": "list patients",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from patient"
+    ]
+  },
+  {
+    "question": "display patients",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from patient"
+    ]
+  },
+  {
+    "question": "find patients",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from patient"
+    ]
+  },
+  {
+    "question": "get patients",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from patient"
+    ]
+  },
+  {
+    "question": "fetch patients",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from patient"
+    ]
+  },
+  {
+    "question": "list doctors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from doctor"
+    ]
+  },
+  {
+    "question": "display doctors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from doctor"
+    ]
+  },
+  {
+    "question": "find doctors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from doctor"
+    ]
+  },
+  {
+    "question": "get doctors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from doctor"
+    ]
+  },
+  {
+    "question": "fetch doctors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from doctor"
+    ]
+  },
+  {
+    "question": "how many doctors",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "doctor"
+    ]
+  },
+  {
+    "question": "list appointments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from appointment"
+    ]
+  },
+  {
+    "question": "display appointments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from appointment"
+    ]
+  },
+  {
+    "question": "find appointments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from appointment"
+    ]
+  },
+  {
+    "question": "get appointments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from appointment"
+    ]
+  },
+  {
+    "question": "fetch appointments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from appointment"
+    ]
+  },
+  {
+    "question": "count appointments",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "appointment"
+    ]
+  },
+  {
+    "question": "how many appointments",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "appointment"
+    ]
+  },
+  {
+    "question": "list prescriptions",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from prescription"
+    ]
+  },
+  {
+    "question": "display prescriptions",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from prescription"
+    ]
+  },
+  {
+    "question": "find prescriptions",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from prescription"
+    ]
+  },
+  {
+    "question": "get prescriptions",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from prescription"
+    ]
+  },
+  {
+    "question": "fetch prescriptions",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from prescription"
+    ]
+  },
+  {
+    "question": "count prescriptions",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "prescription"
+    ]
+  },
+  {
+    "question": "how many prescriptions",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "prescription"
+    ]
+  },
+  {
+    "question": "show appointments with patients",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "appointment",
+      "patient"
+    ]
+  },
+  {
+    "question": "prescriptions with patients",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "prescription",
+      "patient"
+    ]
+  },
+  {
+    "question": "show prescriptions with patients",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "prescription",
+      "patient"
+    ]
+  },
+  {
+    "question": "top 5 patients",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 5"
+    ]
+  },
+  {
+    "question": "top 1 patients",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "patient"
+    ]
+  },
+  {
+    "question": "top 2 patients",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "patient"
+    ]
+  },
+  {
+    "question": "top 3 patients",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "patient"
+    ]
+  },
+  {
+    "question": "top 4 patients",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "patient"
+    ]
+  },
+  {
+    "question": "top 6 patients",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "patient"
+    ]
+  },
+  {
+    "question": "top 8 patients",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "patient"
+    ]
+  },
+  {
+    "question": "top 15 patients",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "patient"
+    ]
+  },
+  {
+    "question": "top 20 patients",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "patient"
+    ]
+  },
+  {
+    "question": "top 25 patients",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "patient"
+    ]
+  },
+  {
+    "question": "top 1 doctors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "doctor"
+    ]
+  },
+  {
+    "question": "top 2 doctors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "doctor"
+    ]
+  },
+  {
+    "question": "top 3 doctors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "doctor"
+    ]
+  },
+  {
+    "question": "top 4 doctors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "doctor"
+    ]
+  },
+  {
+    "question": "top 6 doctors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "doctor"
+    ]
+  },
+  {
+    "question": "top 8 doctors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "doctor"
+    ]
+  },
+  {
+    "question": "top 15 doctors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "doctor"
+    ]
+  },
+  {
+    "question": "top 20 doctors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "doctor"
+    ]
+  },
+  {
+    "question": "top 25 doctors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "doctor"
+    ]
+  },
+  {
+    "question": "top 1 appointments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "appointment"
+    ]
+  },
+  {
+    "question": "top 2 appointments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "appointment"
+    ]
+  },
+  {
+    "question": "top 3 appointments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "appointment"
+    ]
+  },
+  {
+    "question": "top 4 appointments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "appointment"
+    ]
+  },
+  {
+    "question": "top 6 appointments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "appointment"
+    ]
+  },
+  {
+    "question": "top 8 appointments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "appointment"
+    ]
+  },
+  {
+    "question": "top 15 appointments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "appointment"
+    ]
+  },
+  {
+    "question": "top 20 appointments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "appointment"
+    ]
+  },
+  {
+    "question": "top 25 appointments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "appointment"
+    ]
+  },
+  {
+    "question": "top 1 prescriptions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "prescription"
+    ]
+  },
+  {
+    "question": "top 2 prescriptions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "prescription"
+    ]
+  },
+  {
+    "question": "top 3 prescriptions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "prescription"
+    ]
+  },
+  {
+    "question": "top 4 prescriptions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "prescription"
+    ]
+  },
+  {
+    "question": "top 6 prescriptions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "prescription"
+    ]
+  },
+  {
+    "question": "top 8 prescriptions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "prescription"
+    ]
+  },
+  {
+    "question": "top 15 prescriptions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "prescription"
+    ]
+  },
+  {
+    "question": "top 20 prescriptions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "prescription"
+    ]
+  },
+  {
+    "question": "top 25 prescriptions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "prescription"
+    ]
+  },
+  {
+    "question": "list all patients",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from patients"
+    ]
+  },
+  {
+    "question": "list all doctors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from doctors"
+    ]
+  },
+  {
+    "question": "list all appointments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from appointments"
+    ]
+  },
+  {
+    "question": "list all prescriptions",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from prescriptions"
+    ]
+  }
+]

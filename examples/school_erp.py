@@ -1,45 +1,45 @@
-from nql import ERPBot, Config
-from nql.plugins import SchoolERPPlugin
+"""NQL quick-start example.
 
-# 1. Initialize Bot with professional config
-config = Config(
-    default_limit=50,
-    enable_explain=True,
-    confidence_auto=0.8
-)
+Run against any SQLite/Postgres/MySQL database. This demo uses generic English
+that maps directly to the schema (no domain plugin required), then shows how an
+optional plugin adds domain synonyms.
+"""
+from nql import NQL, Config
 
-bot = ERPBot(
-    connection_url="sqlite:///school_demo.db",
-    config=config
-)
+# 1. Connect — auto-selects the best installed semantic backend (offline-safe).
+bot = NQL("sqlite:///school_demo.db", config=Config(default_limit=50))
 
-# 2. Register Domain Plugin for synonyms
-bot.register_plugin(SchoolERPPlugin())
+print("Active backend:", bot.active_backend)
 
-# 3. Simple Usage
+# 2. Basic query
 print("\n--- Basic Query ---")
-resp = bot.ask("Show all students")
-print(f"SQL: {resp.sql}")
+print(bot.ask("show all students").sql)
 
-print("\n--- Projection Engine (Phase 2) ---")
-resp = bot.ask("only student names")
-print(f"SQL: {resp.sql}") # Expected: SELECT name FROM students
+# 3. Projection (column selection)
+print("\n--- Projection ---")
+print(bot.ask("show student names").sql)
 
-print("\n--- Multi-Turn Conversation (Phase 4) ---")
-session_id = "demo_user"
-bot.ask("Show students", session_id=session_id)
-resp = bot.ask("only girls", session_id=session_id)
-print(f"Turn 2 SQL: {resp.sql}") # Expected filter on gender
+# 4. Filtering from real data values (no hardcoded synonyms)
+print("\n--- Value Filter ---")
+print(bot.ask("show female students").sql)
 
-resp = bot.ask("above 90 marks", session_id=session_id)
-print(f"Turn 3 SQL: {resp.sql}") # Expected filter on gender AND marks
+# 5. Numeric comparison
+print("\n--- Comparison ---")
+print(bot.ask("students with marks over 90").sql)
 
-# 4. Explain Mode
-print("\n--- Explain Mode ---")
-resp = bot.ask("top 10 students by marks", explain=True)
-print(f"Explanation: {resp.explanation}")
+# 6. Multi-turn conversation
+print("\n--- Multi-Turn ---")
+sid = "demo_user"
+bot.ask("show students", session_id=sid)
+print(bot.ask("only female", session_id=sid).sql)
+print(bot.ask("highest marks", session_id=sid).sql)
 
-# 5. Schema Health Report
-print("\n--- Schema Health ---")
-report = bot.schema_report()
-print(f"Tables: {report['tables']}, Aliases: {report['aliases']}")
+# 7. Output formats
+print("\n--- Markdown ---")
+print(bot.markdown("show students"))
+
+# 8. Optional domain plugin (adds synonyms like pupil -> student)
+print("\n--- With Plugin ---")
+from nql.plugins import SchoolERPPlugin
+bot_plugin = NQL("sqlite:///school_demo.db", config=Config(plugins=[SchoolERPPlugin()]))
+print(bot_plugin.ask("show pupils").sql)

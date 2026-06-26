@@ -1,0 +1,1583 @@
+[
+  {
+    "question": "show films",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from films"
+    ]
+  },
+  {
+    "question": "show customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customers"
+    ]
+  },
+  {
+    "question": "show actors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from actors"
+    ]
+  },
+  {
+    "question": "show rentals",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from rentals"
+    ]
+  },
+  {
+    "question": "show payments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payments"
+    ]
+  },
+  {
+    "question": "count films",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "films"
+    ]
+  },
+  {
+    "question": "count customers",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "customers"
+    ]
+  },
+  {
+    "question": "count rentals",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "rentals"
+    ]
+  },
+  {
+    "question": "customers in London",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "london",
+      "customers"
+    ]
+  },
+  {
+    "question": "customers in USA",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "usa",
+      "customers"
+    ]
+  },
+  {
+    "question": "active customers",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "customers"
+    ]
+  },
+  {
+    "question": "PG films",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "films",
+      "pg"
+    ]
+  },
+  {
+    "question": "show film titles",
+    "category": "projection",
+    "tags": [
+      "projection"
+    ],
+    "expect_contains": [
+      "films",
+      "title"
+    ]
+  },
+  {
+    "question": "show actor names",
+    "category": "projection",
+    "tags": [
+      "projection"
+    ],
+    "expect_contains": [
+      "actors",
+      "first_name"
+    ]
+  },
+  {
+    "question": "rentals with customers",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "rentals",
+      "customers"
+    ]
+  },
+  {
+    "question": "films with categories",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "films",
+      "categories"
+    ]
+  },
+  {
+    "question": "average rental rate",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "avg"
+    ],
+    "expect_contains": [
+      "avg(",
+      "films"
+    ]
+  },
+  {
+    "question": "total payment amount",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "sum"
+    ],
+    "expect_contains": [
+      "sum(",
+      "payments"
+    ]
+  },
+  {
+    "question": "highest rental rate",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "desc"
+    ]
+  },
+  {
+    "question": "latest rentals",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "desc"
+    ]
+  },
+  {
+    "question": "top 10 films",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 10",
+      "films"
+    ]
+  },
+  {
+    "question": "what is the weather",
+    "category": "entity",
+    "tags": [
+      "negative"
+    ],
+    "expect_error": true
+  },
+  {
+    "question": "list films",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from film"
+    ]
+  },
+  {
+    "question": "display films",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from film"
+    ]
+  },
+  {
+    "question": "find films",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from film"
+    ]
+  },
+  {
+    "question": "get films",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from film"
+    ]
+  },
+  {
+    "question": "fetch films",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from film"
+    ]
+  },
+  {
+    "question": "how many films",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "film"
+    ]
+  },
+  {
+    "question": "list customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "display customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "find customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "get customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "fetch customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "how many customers",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "customer"
+    ]
+  },
+  {
+    "question": "list actors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from actor"
+    ]
+  },
+  {
+    "question": "display actors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from actor"
+    ]
+  },
+  {
+    "question": "find actors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from actor"
+    ]
+  },
+  {
+    "question": "get actors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from actor"
+    ]
+  },
+  {
+    "question": "fetch actors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from actor"
+    ]
+  },
+  {
+    "question": "count actors",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "actor"
+    ]
+  },
+  {
+    "question": "how many actors",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "actor"
+    ]
+  },
+  {
+    "question": "list rentals",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from rental"
+    ]
+  },
+  {
+    "question": "display rentals",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from rental"
+    ]
+  },
+  {
+    "question": "find rentals",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from rental"
+    ]
+  },
+  {
+    "question": "get rentals",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from rental"
+    ]
+  },
+  {
+    "question": "fetch rentals",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from rental"
+    ]
+  },
+  {
+    "question": "how many rentals",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "rental"
+    ]
+  },
+  {
+    "question": "list payments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payment"
+    ]
+  },
+  {
+    "question": "display payments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payment"
+    ]
+  },
+  {
+    "question": "find payments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payment"
+    ]
+  },
+  {
+    "question": "get payments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payment"
+    ]
+  },
+  {
+    "question": "fetch payments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payment"
+    ]
+  },
+  {
+    "question": "count payments",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "payment"
+    ]
+  },
+  {
+    "question": "how many payments",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "payment"
+    ]
+  },
+  {
+    "question": "show staff",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from staff"
+    ]
+  },
+  {
+    "question": "list staff",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from staff"
+    ]
+  },
+  {
+    "question": "display staff",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from staff"
+    ]
+  },
+  {
+    "question": "find staff",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from staff"
+    ]
+  },
+  {
+    "question": "get staff",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from staff"
+    ]
+  },
+  {
+    "question": "fetch staff",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from staff"
+    ]
+  },
+  {
+    "question": "count staff",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "staff"
+    ]
+  },
+  {
+    "question": "how many staff",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "staff"
+    ]
+  },
+  {
+    "question": "show inventory",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from inventory"
+    ]
+  },
+  {
+    "question": "list inventory",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from inventory"
+    ]
+  },
+  {
+    "question": "display inventory",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from inventory"
+    ]
+  },
+  {
+    "question": "find inventory",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from inventory"
+    ]
+  },
+  {
+    "question": "get inventory",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from inventory"
+    ]
+  },
+  {
+    "question": "fetch inventory",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from inventory"
+    ]
+  },
+  {
+    "question": "count inventory",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "inventory"
+    ]
+  },
+  {
+    "question": "how many inventory",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "inventory"
+    ]
+  },
+  {
+    "question": "show rentals with customers",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "rental",
+      "customer"
+    ]
+  },
+  {
+    "question": "show films with categories",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "film",
+      "categorie"
+    ]
+  },
+  {
+    "question": "payments with customers",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "payment",
+      "customer"
+    ]
+  },
+  {
+    "question": "show payments with customers",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "payment",
+      "customer"
+    ]
+  },
+  {
+    "question": "G films",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "g"
+    ]
+  },
+  {
+    "question": "top 5 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 5"
+    ]
+  },
+  {
+    "question": "top 1 films",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "film"
+    ]
+  },
+  {
+    "question": "top 2 films",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "film"
+    ]
+  },
+  {
+    "question": "top 3 films",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "film"
+    ]
+  },
+  {
+    "question": "top 4 films",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "film"
+    ]
+  },
+  {
+    "question": "top 6 films",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "film"
+    ]
+  },
+  {
+    "question": "top 8 films",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "film"
+    ]
+  },
+  {
+    "question": "top 15 films",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "film"
+    ]
+  },
+  {
+    "question": "top 20 films",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "film"
+    ]
+  },
+  {
+    "question": "top 25 films",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "film"
+    ]
+  },
+  {
+    "question": "top 1 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 2 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 3 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 4 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 6 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 8 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 15 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 20 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 25 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 1 actors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "actor"
+    ]
+  },
+  {
+    "question": "top 2 actors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "actor"
+    ]
+  },
+  {
+    "question": "top 3 actors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "actor"
+    ]
+  },
+  {
+    "question": "top 4 actors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "actor"
+    ]
+  },
+  {
+    "question": "top 6 actors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "actor"
+    ]
+  },
+  {
+    "question": "top 8 actors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "actor"
+    ]
+  },
+  {
+    "question": "top 15 actors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "actor"
+    ]
+  },
+  {
+    "question": "top 20 actors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "actor"
+    ]
+  },
+  {
+    "question": "top 25 actors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "actor"
+    ]
+  },
+  {
+    "question": "top 1 rentals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "rental"
+    ]
+  },
+  {
+    "question": "top 2 rentals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "rental"
+    ]
+  },
+  {
+    "question": "top 3 rentals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "rental"
+    ]
+  },
+  {
+    "question": "top 4 rentals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "rental"
+    ]
+  },
+  {
+    "question": "top 6 rentals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "rental"
+    ]
+  },
+  {
+    "question": "top 8 rentals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "rental"
+    ]
+  },
+  {
+    "question": "top 15 rentals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "rental"
+    ]
+  },
+  {
+    "question": "top 20 rentals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "rental"
+    ]
+  },
+  {
+    "question": "top 25 rentals",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "rental"
+    ]
+  },
+  {
+    "question": "top 1 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 2 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 3 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 4 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 6 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 8 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 15 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 20 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 25 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 1 staff",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "staff"
+    ]
+  },
+  {
+    "question": "top 2 staff",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "staff"
+    ]
+  },
+  {
+    "question": "top 3 staff",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "staff"
+    ]
+  },
+  {
+    "question": "top 4 staff",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "staff"
+    ]
+  },
+  {
+    "question": "top 6 staff",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "staff"
+    ]
+  },
+  {
+    "question": "top 8 staff",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "staff"
+    ]
+  },
+  {
+    "question": "top 15 staff",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "staff"
+    ]
+  },
+  {
+    "question": "top 20 staff",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "staff"
+    ]
+  },
+  {
+    "question": "top 25 staff",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "staff"
+    ]
+  },
+  {
+    "question": "top 1 inventory",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "inventory"
+    ]
+  },
+  {
+    "question": "top 2 inventory",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "inventory"
+    ]
+  },
+  {
+    "question": "top 3 inventory",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "inventory"
+    ]
+  },
+  {
+    "question": "top 4 inventory",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "inventory"
+    ]
+  },
+  {
+    "question": "top 6 inventory",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "inventory"
+    ]
+  },
+  {
+    "question": "top 8 inventory",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "inventory"
+    ]
+  },
+  {
+    "question": "top 15 inventory",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "inventory"
+    ]
+  },
+  {
+    "question": "top 20 inventory",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "inventory"
+    ]
+  },
+  {
+    "question": "top 25 inventory",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "inventory"
+    ]
+  },
+  {
+    "question": "list all films",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from films"
+    ]
+  },
+  {
+    "question": "list all customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customers"
+    ]
+  },
+  {
+    "question": "list all actors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from actors"
+    ]
+  },
+  {
+    "question": "list all rentals",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from rentals"
+    ]
+  },
+  {
+    "question": "list all payments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payments"
+    ]
+  },
+  {
+    "question": "customers from London",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "london",
+      "customers"
+    ]
+  },
+  {
+    "question": "customers from USA",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "usa",
+      "customers"
+    ]
+  },
+  {
+    "question": "list all staff",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from staff"
+    ]
+  },
+  {
+    "question": "list all inventory",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from inventory"
+    ]
+  }
+]

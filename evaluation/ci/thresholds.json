@@ -1,0 +1,25 @@
+{
+  "version": "1.0-targets",
+  "description": "v1.0 credibility targets — raise CI gates as corpus grows",
+  "corpora_min": 10,
+  "queries_min": 1000,
+  "overall_accuracy_min": 0.90,
+  "subsystems": {
+    "entity_selection": 0.98,
+    "projection_selection": 0.95,
+    "filter_extraction": 0.94,
+    "join_planning": 0.90,
+    "aggregation_detection": 0.82,
+    "sort_detection": 0.88,
+    "confidence_calibration": 0.91,
+    "ambiguity_handling": 0.96
+  },
+  "performance": {
+    "core_idle_memory_mb_max": 100,
+    "cold_import_s_max": 1.0
+  },
+  "ci_floor": {
+    "overall_accuracy_min": 0.75,
+    "note": "Conservative floor while corpus grows toward v1.0 targets"
+  }
+}

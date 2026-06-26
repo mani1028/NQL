@@ -1,71 +1,36 @@
-import pytest
-from sqlalchemy import create_engine, Column, Integer, String, ForeignKey
-from sqlalchemy.orm import declarative_base, sessionmaker
-from nql import ERPBot
-import os
+"""Multi-turn memory and context handling."""
 
-Base = declarative_base()
 
-class Student(Base):
-    __tablename__ = 'students'
-    id = Column(Integer, primary_key=True)
-    name = Column(String)
-    marks = Column(Integer)
-    gender = Column(String)
+def test_followup_filter_inheritance(nql):
+    sid = "mt1"
+    r1 = nql.ask("show students", session_id=sid)
+    assert len(r1.rows) == 4
 
-@pytest.fixture
-def test_db():
-    db_url = "sqlite:///multiturn_test.db"
-    if os.path.exists("multiturn_test.db"): os.remove("multiturn_test.db")
-    engine = create_engine(db_url)
-    Base.metadata.create_all(engine)
-    Session = sessionmaker(bind=engine)
-    session = Session()
-    session.add_all([
-        Student(name="Alice", marks=90, gender="Female"),
-        Student(name="Bob", marks=75, gender="Male"),
-        Student(name="Charlie", marks=85, gender="Male"),
-        Student(name="Diana", marks=95, gender="Female")
-    ])
-    session.commit()
-    yield db_url
-    if os.path.exists("multiturn_test.db"): os.remove("multiturn_test.db")
+    r2 = nql.ask("only female", session_id=sid)
+    assert "female" in r2.sql.lower()
+    assert len(r2.rows) == 2
 
-def test_multi_turn_filtering(test_db):
-    bot = ERPBot(test_db)
-    session_id = "test_session"
-    
-    # Turn 1
-    resp1 = bot.ask("Show students", session_id=session_id)
-    assert len(resp1.rows) == 4
-    
-    # Turn 2
-    resp2 = bot.ask("only girls", session_id=session_id)
-    assert "students" in resp2.sql.lower()
-    assert "female" in resp2.sql.lower()
-    assert len(resp2.rows) == 2
-    
-    # Turn 3
-    resp3 = bot.ask("above 90 marks", session_id=session_id)
-    
-    # DEBUG
-    print(f"\nDEBUG Turn 3 SQL: {resp3.sql}")
-    print(f"DEBUG Turn 3 Rows: {resp3.rows}")
-    
-    assert "female" in resp3.sql.lower()
-    assert "90" in resp3.sql
-    assert len(resp3.rows) == 1
-    assert resp3.rows[0]['name'] == "Diana"
+    r3 = nql.ask("highest marks", session_id=sid)
+    assert "order by" in r3.sql.lower()
+    assert "desc" in r3.sql.lower()
+    # The female filter should still be in effect.
+    assert "female" in r3.sql.lower()
+    assert r3.rows[0]["name"] == "Diana"
 
-def test_multi_turn_limit_sort(test_db):
-    bot = ERPBot(test_db)
-    session_id = "test_session_2"
-    bot.ask("Show students", session_id=session_id)
-    resp2 = bot.ask("highest marks", session_id=session_id)
-    assert "ORDER BY" in resp2.sql
-    assert "DESC" in resp2.sql
-    assert resp2.rows[0]['name'] == "Diana"
-    resp3 = bot.ask("top 2", session_id=session_id)
-    assert len(resp3.rows) == 2
-    assert resp3.rows[0]['name'] == "Diana"
-    assert resp3.rows[1]['name'] == "Alice"
+
+def test_no_cross_entity_leak(nql):
+    sid = "mt2"
+    nql.ask("show female students", session_id=sid)
+    # Switching primary entity must NOT inherit the student filter.
+    r = nql.ask("show active schools", session_id=sid)
+    assert "schools" in r.sql.lower()
+    assert "gender" not in r.sql.lower()
+    assert "marks" not in r.sql.lower()
+
+
+def test_reset_clears_context(nql):
+    sid = "mt3"
+    nql.ask("show female students", session_id=sid)
+    nql.ask("/reset", session_id=sid)
+    ctx = nql.memory.get_context(sid)
+    assert ctx.last_table is None

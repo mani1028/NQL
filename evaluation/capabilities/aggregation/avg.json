@@ -1,0 +1,7 @@
+[
+  {"schema": "chinook", "question": "average invoice total", "kind": "positive", "expect_contains": ["avg(", "invoices"]},
+  {"schema": "ecommerce", "question": "average order total", "kind": "positive", "expect_contains": ["avg(", "orders"]},
+  {"schema": "school", "question": "average fees", "kind": "positive", "expect_contains": ["avg(", "fees"]},
+  {"schema": "school", "question": "mean marks", "kind": "positive", "expect_contains": ["avg(", "marks"]},
+  {"schema": "hospital", "question": "average patient age", "kind": "positive", "expect_contains": ["avg(", "patients"]}
+]

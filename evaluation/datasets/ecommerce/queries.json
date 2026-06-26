@@ -1,0 +1,751 @@
+[
+  {
+    "question": "show customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customers"
+    ]
+  },
+  {
+    "question": "show orders",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from orders"
+    ]
+  },
+  {
+    "question": "show products",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from products"
+    ]
+  },
+  {
+    "question": "count orders",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "orders"
+    ]
+  },
+  {
+    "question": "count customers",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "customers"
+    ]
+  },
+  {
+    "question": "count products",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "products"
+    ]
+  },
+  {
+    "question": "products over 100",
+    "category": "filter",
+    "tags": [
+      "filter",
+      "numeric"
+    ],
+    "expect_contains": [
+      ">",
+      "products"
+    ]
+  },
+  {
+    "question": "customers in USA",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "usa",
+      "customers"
+    ]
+  },
+  {
+    "question": "active customers",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "active",
+      "customers"
+    ]
+  },
+  {
+    "question": "pending orders",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "pending",
+      "orders"
+    ]
+  },
+  {
+    "question": "show product titles",
+    "category": "projection",
+    "tags": [
+      "projection"
+    ],
+    "expect_contains": [
+      "title",
+      "products"
+    ]
+  },
+  {
+    "question": "show furniture products",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "furniture",
+      "products"
+    ]
+  },
+  {
+    "question": "orders with customers",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "orders",
+      "customers"
+    ]
+  },
+  {
+    "question": "average order total",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "avg"
+    ],
+    "expect_contains": [
+      "avg(",
+      "orders"
+    ]
+  },
+  {
+    "question": "total revenue",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "sum"
+    ],
+    "expect_contains": [
+      "sum("
+    ]
+  },
+  {
+    "question": "top 5 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 5",
+      "products"
+    ]
+  },
+  {
+    "question": "largest order",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "desc"
+    ]
+  },
+  {
+    "question": "latest orders",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "desc"
+    ]
+  },
+  {
+    "question": "tell me a joke",
+    "category": "entity",
+    "tags": [
+      "negative"
+    ],
+    "expect_error": true
+  },
+  {
+    "question": "list customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "display customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "find customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "get customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "fetch customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "how many customers",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "customer"
+    ]
+  },
+  {
+    "question": "list orders",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order"
+    ]
+  },
+  {
+    "question": "display orders",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order"
+    ]
+  },
+  {
+    "question": "find orders",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order"
+    ]
+  },
+  {
+    "question": "get orders",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order"
+    ]
+  },
+  {
+    "question": "fetch orders",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from order"
+    ]
+  },
+  {
+    "question": "how many orders",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "order"
+    ]
+  },
+  {
+    "question": "list products",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from product"
+    ]
+  },
+  {
+    "question": "display products",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from product"
+    ]
+  },
+  {
+    "question": "find products",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from product"
+    ]
+  },
+  {
+    "question": "get products",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from product"
+    ]
+  },
+  {
+    "question": "fetch products",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from product"
+    ]
+  },
+  {
+    "question": "how many products",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "product"
+    ]
+  },
+  {
+    "question": "show orders with customers",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "order",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 10 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 10"
+    ]
+  },
+  {
+    "question": "top 1 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 2 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 3 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 4 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 6 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 8 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 15 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 20 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 25 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 1 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "order"
+    ]
+  },
+  {
+    "question": "top 2 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "order"
+    ]
+  },
+  {
+    "question": "top 3 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "order"
+    ]
+  },
+  {
+    "question": "top 4 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "order"
+    ]
+  },
+  {
+    "question": "top 6 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "order"
+    ]
+  },
+  {
+    "question": "top 8 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "order"
+    ]
+  },
+  {
+    "question": "top 15 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "order"
+    ]
+  },
+  {
+    "question": "top 20 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "order"
+    ]
+  },
+  {
+    "question": "top 25 orders",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "order"
+    ]
+  },
+  {
+    "question": "top 1 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "product"
+    ]
+  },
+  {
+    "question": "top 2 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "product"
+    ]
+  },
+  {
+    "question": "top 3 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "product"
+    ]
+  },
+  {
+    "question": "top 4 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "product"
+    ]
+  },
+  {
+    "question": "top 6 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "product"
+    ]
+  },
+  {
+    "question": "top 8 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "product"
+    ]
+  },
+  {
+    "question": "top 15 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "product"
+    ]
+  },
+  {
+    "question": "top 20 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "product"
+    ]
+  },
+  {
+    "question": "top 25 products",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "product"
+    ]
+  },
+  {
+    "question": "list all customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customers"
+    ]
+  },
+  {
+    "question": "list all orders",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from orders"
+    ]
+  },
+  {
+    "question": "list all products",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from products"
+    ]
+  },
+  {
+    "question": "customers from USA",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "usa",
+      "customers"
+    ]
+  }
+]

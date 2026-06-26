@@ -1,20 +1,36 @@
 # 📄 NQL Project: AI Technical Report & Context Brief
 
 **Project Name:** NQL (Natural Query Language)  
-**Framework Goal:** Deterministic, Offline-First NLP-to-SQL for ERP systems.  
-**Constraint Profile:** < 300MB RAM, CPU-only, No Hallucinations.
+**Framework Goal:** Deterministic, offline-first, plug-and-play NL-to-SQL for any SQL database.  
+**Constraint Profile:** Tiny core RAM (tens of MB), CPU-only, no downloads, no hallucinations.
 
 ---
+
+## 0. The Tiered "Brain" (model as extension)
+
+The model is **not** part of the core. A single `EmbeddingBackend` interface
+(`nql/semantic/`) backs swappable tiers, chosen by `factory.get_backend("auto")`,
+which always falls back to the fully-offline lexical backend:
+
+| Backend | Extra | RAM | Notes |
+|---|---|---|---|
+| `lexical` | core | ~0 | Default. RapidFuzz, no downloads. |
+| `model2vec` | `nql[semantic]` | ~30MB | Static embeddings, numpy-only, no torch. |
+| `fastembed` | `nql[onnx]` | ~150MB | ONNX quantized. |
+| `transformer` | `nql[torch]` | ~500MB | sentence-transformers (opt-in only). |
+| `llm` | `nql[llm]` | ~0 local | Re-ranks candidates only; never writes SQL. |
 
 ## 1. System Architecture Map
 NQL operates as a pipeline, moving from **Ambiguous English** to **Verified SQL**.
 
-1.  **Scanner (`nql/scanner.py`):** Introspects the DB and builds a `DatabaseSchema`.
-2.  **Matcher (`nql/matcher.py`):** Uses RapidFuzz and N-Grams to find schema entities.
-3.  **Planner (`nql/ml_planner.py`):** (CRITICAL) Analyzes intent and resolves semantic conflicts.
-4.  **Graph (`nql/graph.py`):** Uses Dijkstra to find optimal `JOIN` paths between matched tables.
-5.  **Builder (`nql/builder.py`):** Rule-based assembly of the final SQLAlchemy/SQL string.
-6.  **Validator (`nql/validator.py`):** A security gatekeeper to block non-SELECT/destructive queries.
+1.  **Scanner (`nql/scanner.py`):** Introspects the DB (tables, keys, indexes, unique constraints) and builds a `DatabaseSchema`.
+2.  **Profiler (`nql/schema/profiler.py`):** Samples values, row counts and numeric/date ranges to power natural filters.
+3.  **Matcher (`nql/matcher.py`):** RapidFuzz + N-Grams over schema aliases, profiled values and (optional) plugin synonyms.
+4.  **Semantic (`nql/semantic/`):** Pluggable embedding/LLM backends for concept search.
+5.  **Planner (`nql/ml_planner.py`):** Primary-entity detection, projection vs filter, value/comparison filters, join gating.
+6.  **Graph (`nql/graph.py`):** Dijkstra `JOIN` path discovery with semantic weights.
+7.  **Builder (`nql/builder.py`):** Rule-based assembly of the final SQL string.
+8.  **Validator (`nql/validator.py`):** SELECT-only security gatekeeper.
 
 ## 2. Key Components & Logic Focus
 
@@ -32,22 +48,42 @@ Unlike LLMs that guess joins, NQL treats the database as a weighted graph.
 ### 🛡️ Multi-Tenant Safety (`nql/engine.py`)
 Uses an `EntityResolver` and a `schema_resolver` to ensure that `tenant_id` maps strictly to a specific database schema. **Raw schema names are never accepted from the frontend.**
 
-## 3. Current Technical Debt & Challenges
-*   **Memory vs. Accuracy:** We are currently using a quantized MiniLM. We need to maintain high intent-classification accuracy while staying under the 300MB RAM limit.
-*   **Projection Logic:** The system sometimes struggles to differentiate between a `FILTER` (WHERE clause) and a `PROJECTION` (SELECT column).
-*   **Date Resolution:** `nql/date_resolver.py` is currently rule-based. It needs better handling of relative date ranges (e.g., "the 3rd Tuesday of last month").
+## 3. Confidence & Ambiguity
+*   **Honest confidence (`nql/confidence.py`):** weighted matcher/planner/join score multiplied by a **token-coverage** factor. Unresolved tokens lower confidence; a coverage gate blocks bogus queries from weak fuzzy matches.
+*   **Targeted clarification (`engine._detect_concept_ambiguity`):** only clarifies when a single concept ties across multiple tables and no primary table is named (e.g. "director names"). Naming one or more tables is treated as a normal/join query, not ambiguity.
 
-## 4. Claude Analysis Goals
-*   **Logic Refactoring:** Improve `nql/ml_planner.py` to handle complex nested filters.
-*   **Performance:** Identify bottlenecks in `SemanticMatcher._build_element_list` for large schemas (1000+ columns).
-*   **Security:** Audit `nql/validator.py` for edge-case SQL injection patterns (e.g., CTE-based attacks).
+## 4. Remaining Opportunities
+*   **Date Resolution:** `nql/date_resolver.py` could better handle relative ranges ("the 3rd Tuesday of last month").
+*   **Nested/boolean filters:** `OR`/grouped conditions are not yet modeled.
+*   **Embedding cache:** persist computed embeddings per schema hash for instant warm starts.
 
 ---
 
 ## 5. Core Folder Inventory (Internal Locations)
-*   **`nql/engine.py`**: Orchestration logic and API entry point.
+*   **`nql/api.py`**: Public `NQL` facade (auto-backend, formatters, chat commands).
+*   **`nql/engine.py`**: Orchestration, memory wiring, confidence, ambiguity, tenant resolution.
+*   **`nql/semantic/`**: Pluggable semantic backends + factory.
 *   **`nql/ml_planner.py`**: Intent extraction and semantic resolution.
-*   **`nql/matcher.py`**: Fuzzy matching and N-Gram generation.
+*   **`nql/matcher.py`**: Fuzzy matching, N-Grams, synonym/value injection.
 *   **`nql/graph.py`**: Relationship discovery.
 *   **`nql/builder.py`**: SQL string assembly.
+*   **`nql/scanner.py`, `nql/schema/profiler.py`**: Introspection and profiling.
 *   **`nql/enterprise/memory.py`**: Multi-turn session management.
+
+
+
+How to run (restart required)
+Terminal 1 — API:
+
+cd /Users/visys/Desktop/nlp2sql
+python api/main.py
+Terminal 2 — Frontend:
+
+cd /Users/visys/Desktop/nlp2sql/frontend
+npm run dev
+Or both at once:
+
+
+./scripts/dev.sh
+Then open http://localhost:5173, leave the connection as demo:school, click Connect, and try:
+

@@ -3,54 +3,48 @@ import re
 from ..models import QueryPlan, SessionContext, FilterCondition
 
 class QueryRewriter:
+    """Follow-up Query Rewriter (generic, schema-agnostic).
+
+    Expands short refinement fragments like "only names", "just emails" or
+    "highest marks" into a full query against the last queried table, so
+    multi-turn drill-downs work without any hardcoded domain vocabulary.
     """
-    Phase 7: Follow-up Query Rewriter.
-    Converts fragments like 'only names' -> 'show school names' using context.
-    """
-    
-    # Update 2: Column Intent Engine
-    COLUMN_INTENT_ALIASES = {
-        "school id": "school_id",
-        "school ids": "school_id",
-        "school name": "name",
-        "school names": "name",
-        "director names": "name",
-        "principal name": "name",
-        "student names": "name",
-        "ids": "id",
-        "names": "name",
-        "emails": "email",
-        "phones": "phone"
-    }
+
+    #: Words that signal the user is refining the previous query.
+    FOLLOWUP_PREFIXES = ("only", "just", "and", "with", "also", "show only")
 
     @staticmethod
     def rewrite(question: str, context: SessionContext) -> str:
-        q_low = question.lower()
-        
-        # If no context, nothing to rewrite
+        q = question.strip()
+        q_low = q.lower()
+
         if not context.last_table:
             return question
 
-        # Detect fragments that imply context continuation
-        fragments = ["only", "show", "active", "just", "and", "with"]
-        is_fragment = any(q_low.startswith(f) for f in fragments) or len(q_low.split()) < 3
-        
-        if is_fragment:
-            # 1. Expand generic 'only ids' -> 'show {last_table} ids'
-            for key, val in QueryRewriter.COLUMN_INTENT_ALIASES.items():
-                if q_low == key or q_low == f"only {key}":
-                    return f"show {context.last_table} {key}"
-            
-            # 2. Handle 'active ones' or just 'active'
-            if "active" in q_low and "show" not in q_low:
-                return f"show active {context.last_table}"
+        words = q_low.split()
+        starts_followup = any(q_low.startswith(p) for p in QueryRewriter.FOLLOWUP_PREFIXES)
+        # Explicit query verbs signal a brand-new, self-contained query.
+        new_query_verb = words and words[0] in {"show", "list", "get", "find",
+                                                "display", "count", "select", "fetch"}
+        # A fragment is a refinement: starts with a follow-up word, or is a very
+        # short phrase that does not begin with a query verb.
+        is_fragment = starts_followup or (len(words) <= 2 and not new_query_verb)
 
-            # 3. Simple noun/adjective append
-            # If the user just typed 'only names', prepend the last table
-            if q_low.startswith("only "):
-                return f"show {context.last_table} {q_low}"
-        
-        return question
+        if not is_fragment:
+            return question
+
+        # Strip a leading refinement word, then anchor to the last table.
+        body = q_low
+        for p in QueryRewriter.FOLLOWUP_PREFIXES:
+            if body.startswith(p + " "):
+                body = body[len(p) + 1:]
+                break
+
+        # If the fragment already references the table, keep as-is.
+        if context.last_table.lower() in body or context.last_table.rstrip("s").lower() in body:
+            return question
+
+        return f"show {context.last_table} {body}".strip()
 
 class SessionManager:
     """
@@ -99,39 +93,37 @@ class SessionManager:
         ctx.last_sql = plan.generated_sql if hasattr(plan, 'generated_sql') else None
 
     def merge_context(self, session_id: str, current_plan: QueryPlan) -> QueryPlan:
-        """
-        Structural merging logic (context inheritance).
+        """Conservative context inheritance for genuine follow-ups only.
+
+        A follow-up is a query that continues with the SAME primary entity (or
+        names no entity at all). When the user switches to a different primary
+        table we treat it as a new topic and inherit nothing — this prevents
+        filters/sorts from one entity leaking into an unrelated query.
         """
         ctx = self.get_context(session_id)
-        
-        # If current plan has no tables, inherit last ones
+        if not ctx.last_table:
+            return current_plan
+
+        current_primary = current_plan.tables[0] if current_plan.tables else None
+        is_followup = current_primary is None or current_primary == ctx.last_table
+        if not is_followup:
+            return current_plan
+
+        # Inherit tables/joins only when the current plan didn't resolve its own.
         if not current_plan.tables and ctx.last_tables:
-            current_plan.tables = ctx.last_tables
-            current_plan.joins = ctx.last_joins
-        
-        # Handle subset merging
-        if current_plan.tables and ctx.last_tables:
-            if set(current_plan.tables).issubset(set(ctx.last_tables)) or set(ctx.last_tables).issubset(set(current_plan.tables)):
-                current_plan.tables = list(set(current_plan.tables + ctx.last_tables))
-                
-                # Merge joins
-                all_j = ctx.last_joins + current_plan.joins
-                uj = []
-                s = set()
-                for j in all_j:
-                    k = tuple(sorted([j['left'], j['right']]))
-                    if k not in s:
-                        s.add(k); uj.append(j)
-                current_plan.joins = uj
-                
-                # Merge filters
-                current_f_cols = {(f.table, f.column) for f in current_plan.filters}
-                for f in ctx.last_filters:
-                    if (f.table, f.column) not in current_f_cols:
-                        current_plan.filters.append(f)
-                        
-                if not current_plan.sort: current_plan.sort = ctx.last_sort
-                if not current_plan.limit: current_plan.limit = ctx.last_limit
+            current_plan.tables = list(ctx.last_tables)
+            current_plan.joins = list(ctx.last_joins)
+
+        # Inherit filters only for tables actually present in the current plan.
+        current_f_cols = {(f.table, f.column) for f in current_plan.filters}
+        for f in ctx.last_filters:
+            if f.table in current_plan.tables and (f.table, f.column) not in current_f_cols:
+                current_plan.filters.append(f)
+
+        if not current_plan.sort:
+            current_plan.sort = ctx.last_sort
+        if not current_plan.limit:
+            current_plan.limit = ctx.last_limit
 
         return current_plan
 

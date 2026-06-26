@@ -3,38 +3,62 @@
 This document provides essential context for agents and developers working on the `NQL` project.
 
 ## Core Mission
-`NQL` is a lightweight, offline-first Python framework that converts natural language into safe, deterministic SQL queries. It is specifically designed to power multi-tenant ERP chatbots using **less than 300MB of RAM**.
+`NQL` is an offline-first, lightweight, plug-and-play Python framework that converts
+natural language into safe, deterministic SQL queries for any SQL database.
 
 **"Ask questions in plain English. Get safe SQL and results."**
 
-## NQL v2.0 Release Candidate 1 (RC1)
+Design constraints: fully offline by default, no model downloads, core RAM in the
+tens of MB, deterministic SQL, SELECT-only safety, no hardcoded synonyms.
 
-This milestone addresses critical production gaps for SaaS and Enterprise deployments.
+## NQL v3.0 — Offline-First, Lightweight, Plug-and-Play
 
-### RC1 Key Achievements
-1.  **🛡️ Tenant-Safe Schema Resolution:** The API no longer accepts raw schema names. `ERPBot.ask()` uses a configurable `schema_resolver` to map `tenant_id` to isolated database schemas.
-2.  **🧠 Semantic Column Resolver:** Intelligent ranking prevents incorrect column selection (e.g., correctly picking `students.name` over `students.father_name` when "names" is requested).
-3.  **🔗 Semantic Join Intelligence:** Path discovery now uses Dijkstra's with semantic weights, prioritizing relationships that align with query tokens.
-4.  **❓ Ambiguity Clarification:** When multiple concepts match equally well, NQL returns a structured `clarification` object to the frontend rather than guessing.
-5.  **📊 Multi-Factor Confidence:** API responses now include a `confidence_details` breakdown (Matcher, Planner, Join) for full transparency.
-6.  **🔄 Versioned Caching:** The metadata cache now includes `model_version` and `plugin_version` to prevent stale fingerprints.
+### Key principles
+1. **Model is an extension, not a dependency.** The core (`pip install nql`)
+   depends only on SQLAlchemy, RapidFuzz and Pydantic. Heavier semantic backends
+   (torch/onnx/static embeddings) and the LLM re-ranker are optional extras and
+   must never be imported at runtime unless explicitly selected.
+2. **Offline by default.** The default `lexical` backend needs no network. `auto`
+   selection always degrades gracefully to lexical.
+3. **Deterministic & safe.** SQL is always assembled by the rule-based builder
+   and validated as SELECT-only. The optional LLM backend only re-ranks schema
+   candidates; it never generates SQL.
+4. **No hardcoded domain vocabulary.** Filters come from profiled data values;
+   domain synonyms are opt-in via plugins.
+5. **Honest confidence.** Confidence reflects token coverage, not just match
+   scores. Ambiguity → clarification, not guessing.
 
 ## System Architecture
 
-### 1. Backend Components (`nql/`)
-- **Engine (`engine.py`):** Exposes `ERPBot`. Orchestrates tenant-safe flows and multi-turn merging.
-- **Planner (`ml_planner.py`):** Features the **Semantic Column Resolver** and **Projection Engine**.
-- **Graph (`graph.py`):** Dijkstra-based **Semantic Join Discovery**.
-- **Matcher (`matcher.py`):** N-Gram matching with **Projection Concept detection**.
-- **Memory (`enterprise/memory.py`):** Context-aware SessionManager for ERP drill-downs.
+### Public API
+- **`NQL` (`api.py`):** plug-and-play facade. Auto-backend, convenience
+  formatters (`table`/`json`/`csv`/`markdown`), chat commands. `ERPBot` is a
+  backward-compatible alias.
 
-## Roadmap to Stable v2.0
-
-1.  **Large Scale Benchmarking:** Execute `benchmarks/large_scale_gen.py` and validate against 1000+ queries.
-2.  **Multi-Database Certification:** Confirm parity across PostgreSQL, MySQL, and SQL Server.
-3.  **Plugin Expansion:** Add 1000+ synonyms to the official ERP packs.
+### Backend components (`nql/`)
+- **Engine (`engine.py`):** orchestration, multi-turn memory wiring, confidence,
+  targeted ambiguity detection, tenant-safe schema resolution.
+- **Semantic (`semantic/`):** pluggable backends — `lexical`, `model2vec`,
+  `fastembed`, `transformer`, `llm` — behind one interface, chosen by `factory.py`.
+- **Matcher (`matcher.py`):** n-gram + fuzzy matching with profiled-value and
+  plugin-synonym injection; short-token exact-match guard.
+- **Planner (`ml_planner.py`):** primary-entity detection, projection vs filter,
+  data-driven value filters, numeric comparison filters, join gating.
+- **Graph (`graph.py`):** Dijkstra join discovery with semantic weights.
+- **Scanner/Profiler (`scanner.py`, `schema/profiler.py`):** schema introspection
+  (keys/indexes/unique) + profiling (row counts, sample values, ranges).
+- **Validator (`validator.py`):** SELECT-only gatekeeper.
+- **Memory (`enterprise/memory.py`):** generic follow-up rewriter + conservative
+  context inheritance (no cross-entity leakage).
 
 ## Conventions
-- **Safety First:** Never trust user input for schema names. Always use the `resolver`.
-- **Deterministic Logic:** Prefer the rule-based Column Resolver over ML guessing for sensitive projections.
-- **Resource Discipline:** Keep MiniLM quantized and RAM < 300MB.
+- **Safety first:** never trust user input for schema names; use the `resolver`.
+- **Lazy heavy imports:** guard every optional dependency; check with `find_spec`,
+  import only on use.
+- **Determinism:** prefer rule-based resolution; the LLM tier re-ranks only.
+- **Resource discipline:** keep the default path free of torch and downloads.
+
+## Testing & benchmarking
+- `pytest -q` — 35 offline tests (no network).
+- `python benchmark.py` — accuracy/latency/RAM via tracemalloc; `--backend` to
+  compare tiers.

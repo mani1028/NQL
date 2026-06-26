@@ -4,10 +4,13 @@ from typing import List, Optional, Dict
 import re
 
 class SemanticMatcher:
-    def __init__(self, schema: DatabaseSchema, threshold: float = 75.0, data_profile: Dict = None):
+    def __init__(self, schema: DatabaseSchema, threshold: float = 75.0, data_profile: Dict = None,
+                 synonyms: Dict = None):
         self.schema = schema
         self.threshold = threshold
         self.data_profile = data_profile or {}
+        # Optional plugin-provided synonyms: {canonical_concept: [variants...]}.
+        self.synonyms = synonyms or {}
         self.elements = self._build_element_list()
         
 
@@ -26,15 +29,38 @@ class SemanticMatcher:
                 if table.name in self.data_profile and col.name in self.data_profile[table.name]:
                     for val in self.data_profile[table.name][col.name]:
                         elements.append({"name": str(val).lower(), "type": "value", "table": table.name, "column": col.name, "exact_match": False, "value": val})
+
+        # Inject plugin synonyms: each variant points at the same target as the
+        # element whose name equals the canonical concept (table OR column).
+        if self.synonyms:
+            by_name: Dict[str, Dict] = {}
+            for el in elements:
+                by_name.setdefault(el["name"], el)
+            extra = []
+            for canonical, variants in self.synonyms.items():
+                target = by_name.get(canonical.lower())
+                if not target:
+                    continue
+                for variant in variants:
+                    extra.append({"name": str(variant).lower(), "type": target["type"],
+                                  "table": target["table"], "column": target["column"],
+                                  "exact_match": False})
+            elements.extend(extra)
         return elements
 
     def _get_ngrams(self, tokens: List[str], n: int) -> List[str]:
         return [" ".join(tokens[i:i+n]) for i in range(len(tokens)-n+1)]
 
     STOP_WORDS = {
-        "no", "need", "only", "just", "show", "display", "give", "please", 
-        "can", "you", "me", "the", "a", "an", "all", "of", "in", "at", "for", 
-        "with", "on", "about", "your"
+        "no", "need", "only", "just", "show", "display", "give", "please",
+        "can", "you", "me", "the", "a", "an", "all", "of", "in", "at", "for",
+        "with", "on", "about", "your", "what", "which", "who", "whom", "whose",
+        "is", "are", "was", "were", "be", "been", "am", "do", "does", "did",
+        "how", "why", "when", "where", "this", "that", "these", "those", "it",
+        "its", "will", "would", "can", "could", "should", "have", "has", "had",
+        "and", "or", "to", "by", "as", "like", "today", "tomorrow", "yesterday",
+        "from", "into", "out", "up", "down", "i", "we", "they", "he", "she",
+        "my", "our", "their", "his", "her", "get", "list", "find", "tell",
     }
 
     def match(self, question: str) -> List[MatchResult]:
@@ -50,7 +76,10 @@ class SemanticMatcher:
         for phrase in phrases:
             p_low = phrase.lower()
             if p_low in self.STOP_WORDS: continue
-            if len(phrase) < 2 and p_low not in ["id"]: continue 
+            if len(phrase) < 2 and p_low not in ["id"]: continue
+            # Short tokens (<=3 chars) are only allowed to match a schema element
+            # EXACTLY — prevents "is" fuzzily matching "id"/"city"/"status".
+            short_token = len(p_low) <= 3
             
             # RC2: Handle basic pluralization/singularization for better matching
             alt_phrase = p_low + 's' if not p_low.endswith('s') else p_low.rstrip('s')
@@ -66,6 +95,10 @@ class SemanticMatcher:
             for match_name, score, idx in matches:
                 if score >= self.threshold:
                     el = self.elements[idx]
+
+                    # Guard: short tokens must match an element name exactly.
+                    if short_token and p_low != match_name and alt_phrase != match_name:
+                        continue
                     
                     # RC2-V2: Multi-Factor Boosting
                     # 1. Base Type Bias (Tables are more important targets than columns)

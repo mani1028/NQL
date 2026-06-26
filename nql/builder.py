@@ -90,6 +90,21 @@ class SQLBuilder:
             if conds:
                 where_clause = " WHERE " + " AND ".join(conds)
 
+        # NOT EXISTS (anti-join): e.g. "students without attendance"
+        for ne in getattr(plan, "not_exists", []) or []:
+            child = ne.get("child_table")
+            child_col = ne.get("child_column")
+            parent = ne.get("parent_table", base_table)
+            parent_col = ne.get("parent_column", "id")
+            sub = (
+                f"NOT EXISTS (SELECT 1 FROM {child} "
+                f"WHERE {child}.{child_col} = {parent}.{parent_col})"
+            )
+            if where_clause:
+                where_clause += f" AND {sub}"
+            else:
+                where_clause = f" WHERE {sub}"
+
         # GROUP BY
         group_by_clause = ""
         aggs = [sc for sc in plan.select_columns if sc.get('agg')]

@@ -1,0 +1,6 @@
+[
+  {"schema": "chinook", "question": "count artists", "kind": "positive", "expect_contains": ["count(", "artists"]},
+  {"schema": "school", "question": "count schools", "kind": "positive", "expect_contains": ["count(", "schools"]},
+  {"schema": "ecommerce", "question": "count orders", "kind": "positive", "expect_contains": ["count(", "orders"]},
+  {"schema": "hospital", "question": "how many patients", "kind": "positive", "expect_contains": ["count(", "patients"]}
+]

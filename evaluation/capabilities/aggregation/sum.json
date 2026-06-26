@@ -1,0 +1,6 @@
+[
+  {"schema": "chinook", "question": "total invoice amount", "kind": "positive", "expect_contains": ["sum(", "invoices"]},
+  {"schema": "ecommerce", "question": "total revenue", "kind": "positive", "expect_contains": ["sum("]},
+  {"schema": "school", "question": "sum fees", "kind": "positive", "expect_contains": ["sum(", "fees"]},
+  {"schema": "crm", "question": "total deal amount", "kind": "positive", "expect_contains": ["sum(", "deals"]}
+]

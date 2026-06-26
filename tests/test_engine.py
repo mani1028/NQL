@@ -1,66 +1,58 @@
-import pytest
-from sqlalchemy import create_engine, Column, Integer, String, ForeignKey
-from sqlalchemy.orm import declarative_base, sessionmaker
-from nql import ERPBot
-import os
+"""Core engine behavior — fully offline (lexical backend, no downloads)."""
 
-Base = declarative_base()
 
-class Student(Base):
-    __tablename__ = 'students'
-    id = Column(Integer, primary_key=True)
-    name = Column(String)
-    marks = Column(Integer)
+def test_list_basic(nql):
+    r = nql.ask("show schools")
+    assert r.error is None
+    assert "schools" in r.sql.lower()
+    assert len(r.rows) == 3
+    assert r.confidence > 0.5
 
-class Course(Base):
-    __tablename__ = 'courses'
-    id = Column(Integer, primary_key=True)
-    title = Column(String)
-    student_id = Column(Integer, ForeignKey('students.id'))
 
-@pytest.fixture
-def test_db():
-    db_url = "sqlite:///test_suite.db"
-    engine = create_engine(db_url)
-    Base.metadata.create_all(engine)
-    
-    Session = sessionmaker(bind=engine)
-    session = Session()
-    
-    # Add sample data
-    s1 = Student(name="Alice", marks=90)
-    s2 = Student(name="Bob", marks=75)
-    session.add_all([s1, s2])
-    session.commit()
-    
-    yield db_url
-    
-    # Cleanup
-    Base.metadata.drop_all(engine)
-    if os.path.exists("test_suite.db"):
-        os.remove("test_suite.db")
+def test_count(nql):
+    r = nql.ask("count students")
+    assert r.error is None
+    assert "count(*)" in r.sql.lower()
+    assert r.rows[0][list(r.rows[0].keys())[0]] == 4
 
-def test_chat_sql_basic(test_db):
-    bot = ERPBot(test_db)
-    response = bot.ask("Show students")
-    
-    assert response.error is None
-    assert "students" in response.sql.lower()
-    assert len(response.rows) == 2
-    assert response.confidence > 0.5
 
-def test_chat_sql_filter(test_db):
-    bot = ERPBot(test_db)
-    response = bot.ask("Show students above 80 marks")
-    
-    assert response.error is None
-    assert ">" in response.sql
-    assert len(response.rows) == 1
-    assert response.rows[0]['name'] == "Alice"
+def test_numeric_comparison_filter(nql):
+    r = nql.ask("students with marks over 80")
+    assert r.error is None
+    assert ">" in r.sql
+    names = {row["name"] for row in r.rows}
+    assert names == {"Alice", "Charlie", "Diana"}
 
-def test_chat_sql_no_match(test_db):
-    bot = ERPBot(test_db)
-    response = bot.ask("What is the weather like?")
-    
-    assert response.error is not None
-    assert response.confidence == 0.0
+
+def test_value_filter_from_profile(nql):
+    # "Female" is a real profiled value -> generic, no hardcoded synonyms.
+    r = nql.ask("show female students")
+    assert "gender" in r.sql.lower()
+    assert "female" in r.sql.lower()
+    assert len(r.rows) == 2
+
+
+def test_city_value_filter(nql):
+    r = nql.ask("schools in Delhi")
+    assert "city" in r.sql.lower()
+    assert "delhi" in r.sql.lower()
+    assert len(r.rows) == 1
+
+
+def test_no_match_returns_error(nql):
+    r = nql.ask("what is the weather like today")
+    assert r.error is not None
+    assert r.confidence == 0.0
+
+
+def test_select_only_safety(nql):
+    # Even if a destructive verb appears, only SELECT is ever generated.
+    r = nql.ask("drop schools")
+    assert r.sql == "" or r.sql.lower().startswith("select")
+
+
+def test_no_guessed_filter(nql):
+    # "named" must not become a bogus equality (name = 'named').
+    r = nql.ask("students named Alice")
+    assert "= 'named'" not in r.sql
+    assert "alice" in r.sql.lower()

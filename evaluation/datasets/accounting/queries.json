@@ -1,0 +1,1315 @@
+[
+  {
+    "question": "show accounts",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from accounts"
+    ]
+  },
+  {
+    "question": "show transactions",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from transactions"
+    ]
+  },
+  {
+    "question": "show invoices",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from invoices"
+    ]
+  },
+  {
+    "question": "show vendors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from vendors"
+    ]
+  },
+  {
+    "question": "show payments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payments"
+    ]
+  },
+  {
+    "question": "count accounts",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "accounts"
+    ]
+  },
+  {
+    "question": "count transactions",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "transactions"
+    ]
+  },
+  {
+    "question": "active accounts",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "active",
+      "accounts"
+    ]
+  },
+  {
+    "question": "open invoices",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "open",
+      "invoices"
+    ]
+  },
+  {
+    "question": "posted transactions",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "posted",
+      "transactions"
+    ]
+  },
+  {
+    "question": "vendors in USA",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "usa",
+      "vendors"
+    ]
+  },
+  {
+    "question": "invoices with accounts",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "invoices",
+      "accounts"
+    ]
+  },
+  {
+    "question": "payments with invoices",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "payments",
+      "invoices"
+    ]
+  },
+  {
+    "question": "average account balance",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "avg"
+    ],
+    "expect_contains": [
+      "avg(",
+      "accounts"
+    ]
+  },
+  {
+    "question": "total invoice amount",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "sum"
+    ],
+    "expect_contains": [
+      "sum(",
+      "invoices"
+    ]
+  },
+  {
+    "question": "highest account balance",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "desc"
+    ]
+  },
+  {
+    "question": "latest transactions",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "desc"
+    ]
+  },
+  {
+    "question": "what is the weather",
+    "category": "entity",
+    "tags": [
+      "negative"
+    ],
+    "expect_error": true
+  },
+  {
+    "question": "list accounts",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from account"
+    ]
+  },
+  {
+    "question": "display accounts",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from account"
+    ]
+  },
+  {
+    "question": "find accounts",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from account"
+    ]
+  },
+  {
+    "question": "get accounts",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from account"
+    ]
+  },
+  {
+    "question": "fetch accounts",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from account"
+    ]
+  },
+  {
+    "question": "how many accounts",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "account"
+    ]
+  },
+  {
+    "question": "list transactions",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from transaction"
+    ]
+  },
+  {
+    "question": "display transactions",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from transaction"
+    ]
+  },
+  {
+    "question": "find transactions",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from transaction"
+    ]
+  },
+  {
+    "question": "get transactions",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from transaction"
+    ]
+  },
+  {
+    "question": "fetch transactions",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from transaction"
+    ]
+  },
+  {
+    "question": "how many transactions",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "transaction"
+    ]
+  },
+  {
+    "question": "list invoices",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from invoice"
+    ]
+  },
+  {
+    "question": "display invoices",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from invoice"
+    ]
+  },
+  {
+    "question": "find invoices",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from invoice"
+    ]
+  },
+  {
+    "question": "get invoices",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from invoice"
+    ]
+  },
+  {
+    "question": "fetch invoices",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from invoice"
+    ]
+  },
+  {
+    "question": "count invoices",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "invoice"
+    ]
+  },
+  {
+    "question": "how many invoices",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "invoice"
+    ]
+  },
+  {
+    "question": "list vendors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from vendor"
+    ]
+  },
+  {
+    "question": "display vendors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from vendor"
+    ]
+  },
+  {
+    "question": "find vendors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from vendor"
+    ]
+  },
+  {
+    "question": "get vendors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from vendor"
+    ]
+  },
+  {
+    "question": "fetch vendors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from vendor"
+    ]
+  },
+  {
+    "question": "count vendors",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "vendor"
+    ]
+  },
+  {
+    "question": "how many vendors",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "vendor"
+    ]
+  },
+  {
+    "question": "list payments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payment"
+    ]
+  },
+  {
+    "question": "display payments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payment"
+    ]
+  },
+  {
+    "question": "find payments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payment"
+    ]
+  },
+  {
+    "question": "get payments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payment"
+    ]
+  },
+  {
+    "question": "fetch payments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payment"
+    ]
+  },
+  {
+    "question": "count payments",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "payment"
+    ]
+  },
+  {
+    "question": "how many payments",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "payment"
+    ]
+  },
+  {
+    "question": "show budgets",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from budget"
+    ]
+  },
+  {
+    "question": "list budgets",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from budget"
+    ]
+  },
+  {
+    "question": "display budgets",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from budget"
+    ]
+  },
+  {
+    "question": "find budgets",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from budget"
+    ]
+  },
+  {
+    "question": "get budgets",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from budget"
+    ]
+  },
+  {
+    "question": "fetch budgets",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from budget"
+    ]
+  },
+  {
+    "question": "count budgets",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "budget"
+    ]
+  },
+  {
+    "question": "how many budgets",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "budget"
+    ]
+  },
+  {
+    "question": "show invoices with accounts",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "invoice",
+      "account"
+    ]
+  },
+  {
+    "question": "show payments with invoices",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "payment",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 5 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 5"
+    ]
+  },
+  {
+    "question": "top 1 accounts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "account"
+    ]
+  },
+  {
+    "question": "top 2 accounts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "account"
+    ]
+  },
+  {
+    "question": "top 3 accounts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "account"
+    ]
+  },
+  {
+    "question": "top 4 accounts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "account"
+    ]
+  },
+  {
+    "question": "top 6 accounts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "account"
+    ]
+  },
+  {
+    "question": "top 8 accounts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "account"
+    ]
+  },
+  {
+    "question": "top 15 accounts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "account"
+    ]
+  },
+  {
+    "question": "top 20 accounts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "account"
+    ]
+  },
+  {
+    "question": "top 25 accounts",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "account"
+    ]
+  },
+  {
+    "question": "top 1 transactions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "transaction"
+    ]
+  },
+  {
+    "question": "top 2 transactions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "transaction"
+    ]
+  },
+  {
+    "question": "top 3 transactions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "transaction"
+    ]
+  },
+  {
+    "question": "top 4 transactions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "transaction"
+    ]
+  },
+  {
+    "question": "top 6 transactions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "transaction"
+    ]
+  },
+  {
+    "question": "top 8 transactions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "transaction"
+    ]
+  },
+  {
+    "question": "top 15 transactions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "transaction"
+    ]
+  },
+  {
+    "question": "top 20 transactions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "transaction"
+    ]
+  },
+  {
+    "question": "top 25 transactions",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "transaction"
+    ]
+  },
+  {
+    "question": "top 1 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 2 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 3 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 4 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 6 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 8 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 15 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 20 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 25 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 1 vendors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "vendor"
+    ]
+  },
+  {
+    "question": "top 2 vendors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "vendor"
+    ]
+  },
+  {
+    "question": "top 3 vendors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "vendor"
+    ]
+  },
+  {
+    "question": "top 4 vendors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "vendor"
+    ]
+  },
+  {
+    "question": "top 6 vendors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "vendor"
+    ]
+  },
+  {
+    "question": "top 8 vendors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "vendor"
+    ]
+  },
+  {
+    "question": "top 15 vendors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "vendor"
+    ]
+  },
+  {
+    "question": "top 20 vendors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "vendor"
+    ]
+  },
+  {
+    "question": "top 25 vendors",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "vendor"
+    ]
+  },
+  {
+    "question": "top 1 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 2 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 3 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 4 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 6 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 8 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 15 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 20 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 25 payments",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "payment"
+    ]
+  },
+  {
+    "question": "top 1 budgets",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "budget"
+    ]
+  },
+  {
+    "question": "top 2 budgets",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "budget"
+    ]
+  },
+  {
+    "question": "top 3 budgets",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "budget"
+    ]
+  },
+  {
+    "question": "top 4 budgets",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "budget"
+    ]
+  },
+  {
+    "question": "top 6 budgets",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "budget"
+    ]
+  },
+  {
+    "question": "top 8 budgets",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "budget"
+    ]
+  },
+  {
+    "question": "top 15 budgets",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "budget"
+    ]
+  },
+  {
+    "question": "top 20 budgets",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "budget"
+    ]
+  },
+  {
+    "question": "top 25 budgets",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "budget"
+    ]
+  },
+  {
+    "question": "list all accounts",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from accounts"
+    ]
+  },
+  {
+    "question": "list all transactions",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from transactions"
+    ]
+  },
+  {
+    "question": "list all invoices",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from invoices"
+    ]
+  },
+  {
+    "question": "list all vendors",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from vendors"
+    ]
+  },
+  {
+    "question": "list all payments",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from payments"
+    ]
+  },
+  {
+    "question": "vendors from USA",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "usa",
+      "vendors"
+    ]
+  },
+  {
+    "question": "list all budgets",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from budget"
+    ]
+  }
+]

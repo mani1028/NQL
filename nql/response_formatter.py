@@ -47,6 +47,33 @@ class ResponseFormatter:
         return "\n".join(lines)
 
     @staticmethod
+    def _format_csv(columns: List[str], rows: List[Dict[str, Any]]) -> str:
+        import csv
+        import io
+        if not columns and rows:
+            columns = list(rows[0].keys())
+        buf = io.StringIO()
+        writer = csv.DictWriter(buf, fieldnames=columns, extrasaction="ignore")
+        writer.writeheader()
+        for row in rows:
+            writer.writerow({c: row.get(c, "") for c in columns})
+        return buf.getvalue().strip()
+
+    @staticmethod
+    def _format_markdown(columns: List[str], rows: List[Dict[str, Any]]) -> str:
+        if not columns and rows:
+            columns = list(rows[0].keys())
+        if not columns:
+            return "_No results._"
+        header = "| " + " | ".join(columns) + " |"
+        divider = "| " + " | ".join("---" for _ in columns) + " |"
+        lines = [header, divider]
+        for row in rows:
+            cells = [str(row.get(c, "")).replace("|", "\\|") for c in columns]
+            lines.append("| " + " | ".join(cells) + " |")
+        return "\n".join(lines)
+
+    @staticmethod
     def format(
         question: str, 
         rows: List[Dict[str, Any]], 
@@ -58,9 +85,13 @@ class ResponseFormatter:
         q_low = question.lower()
         
         if mode == OutputMode.JSON:
-            return json.dumps(rows, indent=2)
+            return json.dumps(rows, indent=2, default=str)
         if mode == OutputMode.SQL:
             return f"```sql\n{getattr(plan, 'generated_sql', 'N/A')}\n```"
+        if mode == OutputMode.CSV:
+            return ResponseFormatter._format_csv(columns, rows)
+        if mode == OutputMode.MARKDOWN:
+            return ResponseFormatter._format_markdown(columns, rows)
         
         if not rows:
             return "No results found for your query."

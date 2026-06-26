@@ -7,7 +7,7 @@ class ChatRequest(BaseModel):
     session_id: Optional[str] = None
     execute: bool = True
     explain: bool = False
-    schema_name: Optional[str] = None
+    tenant_id: Optional[str] = None
     debug: bool = False
 
 class FastAPIChatRouter:
@@ -25,7 +25,7 @@ class FastAPIChatRouter:
                     session_id=request.session_id,
                     execute=request.execute,
                     explain=request.explain,
-                    schema=request.schema_name,
+                    tenant_id=request.tenant_id,
                     debug=request.debug
                 )
                 return response.model_dump()
@@ -41,7 +41,7 @@ class FastAPIChatRouter:
                     session_id=request.session_id,
                     execute=False,
                     explain=request.explain,
-                    schema=request.schema_name
+                    tenant_id=request.tenant_id
                 )
                 return {"sql": response.sql}
             except Exception as e:
@@ -56,7 +56,8 @@ class FastAPIChatRouter:
 
         @self.router.get("/health")
         async def health():
-            return {"status": "healthy", "version": "2.0.0"}
+            return {"status": "healthy", "version": "3.0.0",
+                    "backend": getattr(self.bot, "active_backend", "unknown")}
 
         @self.router.get("/report")
         async def full_report():

@@ -1,0 +1,1504 @@
+[
+  {
+    "question": "show artists",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from artists"
+    ]
+  },
+  {
+    "question": "list all albums",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from albums"
+    ]
+  },
+  {
+    "question": "show tracks",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from tracks"
+    ]
+  },
+  {
+    "question": "show customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customers"
+    ]
+  },
+  {
+    "question": "show employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employees"
+    ]
+  },
+  {
+    "question": "show invoices",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from invoices"
+    ]
+  },
+  {
+    "question": "count artists",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "artists"
+    ]
+  },
+  {
+    "question": "how many customers",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "customers"
+    ]
+  },
+  {
+    "question": "count tracks",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "tracks"
+    ]
+  },
+  {
+    "question": "count albums",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "albums"
+    ]
+  },
+  {
+    "question": "count invoices",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "invoices"
+    ]
+  },
+  {
+    "question": "show customer names",
+    "category": "projection",
+    "tags": [
+      "projection"
+    ],
+    "expect_contains": [
+      "customers",
+      "first_name"
+    ]
+  },
+  {
+    "question": "show track names",
+    "category": "projection",
+    "tags": [
+      "projection"
+    ],
+    "expect_contains": [
+      "tracks",
+      "name"
+    ]
+  },
+  {
+    "question": "show album titles",
+    "category": "projection",
+    "tags": [
+      "projection"
+    ],
+    "expect_contains": [
+      "albums",
+      "title"
+    ]
+  },
+  {
+    "question": "show artist names",
+    "category": "projection",
+    "tags": [
+      "projection"
+    ],
+    "expect_contains": [
+      "artists",
+      "name"
+    ]
+  },
+  {
+    "question": "customers in USA",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "customers",
+      "usa"
+    ]
+  },
+  {
+    "question": "customers in Canada",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "customers",
+      "canada"
+    ]
+  },
+  {
+    "question": "customers in Brazil",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "customers",
+      "brazil"
+    ]
+  },
+  {
+    "question": "tracks over 1",
+    "category": "filter",
+    "tags": [
+      "filter",
+      "numeric"
+    ],
+    "expect_contains": [
+      "tracks",
+      ">"
+    ]
+  },
+  {
+    "question": "rock tracks",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "tracks",
+      "rock"
+    ]
+  },
+  {
+    "question": "metal tracks",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "tracks",
+      "metal"
+    ]
+  },
+  {
+    "question": "employees in Calgary",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "employees",
+      "calgary"
+    ]
+  },
+  {
+    "question": "employees in Edmonton",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "employees",
+      "edmonton"
+    ]
+  },
+  {
+    "question": "top 5 tracks",
+    "category": "limit",
+    "tags": [
+      "limit",
+      "sort"
+    ],
+    "expect_contains": [
+      "tracks",
+      "limit 5"
+    ]
+  },
+  {
+    "question": "top 3 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "customers"
+    ]
+  },
+  {
+    "question": "show invoices with customers",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "invoices",
+      "customers"
+    ]
+  },
+  {
+    "question": "show albums with artists",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "albums",
+      "artists"
+    ]
+  },
+  {
+    "question": "tracks with albums",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "tracks",
+      "albums"
+    ]
+  },
+  {
+    "question": "average invoice total",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "avg"
+    ],
+    "expect_contains": [
+      "avg(",
+      "invoices"
+    ]
+  },
+  {
+    "question": "total invoice amount",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "sum"
+    ],
+    "expect_contains": [
+      "sum(",
+      "invoices"
+    ]
+  },
+  {
+    "question": "average track price",
+    "category": "aggregate",
+    "tags": [
+      "aggregate",
+      "avg"
+    ],
+    "expect_contains": [
+      "avg(",
+      "tracks"
+    ]
+  },
+  {
+    "question": "highest track price",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "desc"
+    ]
+  },
+  {
+    "question": "lowest track price",
+    "category": "sort",
+    "tags": [
+      "sort"
+    ],
+    "expect_contains": [
+      "order by",
+      "asc"
+    ]
+  },
+  {
+    "question": "what is the weather",
+    "category": "entity",
+    "tags": [
+      "negative"
+    ],
+    "expect_error": true
+  },
+  {
+    "question": "tell me a joke",
+    "category": "entity",
+    "tags": [
+      "negative"
+    ],
+    "expect_error": true
+  },
+  {
+    "question": "list artists",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from artist"
+    ]
+  },
+  {
+    "question": "display artists",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from artist"
+    ]
+  },
+  {
+    "question": "find artists",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from artist"
+    ]
+  },
+  {
+    "question": "get artists",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from artist"
+    ]
+  },
+  {
+    "question": "fetch artists",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from artist"
+    ]
+  },
+  {
+    "question": "how many artists",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "artist"
+    ]
+  },
+  {
+    "question": "show albums",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from album"
+    ]
+  },
+  {
+    "question": "list albums",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from album"
+    ]
+  },
+  {
+    "question": "display albums",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from album"
+    ]
+  },
+  {
+    "question": "find albums",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from album"
+    ]
+  },
+  {
+    "question": "get albums",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from album"
+    ]
+  },
+  {
+    "question": "fetch albums",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from album"
+    ]
+  },
+  {
+    "question": "how many albums",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "album"
+    ]
+  },
+  {
+    "question": "list tracks",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from track"
+    ]
+  },
+  {
+    "question": "display tracks",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from track"
+    ]
+  },
+  {
+    "question": "find tracks",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from track"
+    ]
+  },
+  {
+    "question": "get tracks",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from track"
+    ]
+  },
+  {
+    "question": "fetch tracks",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from track"
+    ]
+  },
+  {
+    "question": "how many tracks",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "track"
+    ]
+  },
+  {
+    "question": "list customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "display customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "find customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "get customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "fetch customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customer"
+    ]
+  },
+  {
+    "question": "count customers",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "customer"
+    ]
+  },
+  {
+    "question": "list invoices",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from invoice"
+    ]
+  },
+  {
+    "question": "display invoices",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from invoice"
+    ]
+  },
+  {
+    "question": "find invoices",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from invoice"
+    ]
+  },
+  {
+    "question": "get invoices",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from invoice"
+    ]
+  },
+  {
+    "question": "fetch invoices",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from invoice"
+    ]
+  },
+  {
+    "question": "how many invoices",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "invoice"
+    ]
+  },
+  {
+    "question": "list employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employee"
+    ]
+  },
+  {
+    "question": "display employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employee"
+    ]
+  },
+  {
+    "question": "find employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employee"
+    ]
+  },
+  {
+    "question": "get employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employee"
+    ]
+  },
+  {
+    "question": "fetch employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employee"
+    ]
+  },
+  {
+    "question": "count employees",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "employee"
+    ]
+  },
+  {
+    "question": "how many employees",
+    "category": "aggregate",
+    "tags": [
+      "count"
+    ],
+    "expect_contains": [
+      "count(",
+      "employee"
+    ]
+  },
+  {
+    "question": "invoices with customers",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "invoice",
+      "customer"
+    ]
+  },
+  {
+    "question": "albums with artists",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "album",
+      "artist"
+    ]
+  },
+  {
+    "question": "show tracks with albums",
+    "category": "join",
+    "tags": [
+      "join"
+    ],
+    "expect_contains": [
+      "join",
+      "track",
+      "album"
+    ]
+  },
+  {
+    "question": "top 10 albums",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 10"
+    ]
+  },
+  {
+    "question": "top 1 artists",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "artist"
+    ]
+  },
+  {
+    "question": "top 2 artists",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "artist"
+    ]
+  },
+  {
+    "question": "top 3 artists",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "artist"
+    ]
+  },
+  {
+    "question": "top 4 artists",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "artist"
+    ]
+  },
+  {
+    "question": "top 6 artists",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "artist"
+    ]
+  },
+  {
+    "question": "top 8 artists",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "artist"
+    ]
+  },
+  {
+    "question": "top 15 artists",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "artist"
+    ]
+  },
+  {
+    "question": "top 20 artists",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "artist"
+    ]
+  },
+  {
+    "question": "top 25 artists",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "artist"
+    ]
+  },
+  {
+    "question": "top 1 albums",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "album"
+    ]
+  },
+  {
+    "question": "top 2 albums",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "album"
+    ]
+  },
+  {
+    "question": "top 3 albums",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "album"
+    ]
+  },
+  {
+    "question": "top 4 albums",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "album"
+    ]
+  },
+  {
+    "question": "top 6 albums",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "album"
+    ]
+  },
+  {
+    "question": "top 8 albums",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "album"
+    ]
+  },
+  {
+    "question": "top 15 albums",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "album"
+    ]
+  },
+  {
+    "question": "top 20 albums",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "album"
+    ]
+  },
+  {
+    "question": "top 25 albums",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "album"
+    ]
+  },
+  {
+    "question": "top 1 tracks",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "track"
+    ]
+  },
+  {
+    "question": "top 2 tracks",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "track"
+    ]
+  },
+  {
+    "question": "top 3 tracks",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "track"
+    ]
+  },
+  {
+    "question": "top 4 tracks",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "track"
+    ]
+  },
+  {
+    "question": "top 6 tracks",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "track"
+    ]
+  },
+  {
+    "question": "top 8 tracks",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "track"
+    ]
+  },
+  {
+    "question": "top 15 tracks",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "track"
+    ]
+  },
+  {
+    "question": "top 20 tracks",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "track"
+    ]
+  },
+  {
+    "question": "top 25 tracks",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "track"
+    ]
+  },
+  {
+    "question": "top 1 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 2 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 4 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 6 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 8 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 15 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 20 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 25 customers",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "customer"
+    ]
+  },
+  {
+    "question": "top 1 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 2 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 3 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 4 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 6 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 8 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 15 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 20 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 25 invoices",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "invoice"
+    ]
+  },
+  {
+    "question": "top 1 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 1",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 2 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 2",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 3 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 3",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 4 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 4",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 6 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 6",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 8 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 8",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 15 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 15",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 20 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 20",
+      "employee"
+    ]
+  },
+  {
+    "question": "top 25 employees",
+    "category": "limit",
+    "tags": [
+      "limit"
+    ],
+    "expect_contains": [
+      "limit 25",
+      "employee"
+    ]
+  },
+  {
+    "question": "list all artists",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from artists"
+    ]
+  },
+  {
+    "question": "list all tracks",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from tracks"
+    ]
+  },
+  {
+    "question": "list all customers",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from customers"
+    ]
+  },
+  {
+    "question": "list all employees",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from employees"
+    ]
+  },
+  {
+    "question": "list all invoices",
+    "category": "entity",
+    "tags": [
+      "list"
+    ],
+    "expect_contains": [
+      "from invoices"
+    ]
+  },
+  {
+    "question": "customers from USA",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "customers",
+      "usa"
+    ]
+  },
+  {
+    "question": "customers from Canada",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "customers",
+      "canada"
+    ]
+  },
+  {
+    "question": "customers from Brazil",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "customers",
+      "brazil"
+    ]
+  },
+  {
+    "question": "employees from Calgary",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "employees",
+      "calgary"
+    ]
+  },
+  {
+    "question": "employees from Edmonton",
+    "category": "filter",
+    "tags": [
+      "filter"
+    ],
+    "expect_contains": [
+      "employees",
+      "edmonton"
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+[
+  {"schema": "chinook", "question": "what is the weather", "kind": "negative", "expect_error": true},
+  {"schema": "school", "question": "what is the weather", "kind": "negative", "expect_error": true},
+  {"schema": "ecommerce", "question": "tell me a joke", "kind": "negative", "expect_error": true},
+  {"schema": "crm", "question": "who won the world cup", "kind": "negative", "expect_error": true}
+]

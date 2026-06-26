@@ -1,0 +1,7 @@
+[
+  {"schema": "school", "question": "highest marks", "kind": "positive", "expect_contains": ["order by", "desc"]},
+  {"schema": "school", "question": "lowest fees", "kind": "positive", "expect_contains": ["order by", "fees"]},
+  {"schema": "ecommerce", "question": "largest order", "kind": "positive", "expect_contains": ["order by", "desc"]},
+  {"schema": "crm", "question": "highest deal amount", "kind": "positive", "expect_contains": ["order by", "desc", "deals"]},
+  {"schema": "chinook", "question": "top 5 tracks", "kind": "positive", "expect_contains": ["limit 5", "tracks"]}
+]
