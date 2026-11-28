@@ -32,7 +32,7 @@ class CommandParser:
     def parse(cls, question: str) -> Tuple[str, OutputMode]:
         # 1. Check for slash commands
         for cmd, mode in cls.COMMAND_MAP.items():
-            if question.lower().startswith(cmd):
+            if question.lower() == cmd or re.match(re.escape(cmd) + r"\s", question, re.IGNORECASE):
                 # Strip command from question
                 clean_q = question[len(cmd):].strip()
                 return clean_q, mode

@@ -14,11 +14,13 @@
 """
 from __future__ import annotations
 
-from typing import Optional, List, Dict, Any
+from typing import Any, Dict, Optional
 
 from .engine import ERPBot
 from .config import Config
-from .models import ChatResponse
+from sqlalchemy.exc import SQLAlchemyError
+
+from .models import ChatResponse, SessionContext
 from .semantic import available_backends
 
 
@@ -30,7 +32,7 @@ class NQL(ERPBot):
         backend: Optional[str] = None,
         **overrides: Any,
     ) -> None:
-        cfg = config or Config()
+        cfg = config.model_copy() if config else Config()
         if backend:
             cfg.semantic_backend = backend
         for key, value in overrides.items():
@@ -42,8 +44,22 @@ class NQL(ERPBot):
     def ask(self, question: str, session_id: Optional[str] = None, **kwargs) -> ChatResponse:
         cmd = (question or "").strip().lower()
 
+        commands = {"/schema", "/tables", "/history", "/reset", "/clear"}
+        if cmd in commands:
+            tenant_id = kwargs.get("tenant_id")
+            try:
+                schema = self.resolve_schema(tenant_id)
+            except ValueError as exc:
+                return ChatResponse(sql="", rows=[], confidence=0.0, columns=[], error=str(exc), session_id=session_id)
+            sid = session_id or "default"
+            memory_key = self.memory_key(sid, tenant_id, schema)
+
         if cmd in ("/schema", "/tables"):
-            report = self.schema_report()
+            try:
+                report = self.schema_report(schema)
+            except SQLAlchemyError:
+                return ChatResponse(sql="", rows=[], confidence=0.0, columns=[],
+                                    error="The requested database schema is unavailable.", session_id=session_id)
             lines = [f"Schema: {report.get('schema_name')} "
                      f"({report.get('table_count')} tables, {report.get('columns')} columns)"]
             for t in report.get("tables", []):
@@ -54,8 +70,7 @@ class NQL(ERPBot):
                                 formatted_answer="\n".join(lines))
 
         if cmd in ("/history",):
-            sid = session_id or "default"
-            ctx = self.memory.get_context(sid)
+            ctx = self.memory.get_context(memory_key) if self.config.enable_memory else SessionContext()
             history = [{"question": ctx.last_question, "sql": ctx.last_sql,
                         "table": ctx.last_table}]
             answer = (f"Last question: {ctx.last_question or '(none)'}\n"
@@ -65,8 +80,7 @@ class NQL(ERPBot):
                                 formatted_answer=answer)
 
         if cmd in ("/reset", "/clear"):
-            sid = session_id or "default"
-            self.memory.clear_session(sid)
+            self.memory.clear_session(memory_key)
             return ChatResponse(sql="", rows=[], confidence=1.0, columns=[],
                                 session_id=sid, formatted_answer="Context cleared.")
 

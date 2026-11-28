@@ -1,37 +1,46 @@
+import hashlib
 import json
+import logging
 import os
-from typing import Optional, Dict, Any
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from typing import Optional
+
 from .models import DatabaseSchema
 
-class SchemaCache:
-    def __init__(self, cache_dir: str = "cache"):
-        self.cache_dir = cache_dir
-        if not os.path.exists(self.cache_dir):
-            os.makedirs(self.cache_dir, exist_ok=True)
+logger = logging.getLogger(__name__)
 
-    def _get_path(self, schema_name: str) -> str:
-        # Clean schema name for filename
-        safe_name = "".join([c if c.isalnum() else "_" for c in schema_name])
-        return os.path.join(self.cache_dir, f"{safe_name}.json")
+
+class SchemaCache:
+    def __init__(self, cache_dir: str = "cache", namespace: str = ""):
+        self.cache_dir = Path(cache_dir)
+        self.namespace = namespace
+
+    def _get_path(self, schema_name: str) -> Path:
+        digest = hashlib.sha256(f"{self.namespace}\x00{schema_name}".encode()).hexdigest()
+        return self.cache_dir / f"schema-{digest}.json"
 
     def save(self, schema: DatabaseSchema):
-        payload = {
-            "hash": schema.hash,
-            "schema_name": schema.schema_name,
-            "data": schema.model_dump()
-        }
-        with open(self._get_path(schema.schema_name), 'w') as f:
-            json.dump(payload, f, indent=2)
+        path = self._get_path(schema.schema_name)
+        temp_path = None
+        try:
+            self.cache_dir.mkdir(parents=True, exist_ok=True)
+            with NamedTemporaryFile(dir=self.cache_dir, mode="w", encoding="utf-8", delete=False) as temp:
+                temp_path = Path(temp.name)
+                json.dump({"hash": schema.hash, "data": schema.model_dump(mode="json")}, temp)
+            os.replace(temp_path, path)
+        except OSError:
+            logger.debug("The NQL schema cache could not be written.", exc_info=True)
+        finally:
+            if temp_path is not None:
+                temp_path.unlink(missing_ok=True)
 
     def load(self, schema_name: str, current_hash: str) -> Optional[DatabaseSchema]:
-        path = self._get_path(schema_name)
-        if not os.path.exists(path):
-            return None
         try:
-            with open(path, 'r') as f:
-                data = json.load(f)
-                if data.get("hash") != current_hash:
-                    return None # Cache is stale
-                return DatabaseSchema.model_validate(data.get("data"))
-        except Exception:
-            return None
+            with self._get_path(schema_name).open(encoding="utf-8") as file:
+                payload = json.load(file)
+            if payload.get("hash") == current_hash:
+                return DatabaseSchema.model_validate(payload["data"])
+        except (OSError, ValueError, TypeError, KeyError, AttributeError):
+            pass
+        return None

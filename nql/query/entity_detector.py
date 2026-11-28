@@ -18,7 +18,7 @@ def detect_primary_entity(query, schema, embeddings_engine=None):
 
         score = 0
         position = len(q) + 1
-        for needle in (table_name, singular):
+        for needle in dict.fromkeys((table_name, singular)):
             match = re.search(r"\b" + re.escape(needle) + r"\b", q)
             if match:
                 score += 10 if needle == table_name else 8

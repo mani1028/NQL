@@ -22,8 +22,7 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install -r requirements.txt
-        pip install -e .
+        pip install -e ".[dev]"
     - name: Lint with flake8
       run: |
         pip install flake8
@@ -34,7 +33,7 @@ jobs:
         pytest
     - name: Evaluation report (regression gate)
       run: |
-        python -m evaluation.report --ci --min-accuracy 0.90 --json evaluation-results.json
+        python -m evaluation.report --execute --ci --min-accuracy 0.90 --json evaluation-results.json
     - name: Upload evaluation results
       if: always()
       uses: actions/upload-artifact@v4

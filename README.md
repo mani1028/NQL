@@ -2,7 +2,7 @@
 
 # NQL — Schema-Aware Deterministic Query Planner
 
-**Ask in English. Get verified SQL — not LLM guesswork.**
+**Ask questions about a database and get an explainable, read-only query.**
 
 Offline-first · Lightweight · Plug-and-play · Database-agnostic
 
@@ -125,8 +125,8 @@ User query
   → Primary entity        (main table first, with tie-breaking)
   → Projection / filter   (data-driven; no hardcoded synonyms)
   → Join planner          (Dijkstra; only when multiple entities)
-  → SQL builder           (deterministic)
-  → SQL validator         (SELECT-only)
+  → Plan validation      (schema references, operators, aggregates)
+  → SQL compiler         (dialect quoting and bound parameters)
   → Executor → Formatter
 ```
 
@@ -134,10 +134,12 @@ User query
 
 ## Safety
 
-The validator allows only `SELECT`/`WITH`/`EXPLAIN` and blocks `INSERT`,
-`UPDATE`, `DELETE`, `DROP`, `ALTER`, `TRUNCATE`, `CREATE`, `EXEC`, comment
-injection, stacked queries and time-based attacks. A `LIMIT` is enforced and
-in-memory rows are hard-capped.
+NQL validates the structured plan before compiling a SELECT with bound values.
+SQLite opens ordinary files in read-only mode. PostgreSQL, MySQL, and MariaDB
+use read-only query transactions. Query execution applies a database-specific
+timeout and caps returned rows. Use a dedicated database role with SELECT grants
+only on approved tables or views. The schema, profiling, and planner traces
+reflect the data that role can see.
 
 ---
 
@@ -172,6 +174,47 @@ app = FastAPI()
 db = NQL("postgresql://user:pass@localhost/db")
 app.include_router(get_nql_router(db))   # mounts /nql/chat, /nql/sql, /nql/schema, /nql/health
 ```
+
+For a multi-tenant app, set `Config(schema_resolver=...)` to map authenticated
+tenant IDs to database schemas. Pass a FastAPI authentication dependency through
+`get_nql_router(db, tenant_dependency=current_tenant)`. The dependency returns
+the tenant ID after authenticating the caller and raises an HTTP error for an
+unauthorized caller. Each tenant has its own schema index and conversation
+history. Create separate database roles or NQL instances when your application
+requires database-enforced tenant permissions.
+
+### Standalone HTTP service
+
+Run `python -m api.main` from the repository after installing `.[server]`. The
+service listens on `127.0.0.1:8900` and serves five demo sources. For a private
+deployment, set `NQL_API_KEY` and supply `NQL_DATA_SOURCES` as a JSON map from
+source IDs to read-only SQLAlchemy URLs. Clients send `Authorization: Bearer
+<key>` and put a source ID such as `demo:school` or `reporting` in the
+`connection_url` request field. Set `NQL_CORS_ORIGINS` for an approved browser
+origin and `NQL_DATA_DIR` for local demo files and the feedback inbox. A key
+grants access to every source configured for that service. Use the mounted
+router with an authentication dependency for tenant-aware integrations.
+
+### Multilingual and model integration
+
+Use the built-in offline normalizer with schema-specific terms for common Hindi,
+Telugu, and Tenglish questions. English follows the same planner.
+
+```python
+from nql import Config, NQL, QuestionNormalizer
+
+normalize = QuestionNormalizer({"విద్యార్థుల": "students", "छात्रों": "students"})
+db = NQL("sqlite:///school.db", config=Config(question_normalizer=normalize))
+assert db.ask("విద్యార్థుల సంఖ్య").error is None
+```
+
+An application can replace `normalize` with a trusted local model adapter
+`(question: str) -> str`. The adapter supplies a normalized natural-language
+question. The engine handles schema resolution, plan validation, compilation and
+execution. NQL returns rows, errors, clarification and an optional plan trace
+for the calling application to use in its reply. The runtime wheel contains the
+SDK. Training code, data, and checkpoints remain available in the source
+checkout.
 
 ---
 

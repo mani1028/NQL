@@ -1,7 +1,7 @@
 import heapq
 import itertools
 from .models import DatabaseSchema
-from typing import List, Dict, Set, Optional, Tuple, Any
+from typing import Any, Dict, List, Optional, Set
 
 class RelationshipGraph:
     def __init__(self, schema: DatabaseSchema):
@@ -9,39 +9,23 @@ class RelationshipGraph:
         self.adj = self._build_adjacency_list()
 
     def _build_adjacency_list(self):
-        adj = {}
+        adj = {table.name: [] for table in self.schema.tables}
         for table in self.schema.tables:
-            if table.name not in adj:
-                adj[table.name] = []
-            for col in table.columns:
-                if col.foreign_key:
-                    try:
-                        # Handles both "table.col" and "schema.table.col"
-                        parts = col.foreign_key.split('.')
-                        ref_table = parts[-2]
-                        ref_col = parts[-1]
-                        
-                        # Edge: table -> ref_table
-                        adj[table.name].append({
-                            "to": ref_table,
-                            "from_table": table.name,
-                            "from_col": col.name,
-                            "to_col": ref_col,
-                            "weight": 1.0 # direct FK
-                        })
-                        
-                        # Edge: ref_table -> table
-                        if ref_table not in adj:
-                            adj[ref_table] = []
-                        adj[ref_table].append({
-                            "to": table.name,
-                            "from_table": ref_table,
-                            "from_col": ref_col,
-                            "to_col": col.name,
-                            "weight": 1.0 # direct FK reverse
-                        })
-                    except Exception:
-                        continue
+            for fk in table.foreign_keys:
+                if fk.referred_schema and fk.referred_schema != table.schema_name:
+                    continue
+                if fk.referred_table not in adj or fk.referred_table == table.name:
+                    continue
+                pairs = tuple(zip(fk.columns, fk.referred_columns))
+                if not pairs:
+                    continue
+                adj[table.name].append({
+                    "to": fk.referred_table, "from_table": table.name, "pairs": pairs,
+                })
+                adj[fk.referred_table].append({
+                    "to": table.name, "from_table": fk.referred_table,
+                    "pairs": tuple((right, left) for left, right in pairs),
+                })
         return adj
 
     def find_path(self, start_table: str, end_table: str, semantic_hints: List[str] = None) -> Optional[List[Dict]]:
@@ -99,8 +83,8 @@ class RelationshipGraph:
             best_path = None
             best_target = None
             
-            for start in visited:
-                for target in to_visit:
+            for start in sorted(visited):
+                for target in sorted(to_visit):
                     path = self.find_path(start, target, semantic_hints=semantic_hints)
                     if path is not None:
                         if not best_path or len(path) < len(best_path):
@@ -109,10 +93,14 @@ class RelationshipGraph:
                             
             if best_path is not None:
                 for edge in best_path:
-                    joins.append({
-                        "left": f"{edge['from_table']}.{edge['from_col']}",
-                        "right": f"{edge['to']}.{edge['to_col']}"
-                    })
+                    conditions = [
+                        {"left": f"{edge['from_table']}.{left}", "right": f"{edge['to']}.{right}"}
+                        for left, right in edge["pairs"]
+                    ]
+                    join = conditions[0]
+                    if len(conditions) > 1:
+                        join["additional"] = conditions[1:]
+                    joins.append(join)
                     visited.add(edge['to'])
                 to_visit.remove(best_target)
             else:

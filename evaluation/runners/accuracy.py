@@ -51,6 +51,7 @@ def evaluate_corpus(
     db_url: str,
     queries_path: Path,
     backend: str = "lexical",
+    execute: bool = False,
 ) -> CorpusResult:
     cfg = Config(semantic_backend=backend, enable_cache=False, enable_explain=False)
     nql = NQL(db_url, config=cfg)
@@ -68,7 +69,7 @@ def evaluate_corpus(
         optional = q.get("optional", False)
         expect_error = q.get("expect_error", False)
 
-        resp = nql.ask(question, execute=False)
+        resp = nql.ask(question, execute=execute)
         has_clarification = resp.clarification is not None
 
         if expect_error:
@@ -107,6 +108,7 @@ def evaluate_corpus(
             confidence_ok=confidence_calibrated(passed, resp.confidence, expect_error),
         )
 
+    nql.close()
     return CorpusResult(
         name=name,
         total=scored_total,
@@ -125,6 +127,7 @@ def run_all(
     work_dir: Path,
     backend: str = "lexical",
     corpora: Optional[List[str]] = None,
+    execute: bool = False,
 ) -> List[CorpusResult]:
     load_registry()
     work_dir.mkdir(parents=True, exist_ok=True)
@@ -135,5 +138,5 @@ def run_all(
             raise ValueError(f"Unknown corpus: {name}. Available: {list(CORPORA.keys())}")
         db_path = work_dir / f"{name}.db"
         db_url = CORPORA[name]["build"](db_path)
-        results.append(evaluate_corpus(name, db_url, CORPORA[name]["queries"], backend=backend))
+        results.append(evaluate_corpus(name, db_url, CORPORA[name]["queries"], backend=backend, execute=execute))
     return results

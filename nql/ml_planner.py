@@ -5,6 +5,7 @@ from .graph import RelationshipGraph
 from .date_resolver import DateResolver
 from nql.query.entity_detector import detect_primary_entity
 from typing import List, Set, Optional, Any, Dict, Tuple
+from datetime import date, timedelta
 import re
 
 PROJECTION_WORDS = {
@@ -13,7 +14,7 @@ PROJECTION_WORDS = {
 }
 
 STOP_FILTER_VALUES = {
-    "and", "or", "with", "show", "all", "the", "a", "an", "of", "for", "to",
+    "and", "or", "with", "without", "show", "all", "the", "a", "an", "of", "for", "to",
     "named", "called", "where", "is", "are", "was", "were", "be", "in", "on",
     "by", "from", "that", "have", "has", "had", "list", "get", "find", "give",
     "me", "please", "than", "then", "equal", "equals", "greater", "less",
@@ -23,7 +24,7 @@ STOP_FILTER_VALUES = {
     "average", "avg", "mean", "total", "sum", "revenue", "sales", "amount",
     "highest", "lowest", "largest", "smallest", "newest", "oldest", "latest",
     "earliest", "recent", "maximum", "minimum", "max", "min", "bottom",
-    "count", "many", "how",
+    "count", "many", "how", "much",
 }
 
 AGG_DESC_WORDS = ("average", "avg", "mean")
@@ -33,13 +34,19 @@ SORT_DESC_WORDS = ("highest", "top", "max", "maximum", "largest", "biggest",
 SORT_ASC_WORDS = ("lowest", "bottom", "min", "minimum", "smallest", "oldest",
                   "earliest")
 
+SORT_COLUMN = re.compile(
+    r"\b(?:highest|lowest|largest|smallest|newest|oldest|latest|earliest|"
+    r"top|bottom|maximum|minimum|max|min|biggest)\s+(\w+)\b"
+)
+AGG_MEASURE_SYNONYMS = {
+    "amount": ("amount", "total", "value"),
+    "revenue": ("revenue", "total", "amount"),
+}
+
+
 class MLPlanner:
     def __init__(self, graph: RelationshipGraph):
         self.graph = graph
-        # The ML intent model is an OPTIONAL booster (nql[torch]). Planning is
-        # fully deterministic/rule-based without it, so we never import torch
-        # eagerly. Load lazily only if explicitly available.
-        self.model = None
         self.embeddings_engine = None
         self.data_profile: Dict[str, Any] = {}
 
@@ -162,6 +169,8 @@ class MLPlanner:
         """Return (AGG_FUNC, column_hint) from natural language."""
         if re.search(r"\bcount\b", q_low) or "how many" in q_low:
             return "COUNT", None
+        if re.search(r"\bhow much\b", q_low):
+            return "SUM", "amount"
         m = re.search(
             r'\b(?:average|avg|mean)\s+(?:(?:\w+\s+){0,2})?(\w+)\b', q_low
         )
@@ -187,6 +196,23 @@ class MLPlanner:
 
     def _resolve_sort(self, q_low: str, target_table: str,
                       matches: List[MatchResult], intent: Dict) -> None:
+        order = re.search(
+            r"\b(?:order(?:ed)?|sort(?:ed)?)\s+by\s+(.+?)"
+            r"(?:\s+(ascending|descending|asc|desc))?(?=\s+limit\b|[.!?]*$)",
+            q_low,
+        )
+        if order:
+            name, order_word = order.groups()
+            table = next(t for t in self.graph.schema.tables if t.name == target_table)
+            column = next((c.name for c in table.columns
+                           if name == c.name.lower() or name in c.aliases), None)
+            if column:
+                direction = "DESC" if order_word in ("descending", "desc") else "ASC"
+                intent["sort"] = {"table": target_table, "column": column, "direction": direction}
+            else:
+                intent["planning_error"] = "Please specify a valid column to order by."
+            return
+
         direction = None
         if any(w in q_low for w in SORT_DESC_WORDS):
             direction = "DESC"
@@ -196,11 +222,7 @@ class MLPlanner:
             return
 
         col = None
-        m = re.search(
-            r'\b(?:highest|lowest|largest|smallest|newest|oldest|latest|earliest|'
-            r'top|bottom|maximum|minimum|max|min|biggest)\s+(\w+)\b',
-            q_low,
-        )
+        m = SORT_COLUMN.search(q_low)
         if m and m.group(1) not in STOP_FILTER_VALUES:
             col = self._column_from_hint(target_table, m.group(1), matches)
 
@@ -219,15 +241,12 @@ class MLPlanner:
         value_hints = {"rate", "amount", "price", "balance", "total", "salary", "fee",
                        "mark", "age", "quantity", "freight", "budget", "revenue"}
         hint_l = (hint or "").lower().rstrip("s")
-        synonym_hints = {"amount": ("total", "amount", "value"), "revenue": ("total", "revenue", "amount")}
-
-        if hint_l in synonym_hints:
+        for synonym in AGG_MEASURE_SYNONYMS.get(hint_l, ()):
             for t in self.graph.schema.tables:
-                if t.name != table:
-                    continue
-                for c in t.columns:
-                    if c.name.lower() in synonym_hints[hint_l]:
-                        return c.name
+                if t.name == table:
+                    for c in t.columns:
+                        if c.name.lower() == synonym:
+                            return c.name
 
         if hint_l:
             resolved = self._column_from_hint(table, hint, [])
@@ -282,46 +301,93 @@ class MLPlanner:
                 child_table = t.name
                 break
         if not child_table or child_table == target_table:
+            intent["planning_error"] = "Please specify a related table for the exclusion."
             return
-        # Find FK linking child -> target (or reverse).
-        child_col, parent_col = None, None
-        for t in self.graph.schema.tables:
-            if t.name != child_table:
+        for edge in self.graph.adj.get(child_table, ()):
+            if edge["to"] != target_table:
                 continue
-            for c in t.columns:
-                if not c.foreign_key:
-                    continue
-                ref_table = c.foreign_key.split(".")[-2] if c.foreign_key else ""
-                if ref_table == target_table:
-                    child_col = c.name
-                    parent_col = next(
-                        (pc.name for pt in self.graph.schema.tables if pt.name == target_table
-                         for pc in pt.columns if pc.primary_key),
-                        "id"
-                    )
-                    break
-        if child_col and parent_col:
-            intent.setdefault("not_exists", []).append({
-                "child_table": child_table,
-                "child_column": child_col,
-                "parent_table": target_table,
-                "parent_column": parent_col,
-            })
+            pairs = [
+                {"child_column": child, "parent_column": parent}
+                for child, parent in edge["pairs"]
+            ]
+            exclusion = {"child_table": child_table, "parent_table": target_table, **pairs[0]}
+            if len(pairs) > 1:
+                exclusion["additional"] = pairs[1:]
+            intent.setdefault("not_exists", []).append(exclusion)
+            return
+        intent["planning_error"] = "No declared foreign key supports this exclusion."
+
+    def _resolve_date_filters(self, question: str, target: str, intent: Dict) -> bool:
+        period = DateResolver.resolve(question)
+        year = re.search(r"\b(before|after|since)\s+((?:19|20)\d{2})\b", question)
+        if not period and not year:
+            return False
+
+        table = next(t for t in self.graph.schema.tables if t.name == target)
+        date_columns = [
+            column for column in table.columns
+            if any(kind in column.type.upper() for kind in ("DATE", "TIMESTAMP"))
+            or ("date" in column.name.lower() and any(
+                kind in column.type.upper() for kind in ("CHAR", "TEXT", "STRING")
+            ))
+        ]
+        if not date_columns and not period:
+            return False
+
+        explicit = [
+            column for column in date_columns
+            if any(re.search(r"\b" + re.escape(alias) + r"\b", question)
+                   for alias in [column.name.lower(), *column.aliases])
+        ]
+        candidates = explicit or date_columns
+        if len(candidates) != 1:
+            intent["planning_error"] = "Please specify which date column to use for this period."
+            return True
+        column = candidates[0]
+
+        try:
+            if period:
+                first, last, phrase = period
+                start = date.fromisoformat(first)
+                end = date.fromisoformat(last) + timedelta(days=1)
+                comparator = re.search(r"\b(before|after|since)\s+" + re.escape(phrase), question)
+                operator = comparator[1] if comparator else ""
+                intent.setdefault("consumed_values", set()).update(phrase.split())
+            else:
+                operator, value = year.groups()
+                intent.setdefault("consumed_values", set()).add(value)
+                start = date(int(value), 1, 1)
+                end = date(int(value) + 1, 1, 1)
+        except ValueError:
+            intent["planning_error"] = "The requested date is invalid."
+            return True
+
+        windows = {
+            "before": [("<", start)],
+            "after": [(">=", end)],
+            "since": [(">=", start)],
+        }
+        is_typed_date = any(kind in column.type.upper() for kind in ("DATE", "TIMESTAMP"))
+        for op, bound in windows.get(operator, [(">=", start), ("<", end)]):
+            intent["filters"].append(FilterCondition(
+                table=target, column=column.name, operator=op,
+                value=bound if is_typed_date else bound.isoformat(),
+            ))
+        return True
 
     def _resolve_comparison_filters(self, q_low: str, target_table: str,
                                     col_matches: List[MatchResult], intent: Dict) -> None:
         """Detect numeric comparison filters like 'over 50', 'before 2020',
         'greater than 100' and attach them to the nearest numeric/date column."""
+        number = r"(-?\d+(?:\.\d+)?)(?![\d.-])"
         patterns = [
-            (r'\b(?:greater than|more than|over|above|>)\s+(\d+(?:\.\d+)?)', '>'),
-            (r'\b(?:less than|fewer than|under|below|<)\s+(\d+(?:\.\d+)?)', '<'),
-            (r'\b(?:at least|>=|min(?:imum)?)\s+(\d+(?:\.\d+)?)', '>='),
-            (r'\b(?:at most|<=|max(?:imum)?)\s+(\d+(?:\.\d+)?)', '<='),
-            (r'\b(?:equals?|equal to|=)\s+(\d+(?:\.\d+)?)', '='),
-            (r'\bafter\s+(\d{4})\b', '>'),
-            (r'\bbefore\s+(\d{4})\b', '<'),
-            (r'\b(?:opened|created|since)\s+after\s+(\d{4})\b', '>'),
-            (r'\b(?:opened|created|before)\s+before\s+(\d{4})\b', '<'),
+            (rf"\b(?:greater than|more than|over|above)\s+{number}", ">"),
+            (rf"\b(?:less than|fewer than|under|below)\s+{number}", "<"),
+            (rf"\b(?:at least|min(?:imum)?)\s+{number}", ">="),
+            (rf"\b(?:at most|max(?:imum)?)\s+{number}", "<="),
+            (rf"\b(?:equals?|equal to)\s+{number}", "="),
+            (r"\bafter\s+(\d{4})\b", ">"),
+            (r"\bbefore\s+(\d{4})\b", "<"),
         ]
         def _is_numeric(col_info) -> bool:
             return col_info and any(x in col_info.type.upper()
@@ -347,7 +413,7 @@ class MLPlanner:
                         numeric_cols.append((t.name, c.name))
 
         # Prefer year/date columns when comparing 4-digit years.
-        if re.search(r'\b(19|20)\d{2}\b', q_low):
+        if re.search(r'\b(?:before|after|since)\s+(?:19|20)\d{2}\b', q_low):
             year_cols = []
             for t in self.graph.schema.tables:
                 if t.name != target_table:
@@ -364,19 +430,43 @@ class MLPlanner:
 
         if not numeric_cols:
             return
-        for pattern, op in patterns:
-            match = re.search(pattern, q_low)
-            if not match:
+        between = re.search(r"\bbetween\s+(-?\d+(?:\.\d+)?)\s+and\s+(-?\d+(?:\.\d+)?)", q_low)
+        if between:
+            values = [float(raw) if "." in raw else int(raw) for raw in between.groups()]
+            if values[0] > values[1]:
+                intent["planning_error"] = "The lower bound must come before the upper bound."
+                return
+            table, column = numeric_cols[0]
+            intent["filters"].append(FilterCondition(
+                table=table, column=column, operator="BETWEEN", value=values,
+            ))
+            intent.setdefault("consumed_values", set()).update(between.groups())
+
+        comparisons = [(m.start(), op, m[1]) for pattern, op in patterns for m in re.finditer(pattern, q_low)]
+        comparisons.extend(
+            (match.start(), match[1], match[2])
+            for match in re.finditer(rf"(?<![!<>=])(!=|<>|[<>]=?|=)\s*{number}", q_low)
+        )
+        table, fallback_col = numeric_cols[0]
+        target = next(t for t in self.graph.schema.tables if t.name == target_table)
+        available = {c.name for c in target.columns if _is_numeric(c)}
+        aliases = sorted(
+            ((alias, c.name) for c in target.columns if c.name in available
+             for alias in {c.name.lower(), *c.aliases}),
+            key=lambda pair: (-len(pair[0]), pair),
+        )
+        seen = set()
+        for position, op, raw in comparisons:
+            prefix = q_low[:position].rstrip()
+            column = next((name for alias, name in aliases
+                           if re.search(r"\b" + re.escape(alias) + r"(?:\s+is)?$", prefix)),
+                          fallback_col)
+            value = float(raw) if "." in raw else int(raw)
+            if (column, op, value) in seen:
                 continue
-            raw = match.group(1)
-            value = float(raw) if '.' in raw else int(raw)
-            tbl, col = numeric_cols[0]
-            if not any(f.table == tbl and f.column == col and f.operator == op
-                       for f in intent["filters"]):
-                intent["filters"].append(
-                    FilterCondition(table=tbl, column=col, operator=op, value=value)
-                )
-                intent["required_tables"].add(tbl)
+            seen.add((column, op, value))
+            intent["filters"].append(FilterCondition(table=table, column=column, operator=op, value=value))
+            intent.setdefault("consumed_values", set()).add(raw)
 
     def _semantic_column_resolver(self, table: str, concept: str, matches: List[MatchResult], question: str) -> Optional[str]:
         # 1. Prefer the matcher's own ranking: among column matches for this table
@@ -411,12 +501,33 @@ class MLPlanner:
         return None
 
     def create_plan(self, matches: List[MatchResult], question: str) -> QueryPlan:
+        # Normalize bare relationship questions before checking unsupported negation.
+        # Qualifiers after the related table are handled by the regular planner.
+        relationship = re.search(
+            r"\b(?:with|have|has)\s+(?:(no)\s+)?(\w+)(?:\s+records?)?(?=\s*[.!?]*$)",
+            question, re.IGNORECASE,
+        )
+        aliases = {name for table in self.graph.schema.tables
+                   for name in (table.name.lower(), table.name.lower().rstrip("s"))}
+        if relationship and relationship[2].lower() in aliases:
+            operator = "without" if relationship[1] else "with"
+            question = f"{question[:relationship.start()]}{operator} {relationship[2]}"
         q_low = question.lower()
-        
-        # FIX 1: Primary Entity Detection
-        # FIX 1: Primary Entity Detection
-        target_table = detect_primary_entity(question, self.graph.schema, getattr(self, 'embeddings_engine', None))
-        
+
+        target_table = detect_primary_entity(question, self.graph.schema)
+        if not target_table:
+            sort_hint = SORT_COLUMN.search(q_low)
+            if sort_hint:
+                name = sort_hint[1]
+                owners = [
+                    table.name for table in self.graph.schema.tables
+                    if any(name in {col.name.lower(), *col.aliases} for col in table.columns)
+                ]
+                if len(owners) == 1:
+                    target_table = owners[0]
+        if not target_table:
+            target_table = detect_primary_entity(question, self.graph.schema, self.embeddings_engine)
+
         # Fallback if detector misses — prefer table matches, then column owner.
         if not target_table:
             matches_sorted = sorted(matches, key=lambda x: x.score, reverse=True)
@@ -450,10 +561,28 @@ class MLPlanner:
                             )[0]
                     break
 
+        syntax = re.sub(r'"[^"]*"', '""', q_low)
+        unsupported = None
+        if re.search(r"\bor\b", syntax):
+            unsupported = "OR conditions are not supported yet. Ask for each condition separately."
+        elif re.search(r"\b(?:no|not|never)\b", syntax):
+            unsupported = "This negative filter could not be applied. Try a supported 'without' question."
+        if unsupported:
+            return QueryPlan(tables=[target_table], select_columns=[], joins=[], planning_error=unsupported)
+
+        limit_match = re.search(r"\b(?:limit|top)\s+(\d+)\b", q_low)
+        if not limit_match:
+            limit_match = re.match(r"\s*(?:give me|show(?: me)?|list(?: me)?)\s+(\d+)\b", q_low)
+        limit = int(limit_match[1]) if limit_match else None
+
         # Tokenize simply
         tokens = [t.strip() for t in re.split(r'\s+', q_low) if t.strip()]
 
         # FIX 3: Projection vs Filter Classifier
+        comparison_fields = set(re.findall(
+            r"\b(\w+)\s*(?:>=|<=|!=|<>|[<>=]|\s+(?:is\s+)?(?:over|under|above|below|between|at least|at most)\b)",
+            syntax,
+        ))
         projection_tokens = []
         filter_tokens = []
         # Stop-word filter protection
@@ -467,7 +596,7 @@ class MLPlanner:
             table_words.add(t.name.rstrip('s').lower())
         
         for token in tokens:
-            if token in PROJECTION_WORDS:
+            if token in PROJECTION_WORDS and token not in comparison_fields:
                 projection_tokens.append(token)
                 continue
             if token in table_words:
@@ -479,14 +608,13 @@ class MLPlanner:
         # tables are named ("show directors with schools") or filters are implied.
         mentioned_tables = self._mentioned_tables(q_low)
         if (q_low.startswith("show ") and target_table and not projection_tokens
-                and not filter_tokens and len(mentioned_tables) <= 1):
+                and not filter_tokens and len(mentioned_tables) <= 1 and limit is None):
             plan = QueryPlan(
                 action="SELECT",
                 select_columns=[{"table": target_table, "column": "*", "agg": None, "projected": False}],
                 tables=[target_table],
                 joins=[],
                 filters=[],
-                limit=100,
                 confidence_score=95.0
             )
             # Annotate intent
@@ -505,21 +633,21 @@ class MLPlanner:
         agg, agg_hint = self._detect_aggregate(q_low, target_table, matches)
         if agg == "COUNT":
             query_intent = QueryIntent.COUNT
+        if agg and re.search(r"\b(?:group(?:ed)?\s+by|per)\s+\w+|(?<!ordered )(?<!sorted )\bby\s+\w+", syntax):
+            return QueryPlan(
+                tables=[target_table], select_columns=[], joins=[],
+                planning_error="Grouped totals are not supported yet. Ask about one group at a time.",
+            )
 
-        # Prefer the table named in the question for aggregates (e.g. "invoice amount").
-        if agg in ("AVG", "SUM", "MIN", "MAX"):
-            for t in self.graph.schema.tables:
-                names = (t.name.lower(), t.name.rstrip("s").lower(), t.name.lower() + "s")
-                if any(re.search(r"\b" + re.escape(n) + r"\b", q_low) for n in names):
-                    if (agg_hint and (self._column_from_hint(t.name, agg_hint, matches)
-                                      or self._pick_aggregate_column(t.name, agg, agg_hint))) \
-                            or self._pick_aggregate_column(t.name, agg, agg_hint):
-                        target_table = t.name
-                        break
-            if agg_hint and not self._column_from_hint(target_table, agg_hint, matches):
-                for t in self.graph.schema.tables:
-                    if self._column_from_hint(t.name, agg_hint, matches):
-                        target_table = t.name
+        if agg in ("AVG", "SUM", "MIN", "MAX") and agg_hint:
+            equivalent = AGG_MEASURE_SYNONYMS.get(agg_hint, (agg_hint,))
+            if not any(self._column_from_hint(target_table, name, matches) for name in equivalent):
+                for match in matches:
+                    if (
+                        match.type == "column" and match.score >= 100 and match.column
+                        and agg_hint in match.token.split() and len(match.token.split()) > 1
+                    ):
+                        target_table = match.table
                         break
 
         intent = {
@@ -527,8 +655,9 @@ class MLPlanner:
             "projection": [],
             "filters": [],
             "required_tables": {target_table},
-            "limit": None,
-            "sort": None
+            "limit": limit,
+            "sort": None,
+            "consumed_values": {limit_match[1]} if limit_match else set(),
         }
 
         # Resolve Projections
@@ -541,34 +670,16 @@ class MLPlanner:
         if not intent["projection"]:
             intent["projection"].append({"table": target_table, "column": "*", "agg": agg, "projected": False})
 
-        # When aggregating on a directly-matched column (e.g. "total revenue" -> orders.total).
-        if agg in ("SUM", "AVG", "MIN", "MAX"):
-            for m in sorted(matches, key=lambda x: -x.score):
-                if m.type != "column" or m.table != target_table:
-                    continue
-                if agg_hint and agg_hint.rstrip("s") in (m.column or "").lower():
-                    intent["projection"][0] = {
-                        "table": target_table, "column": m.column, "agg": agg, "projected": True,
-                    }
-                    break
-                if m.token and m.token.lower() in q_low and m.column:
-                    intent["projection"][0] = {
-                        "table": target_table, "column": m.column, "agg": agg, "projected": True,
-                    }
-                    break
-
-        # When aggregating, never use AVG(*) / SUM(*) — pick a numeric column.
-        # COUNT always uses COUNT(*).
         if agg == "COUNT":
-            intent["projection"][0] = {
-                "table": target_table, "column": "*", "agg": "COUNT", "projected": False
-            }
-        elif agg and intent["projection"][0]["column"] == "*":
+            intent["projection"] = [
+                {"table": target_table, "column": "*", "agg": "COUNT", "projected": False}
+            ]
+        elif agg:
             picked = self._pick_aggregate_column(target_table, agg, agg_hint)
             if picked:
-                intent["projection"][0] = {
-                    "table": target_table, "column": picked, "agg": agg, "projected": True
-                }
+                intent["projection"] = [
+                    {"table": target_table, "column": picked, "agg": agg, "projected": True}
+                ]
 
         # Anti-join: "students without attendance" (before multi-table join expansion).
         self._resolve_without(q_low, target_table, intent)
@@ -583,14 +694,16 @@ class MLPlanner:
         col_matches = sorted([m for m in matches if m.type == 'column'], key=lambda x: x.score, reverse=True)
 
         # 1. Numeric / comparison operators (generic, schema-driven).
-        self._resolve_comparison_filters(q_low, target_table, col_matches, intent)
+        dates_resolved = self._resolve_date_filters(q_low, target_table, intent)
+        if not dates_resolved or re.search(r"\b(?:over|under|above|below)\b", q_low):
+            self._resolve_comparison_filters(q_low, target_table, col_matches, intent)
 
         # 2. Value-driven filters: map a filter token to the column whose PROFILED
         #    sample values actually contain that token. This replaces all
         #    hardcoded domain synonyms (gender/status/etc.) with real DB data.
-        consumed_tokens: Set[str] = set()
+        consumed_tokens: Set[str] = intent.get("consumed_values", set())
         for token in filter_tokens:
-            if token in SemanticMatcher.STOP_WORDS:
+            if token in consumed_tokens or token in SemanticMatcher.STOP_WORDS:
                 continue
             hit = self._match_profiled_value(token)
             if hit:
@@ -653,10 +766,13 @@ class MLPlanner:
             joins = self.graph.get_joins_for_tables(intent["required_tables"], semantic_hints=list(intent["required_tables"]))
         
         # Sort & Limit
-        self._resolve_sort(q_low, target_table, matches, intent)
+        if not agg:
+            self._resolve_sort(q_low, target_table, matches, intent)
 
-        limit_match = re.search(r'limit\s+(\d+)|top\s+(\d+)', q_low)
-        if limit_match: intent["limit"] = int(next(g for g in limit_match.groups() if g is not None))
+        if not intent["filters"] and not joins and not intent.get("not_exists"):
+            unresolved = re.search(r"\bin\s+([\w-]+)\s*[.!?]*$", q_low)
+            if unresolved and unresolved[1] not in table_words:
+                intent.setdefault("planning_error", "Please specify the column for the value after 'in'.")
 
         # FIX 6: Confidence Must Penalize Joins and issues
         base_confidence = 85.0 if matches else 40.0
@@ -677,16 +793,23 @@ class MLPlanner:
 
         join_conf = 1.0 if not joins else self.graph.calculate_join_confidence(intent["required_tables"], joins)
         
+        count_keys = []
+        if agg == "COUNT" and joins:
+            primary = next(t for t in self.graph.schema.tables if t.name == target_table)
+            count_keys = [column.name for column in primary.columns if column.primary_key]
+
         plan = QueryPlan(
-            action=agg if agg else "SELECT", 
+            action=agg if agg else "SELECT",
+            count_keys=count_keys,
             select_columns=intent["projection"], 
-            tables=[target_table] + [t for t in intent["required_tables"] if t != target_table], 
+            tables=[target_table, *sorted(intent["required_tables"] - {target_table})],
             joins=joins, 
             filters=intent["filters"], 
             sort=intent["sort"], 
             limit=intent["limit"], 
             confidence_score=max(0.0, base_confidence),
             not_exists=intent.get("not_exists", []),
+            planning_error=intent.get("planning_error"),
         )
         plan.ml_metadata = {
             "query_intent": query_intent.value, 

@@ -13,7 +13,7 @@ class DateResolver:
         q = question.lower()
         
         # Exact date match: YYYY-MM-DD
-        match = re.search(r'(\d{4}-\d{2}-\d{2})', q)
+        match = re.search(r'\b(\d{4}-\d{2}-\d{2})\b', q)
         if match:
             return match.group(1), match.group(1), match.group(1)
 
@@ -29,7 +29,7 @@ class DateResolver:
         }
 
         for phrase, (start, end) in ranges.items():
-            if phrase in q:
+            if re.search(r"\b" + re.escape(phrase) + r"\b", q):
                 return start.strftime("%Y-%m-%d"), end.strftime("%Y-%m-%d"), phrase
 
         return None

@@ -1,10 +1,11 @@
 include nql/ml/models/planner_v2.pt
 include nql/ml/data/*.json
 include nql/ml/data/*.jsonl
-recursive-include frontend/dist *
 recursive-include nql/enterprise *.py
 recursive-include nql/plugins *.py
-include nlp2sql.html
 include requirements.txt
 include README.md
 include docs/*.md
+include api/main.py
+include tests/conftest.py
+recursive-include evaluation *.py *.json *.md

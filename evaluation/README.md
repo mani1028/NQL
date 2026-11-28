@@ -95,7 +95,7 @@ GitHub Actions runs:
 
 ```
 pytest
-python -m evaluation.report --ci --min-accuracy 0.90
+python -m evaluation.report --execute --ci --min-accuracy 0.90
 ```
 
 Raise `--min-accuracy` as the corpus grows toward 250+ queries per schema.

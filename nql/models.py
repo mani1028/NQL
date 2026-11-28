@@ -36,11 +36,18 @@ class ColumnSchema(BaseModel):
     min_value: Optional[Any] = None
     max_value: Optional[Any] = None
 
+class ForeignKeySchema(BaseModel):
+    columns: List[str]
+    referred_schema: Optional[str] = None
+    referred_table: str
+    referred_columns: List[str]
+
 class TableSchema(BaseModel):
     name: str
     columns: List[ColumnSchema]
     aliases: List[str] = []
     schema_name: str = "public"
+    foreign_keys: List[ForeignKeySchema] = []
     indexes: List[List[str]] = []
     unique_constraints: List[List[str]] = []
     row_count: Optional[int] = None
@@ -68,6 +75,8 @@ class QueryPlan(BaseModel):
     model_config = ConfigDict(extra='allow')
     
     action: str = "SELECT"
+    planning_error: Optional[str] = None
+    count_keys: List[str] = []
     select_columns: List[Dict[str, Any]] # {"table": "...", "column": "...", "agg": "...", "projected": bool}
     tables: List[str]
     joins: List[Dict[str, Any]] 

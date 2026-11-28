@@ -119,10 +119,11 @@ def main(argv: List[str] | None = None) -> int:
     parser.add_argument("--min-accuracy", type=float, default=0.85, help="Minimum overall accuracy for --ci")
     parser.add_argument("--json", type=str, help="Write JSON results to file")
     parser.add_argument("--work-dir", type=str, default="", help="Directory for temp SQLite DBs")
+    parser.add_argument("--execute", action="store_true", help="also run generated SELECTs on the seeded corpora")
     args = parser.parse_args(argv)
 
     work_dir = Path(args.work_dir) if args.work_dir else Path(tempfile.mkdtemp(prefix="nql_eval_"))
-    results = run_all(work_dir, backend=args.backend, corpora=args.corpora)
+    results = run_all(work_dir, backend=args.backend, corpora=args.corpora, execute=args.execute)
 
     for r in results:
         print(format_corpus_report(r))
@@ -143,6 +144,7 @@ def main(argv: List[str] | None = None) -> int:
 
     payload = {
         "backend": args.backend,
+        "executed": args.execute,
         "overall_accuracy": round(overall, 4),
         "diagnostics": merged.to_dict(),
         "corpora": [

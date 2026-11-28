@@ -1,61 +1,81 @@
 import re
 from typing import List
-from .models import QueryPlan, DatabaseSchema
+
+from .models import DatabaseSchema, QueryPlan
+
 
 class SQLValidator:
-    """Ensures only SELECT queries are ever executed and validates schema references."""
-    
-    # Patterns that indicate a destructive or unauthorized query (from nqlchat)
-    BLOCKED_PATTERNS = [
-        r"\bINSERT\b", r"\bUPDATE\b", r"\bDELETE\b", r"\bDROP\b", r"\bALTER\b",
-        r"\bTRUNCATE\b", r"\bCREATE\b", r"\bEXEC\b", r"\bEXECUTE\b", r"\bDECLARE\b",
-        r"\bSP_\b", r"\bXP_\b", r"--", r"/\*.*?\*/", r"\bSLEEP\s*\(",
-        r"\bWAITFOR\b", r"\bBENCHMARK\s*\(", r"\bLOAD_FILE\s*\(", r"\bINTO\s+OUTFILE\b"
-    ]
-    BLOCKED_RE = [re.compile(p, re.IGNORECASE | re.DOTALL) for p in BLOCKED_PATTERNS]
+    """Validate plan fields before they reach the SQL compiler."""
+
+    AGGREGATES = {"COUNT", "SUM", "AVG", "MIN", "MAX"}
+    FILTER_OPERATORS = {"=", "!=", "<>", ">", ">=", "<", "<=", "LIKE", "BETWEEN", "IS", "IS NOT"}
 
     def __init__(self, schema: DatabaseSchema):
-        self.schema = schema
-        self.valid_tables = set(t.name for t in schema.tables)
-        self.valid_columns = {t.name: set(c.name for c in t.columns) for t in schema.tables}
+        self.valid_columns = {table.name: {c.name for c in table.columns} for table in schema.tables}
 
     def validate(self, sql: str, plan: QueryPlan) -> List[str]:
+        if not re.match(r"\s*SELECT\b", sql, re.IGNORECASE):
+            return ["Only SELECT queries are allowed."]
+        return self.validate_plan(plan)
+
+    def validate_plan(self, plan: QueryPlan) -> List[str]:
         errors = []
-        if not sql or not sql.strip():
-            return ["Empty query generated."]
+        if plan.action.upper() not in self.AGGREGATES | {"SELECT"} or not plan.tables:
+            return ["A SELECT plan must reference at least one table."]
 
-        sql_upper = sql.upper().strip()
-        
-        # 1. Structural Safety
-        if not (sql_upper.startswith("SELECT") or sql_upper.startswith("WITH") or sql_upper.startswith("EXPLAIN")):
-            errors.append("Only SELECT queries are allowed.")
+        def check_column(table, name, wildcard=False):
+            if table not in self.valid_columns:
+                errors.append(f"Unknown table: {table}")
+            elif name not in self.valid_columns[table] and not (wildcard and name == "*"):
+                errors.append(f"Unknown column: {table}.{name}")
 
-        # 2. Blocked Pattern Scan
-        for pattern, compiled in zip(self.BLOCKED_PATTERNS, self.BLOCKED_RE):
-            if compiled.search(sql):
-                errors.append(f"Dangerous SQL pattern detected: {pattern.strip(r'\\b').strip()}")
-                
-        # 3. Schema Validation
-        for t in plan.tables:
-            if t not in self.valid_tables:
-                errors.append(f"Invalid table reference: {t}")
-                
-        for sc in plan.select_columns:
-            table = sc.get('table')
-            column = sc.get('column')
-            if table in self.valid_tables and column != "*":
-                if column not in self.valid_columns.get(table, set()):
-                    errors.append(f"Invalid column reference: {table}.{column}")
-                    
+        for table in plan.tables:
+            if table not in self.valid_columns:
+                errors.append(f"Unknown table: {table}")
+
+        for projection in plan.select_columns:
+            name = projection.get("column")
+            check_column(projection.get("table"), name, wildcard=True)
+            aggregate = projection.get("agg")
+            if aggregate and (aggregate not in self.AGGREGATES or (name == "*" and aggregate != "COUNT")):
+                errors.append("Invalid aggregate.")
+
         for f in plan.filters:
-            if f.table in self.valid_tables:
-                if f.column not in self.valid_columns.get(f.table, set()):
-                    errors.append(f"Invalid column in filter: {f.table}.{f.column}")
+            check_column(f.table, f.column)
+            if f.operator not in self.FILTER_OPERATORS:
+                errors.append("Unsupported filter operator.")
+            elif f.operator == "BETWEEN" and (
+                not isinstance(f.value, (list, tuple)) or len(f.value) != 2 or None in f.value
+            ):
+                errors.append("BETWEEN requires two non-null values.")
+            elif f.value is None and f.operator not in ("=", "!=", "<>", "IS", "IS NOT"):
+                errors.append("This filter cannot compare to NULL.")
+            elif f.operator in ("IS", "IS NOT") and f.value is not None:
+                errors.append("IS and IS NOT require NULL.")
 
-        # 4. Syntax Sanity
-        if sql.count('(') != sql.count(')'):
-            errors.append("Unbalanced parentheses in generated SQL.")
-        if (sql.count("'") % 2) != 0:
-            errors.append("Unbalanced quotes in generated SQL.")
-            
+        for join in plan.joins:
+            for pair in [join, *join.get("additional", ())]:
+                for side in ("left", "right"):
+                    table, separator, column = pair.get(side, "").rpartition(".")
+                    if separator:
+                        check_column(table, column)
+                    else:
+                        errors.append("Invalid join reference.")
+
+        base = plan.select_columns[0].get("table") if plan.select_columns else plan.tables[0]
+        for key in plan.count_keys:
+            check_column(base, key)
+        for anti in plan.not_exists:
+            parent = anti.get("parent_table", base)
+            child = anti.get("child_table")
+            check_column(parent, anti.get("parent_column", "id"))
+            check_column(child, anti.get("child_column"))
+            for pair in anti.get("additional", ()):
+                check_column(parent, pair.get("parent_column"))
+                check_column(child, pair.get("child_column"))
+
+        if plan.sort:
+            check_column(plan.sort.get("table"), plan.sort.get("column"))
+            if plan.sort.get("direction") not in ("ASC", "DESC"):
+                errors.append("Invalid sort direction.")
         return errors

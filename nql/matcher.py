@@ -1,6 +1,6 @@
 from rapidfuzz import process, fuzz
 from .models import DatabaseSchema, MatchResult
-from typing import List, Optional, Dict
+from typing import Dict, List
 import re
 
 class SemanticMatcher:
@@ -12,17 +12,18 @@ class SemanticMatcher:
         # Optional plugin-provided synonyms: {canonical_concept: [variants...]}.
         self.synonyms = synonyms or {}
         self.elements = self._build_element_list()
+        self._element_names = [element["name"] for element in self.elements]
         
 
     def _build_element_list(self):
         elements = []
         for table in self.schema.tables:
             # Add table name and its aliases
-            for alias in [table.name] + table.aliases:
+            for alias in dict.fromkeys([table.name, *table.aliases]):
                 elements.append({"name": alias.lower(), "type": "table", "table": table.name, "column": None, "exact_match": table.name.lower() == alias.lower()})
             for col in table.columns:
                 # Add column name and its aliases
-                for alias in [col.name] + col.aliases:
+                for alias in dict.fromkeys([col.name, *col.aliases]):
                     elements.append({"name": alias.lower(), "type": "column", "table": table.name, "column": col.name, "exact_match": col.name.lower() == alias.lower()})
                 
                 # Add sampled data values as synonyms for the column
@@ -67,7 +68,7 @@ class SemanticMatcher:
         tokens = re.findall(r'\b\w+\b', question.lower())
         results = []
         
-        element_names = [e['name'] for e in self.elements]
+        element_names = self._element_names
         
         phrases = []
         for n in range(1, 4):

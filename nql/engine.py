@@ -4,33 +4,35 @@ from .graph import RelationshipGraph
 from .ml_planner import MLPlanner
 from .builder import SQLBuilder
 from .executor import QueryExecutor
-from .models import ChatResponse, DatabaseSchema, MatchResult, OutputMode
+from .models import ChatResponse, OutputMode, SessionContext
 from .command_parser import CommandParser
-from .response_formatter import ResponseFormatter, ResultAnalyzer
+from .response_formatter import ResponseFormatter
 from .enterprise.memory import SessionManager, QueryRewriter
 from .enterprise.explanation import QueryExplainer
-from .enterprise.monitoring import ProductionMonitor
-from .enterprise.plugins import registry
+
+
 from .confidence import ConfidenceEngine
 from .validator import SQLValidator
 from .schema_cache import SchemaCache
 from .config import Config
-from typing import Optional, Dict, Any, Union, List
+from typing import Any, Dict, Optional
 import uuid
-import json
-import os
-import datetime
+
+
+
 import time
+from threading import RLock
+from sqlalchemy.exc import SQLAlchemyError
 import re
-from sqlalchemy import text
+
 
 from nql.plugins.plugin_manager import PluginManager
 from nql.schema.embeddings import SemanticEmbeddings
 from nql.schema.profiler import DatabaseProfiler
-from nql.query.projection_resolver import ProjectionResolver
+
 from nql.query.ambiguity import AmbiguityClarifier
 
-monitor = ProductionMonitor()
+
 
 # Off-schema / general-knowledge questions that must never produce SQL.
 _OFF_TOPIC_PATTERNS = (
@@ -52,96 +54,138 @@ class ERPBot:
             for p in self.config.plugins:
                 self.plugin_manager.register(p)
 
-        self.scanner = SchemaScanner(connection_url)
-        self.cache = SchemaCache(self.config.cache_dir)
-        self.executor = QueryExecutor(connection_url, max_rows=self.config.max_rows_per_query)
-        self.builder = SQLBuilder()
-        self.memory = SessionManager(max_history=self.config.max_session_history)
+        self.executor = QueryExecutor(
+            connection_url, max_rows=self.config.max_rows_per_query, timeout=self.config.query_timeout
+        )
+        self.scanner = SchemaScanner(connection_url, engine=self.executor.engine)
+        self.cache = (
+            SchemaCache(self.config.cache_dir, namespace=self.executor.engine.url.render_as_string())
+            if self.config.enable_cache else None
+        )
+        self.builder = SQLBuilder(self.executor.engine.dialect)
+        self._schema_lock = RLock()
+        dialect = self.executor.engine.dialect.name
+        if dialect not in {"sqlite", "postgresql", "mysql", "mariadb"}:
+            self.executor.engine.dispose()
+            raise ValueError(f"Unsupported database dialect: {dialect}.")
+        if self.config.public_schema:
+            self.default_schema = self.scanner._get_dialect_schema(self.config.public_schema)
+        else:
+            self.default_schema = self.executor.engine.url.database if dialect in {"mysql", "mariadb"} else (
+                "public" if dialect == "postgresql" else None
+            )
+        self.memory = SessionManager(
+            max_history=self.config.max_session_history, max_sessions=self.config.max_sessions
+        )
         self.explainer = QueryExplainer()
         
-        self.profiler = DatabaseProfiler(self.executor)
+        self.profiler = DatabaseProfiler(self.executor, self.builder)
         self.embeddings = SemanticEmbeddings(backend=self.config.semantic_backend)
-        self.projection_resolver = ProjectionResolver()
+
         self.clarifier = AmbiguityClarifier()
         self._schema_instances: Dict[str, Dict[str, Any]] = {}
         
         # 1. Load Public Schema (Management/Global data)
-        self._init_schema(self.config.public_schema)
+        self._init_schema(self.default_schema)
         
-        # 2. Load Tenant Template Schema (The "Golden" Structure)
-        if self.config.tenant_template_schema:
-            self._init_schema(self.config.tenant_template_schema)
-
     def register_plugin(self, plugin):
-        self.plugin_manager.register(plugin)
+        with self._schema_lock:
+            self.plugin_manager.register(plugin)
+            self._schema_instances.clear()
+            self.embeddings = SemanticEmbeddings(backend=self.config.semantic_backend)
+            self._init_schema(self.default_schema)
 
     def bootstrap_all_schemas(self):
         """Deprecated in favor of Template Architecture. Use tenant_template_schema instead."""
         pass
 
     def _init_schema(self, schema_name: Optional[str]):
-        key = schema_name or "default"
-        if key in self._schema_instances:
-            return
-        version_fingerprint = f"{self.config.model_version}:{self.config.plugin_version}"
-        current_hash = f"{version_fingerprint}:{self.scanner.get_schema_hash(schema_name)}"
-        schema = self.cache.load(key, current_hash) if self.config.enable_cache else None
-        if not schema:
-            schema = self.scanner.scan(schema_name)
-            schema.hash = current_hash 
-            if self.config.enable_cache: self.cache.save(schema)
-        
+        with self._schema_lock:
+            key = schema_name or "default"
+            if key in self._schema_instances:
+                return self._schema_instances[key]
+            version = f"{self.config.model_version}:{self.config.plugin_version}"
+            schema = None
+            if self.cache:
+                current_hash = f"{version}:{self.scanner.get_schema_hash(schema_name)}"
+                schema = self.cache.load(key, current_hash)
+            if schema is None:
+                schema = self.scanner.scan(schema_name)
+                if self.cache:
+                    schema.hash = current_hash
+                    self.cache.save(schema)
+            profile_data = self.profiler.profile(schema, schema_name) if self.config.enable_profiler else {}
+            graph = RelationshipGraph(schema)
+            matcher = SemanticMatcher(
+                schema, data_profile=profile_data, synonyms=self.plugin_manager.get_all_synonyms()
+            )
+            embeddings = self.embeddings
+            if key != (self.default_schema or "default"):
+                embeddings = SemanticEmbeddings(backend=self.config.semantic_backend)
+            if self.config.enable_embeddings:
+                embeddings.index_schema(matcher.elements)
 
-        # Profile schema to extract sample values
-        profile_data = self.profiler.profile(schema) if self.config.enable_profiler else {}
-        
-        # Initialize graph and matcher with profile data
-        graph = RelationshipGraph(schema)
-        plugin_synonyms = self.plugin_manager.get_all_synonyms() if self.plugin_manager else {}
-        matcher = SemanticMatcher(schema, data_profile=profile_data, synonyms=plugin_synonyms)
-        
-        # Build embeddings index for semantic search
-        if self.config.enable_embeddings:
-            self.embeddings.index_schema(matcher.elements)
+            planner = MLPlanner(graph)
+            if self.config.enable_embeddings:
+                planner.embeddings_engine = embeddings
+            planner.data_profile = profile_data
+            instance = {
+                "schema": schema, "graph": graph, "matcher": matcher,
+                "planner": planner, "validator": SQLValidator(schema),
+            }
+            self._schema_instances[key] = instance
+            return instance
 
-        planner = MLPlanner(graph)
-        planner.embeddings_engine = self.embeddings
-        planner.data_profile = profile_data
-        validator = SQLValidator(schema)
-        self._schema_instances[key] = {
-            "schema": schema, 
-            "graph": graph, 
-            "matcher": matcher, 
-            "planner": planner, 
-            "validator": validator
-        }
+    def resolve_schema(self, tenant_id: Optional[str]) -> Optional[str]:
+        if tenant_id is None:
+            return self.default_schema
+        resolve = self.config.schema_resolver
+        try:
+            schema = resolve(tenant_id) if resolve and tenant_id else None
+        except LookupError:
+            schema = None
+        if not isinstance(schema, str) or not schema or schema in {self.default_schema, self.config.tenant_template_schema}:
+            raise ValueError("No database schema is assigned to this tenant.")
+        if self.executor.engine.dialect.name == "sqlite" and schema in {"main", "temp", "public"}:
+            raise ValueError("No database schema is assigned to this tenant.")
+        return schema
+
+    @staticmethod
+    def memory_key(session_id, tenant_id, schema):
+        return (tenant_id, schema, session_id)
+
+    def close(self):
+        self.executor.engine.dispose()
 
     def ask(self, question: str, session_id: Optional[str] = None, tenant_id: Optional[str] = None, execute: bool = True, explain: bool = False, debug: bool = False) -> ChatResponse:
         start_perf = time.perf_counter()
+        persistent_session = session_id is not None and self.config.enable_memory
         session_id = session_id or str(uuid.uuid4())
         
         
-        public_inst = self._schema_instances.get("public") or next(iter(self._schema_instances.values()))
-        active_tenant_schema = None
-        if tenant_id and self.config.schema_resolver:
-            active_tenant_schema = self.config.schema_resolver(tenant_id)
+        try:
+            schema_name = self.resolve_schema(tenant_id)
+            inst = self._init_schema(schema_name)
+        except (ValueError, SQLAlchemyError):
+            return ChatResponse(sql="", rows=[], confidence=0.0, columns=[],
+                                error="The requested database schema is unavailable.",
+                                session_id=session_id)
 
-        # SaaS Match Strategy: Always search Template if context is active, else Public
-        if active_tenant_schema and self.config.tenant_template_schema:
-            inst = self._schema_instances[self.config.tenant_template_schema]
-        elif active_tenant_schema:
-            # No template configured: initialize and use the tenant's own schema.
-            self._init_schema(active_tenant_schema)
-            inst = self._schema_instances.get(active_tenant_schema, public_inst)
-        else:
-            inst = public_inst
+        memory_key = self.memory_key(session_id, tenant_id, schema_name)
+        ctx = self.memory.get_context(memory_key) if persistent_session else SessionContext()
 
-        # Standard pipeline...
-        ctx = self.memory.get_context(session_id)
-        
-
-        rewritten_question = QueryRewriter.rewrite(question, ctx)
-        working_q, output_mode = CommandParser.parse(rewritten_question)
+        normalizer = self.config.question_normalizer
+        if normalizer:
+            try:
+                question = normalizer(question)
+                if not isinstance(question, str) or not question.strip():
+                    raise ValueError("The normalizer must return a non-empty question.")
+            except Exception:
+                return ChatResponse(sql="", rows=[], confidence=0.0, columns=[],
+                                    error="The question could not be normalized.", session_id=session_id)
+        question, output_mode = CommandParser.parse(question.strip())
+        execute = execute and output_mode != OutputMode.SQL
+        working_q = QueryRewriter.rewrite(question, ctx)
 
         if self._is_off_topic(working_q):
             return ChatResponse(
@@ -151,13 +195,6 @@ class ERPBot:
             )
         
         matches = inst["matcher"].match(working_q)
-        
-        # RC2-V2: Cross-Schema Search fallback
-        # If tenant search yields nothing, try public schema (might be a management question)
-        if not matches and inst != public_inst:
-            matches = public_inst["matcher"].match(working_q)
-            if matches: inst = public_inst # Switch to public instance if match found there
-
         
         # Phase C: Ambiguity Checking (targeted, not trigger-happy).
         if matches:
@@ -180,23 +217,31 @@ class ERPBot:
             )
         
         plan = inst["planner"].create_plan(matches, working_q)
+        if plan.planning_error:
+            return ChatResponse(sql="", rows=[], confidence=0.0, columns=[],
+                                error=plan.planning_error, session_id=session_id)
 
         # Multi-turn: inherit prior tables/joins/filters/sort for follow-ups.
-        if self.config.enable_memory:
-            plan = self.memory.merge_context(session_id, plan)
-        
-        # Dynamic Schema Injection
-        sql = self.builder.build(plan)
-        
-        # Phase 1: Connect Validator
-        validation_errors = inst["validator"].validate(sql, plan)
+        if persistent_session and QueryRewriter.is_followup(question, ctx):
+            plan = self.memory.merge_context(memory_key, plan, context=ctx)
+
+        plan.limit = min(
+            max(0, plan.limit) if plan.limit is not None else self.config.default_limit,
+            self.config.max_limit,
+            self.config.max_rows_per_query,
+        )
+        validation_errors = inst["validator"].validate_plan(plan)
         if validation_errors:
-            return ChatResponse(sql=sql, rows=[], confidence=0.0, columns=[], error=f"SQL Validation failed: {' '.join(validation_errors)}", session_id=session_id)
-        
-        if active_tenant_schema and inst != public_inst:
-            if self.scanner.engine.dialect.name == "postgresql":
-                sql = f"SET search_path TO {active_tenant_schema}, {self.config.public_schema}; {sql}"
-            # For SQLite, we assume tables exist in the current session
+            return ChatResponse(sql="", rows=[], confidence=0.0, columns=[],
+                                error=f"Query plan validation failed: {' '.join(validation_errors)}",
+                                session_id=session_id)
+        try:
+            statement = self.builder.compile(plan, schema_name)
+            sql = self.builder.display(statement)
+        except (ValueError, SQLAlchemyError):
+            return ChatResponse(sql="", rows=[], confidence=0.0, columns=[],
+                                error="The selected tables and columns could not form a valid query.",
+                                session_id=session_id)
 
         # Confidence Calculation (honest, multi-factor + coverage).
         matcher_score = max([m.score for m in matches]) if matches else 0.0
@@ -225,15 +270,17 @@ class ERPBot:
         rows, columns = [], []
         if execute: 
             try:
-                rows, columns = self.executor.execute(sql)
-            except Exception as e:
-                return ChatResponse(sql=sql, rows=[], confidence=0.0, columns=[], error=f"Execution error: {str(e)}", session_id=session_id)
+                rows, columns = self.executor.execute(statement)
+            except (SQLAlchemyError, ValueError):
+                return ChatResponse(sql=sql, rows=[], confidence=0.0, columns=[],
+                                    error="Execution failed. Check the connection, schema, and query timeout.",
+                                    session_id=session_id)
 
         # Persist context for follow-up questions.
-        if self.config.enable_memory:
+        if self.config.enable_memory and execute:
             try:
                 plan.generated_sql = sql
-                self.memory.update_context(session_id, plan, working_q)
+                self.memory.update_context(memory_key, plan, working_q)
             except Exception:
                 pass
         
@@ -359,19 +406,8 @@ class ERPBot:
 
     def schema_report(self, schema: Optional[str] = None) -> Dict[str, Any]:
         """Generates a health report of the database schema."""
-        # RC2 SaaS Refactor: Determine which schema instance to report on
-        target_schema = schema or self.config.public_schema or "default"
-        self._init_schema(target_schema)
-        
-        inst_key = target_schema if target_schema in self._schema_instances else "default"
-        if inst_key not in self._schema_instances:
-            # Fallback to the first available instance if any
-            if self._schema_instances:
-                inst_key = list(self._schema_instances.keys())[0]
-            else:
-                return {"status": "Empty", "error": "No schema indexed."}
-
-        s = self._schema_instances[inst_key]["schema"]
+        target_schema = self.default_schema if schema is None else schema
+        s = self._init_schema(target_schema)["schema"]
         tables = [{"name": t.name, "columns": [{"name": c.name, "type": c.type, "primary_key": c.primary_key} for c in t.columns]} for t in s.tables]
         col_count = sum(len(t.columns) for t in s.tables)
         fk_count = sum(1 for t in s.tables for c in t.columns if c.foreign_key)

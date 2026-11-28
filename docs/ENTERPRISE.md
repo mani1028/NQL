@@ -1,63 +1,41 @@
-# nql Enterprise Platform (v3.0)
+# NQL deployment and integrations
 
-Welcome to the commercial-grade enterprise edition of **nql**. This version extends the core offline NL-to-SQL engine into a fully-featured data platform.
+## Tenant routing and read-only access
 
-## Enterprise Features
+Configure `schema_resolver` with trusted tenant-to-schema mappings. Requests with
+an unknown tenant return an error. Each tenant has its own schema, profile,
+semantic index and conversation history. A query uses the resolved schema for
+every table, including joins and exclusions. Include only approved tables or
+views in that schema and connect with a dedicated least-privilege database role.
 
-### 1. Contextual Chat Memory
-The engine now maintains conversation state. You can ask follow-up questions without repeating the subject.
-- *User*: "Show all students."
-- *User*: "Only those with marks above 80."
-- *Engine*: Automatically merges filters and maintains the table context.
+Use `get_nql_router(db, tenant_dependency=...)` when integrating with an
+authenticated FastAPI app. The dependency supplies the authorized tenant ID. The
+`/nql/schema` and `/nql/report` routes report that tenant's schema. Read the
+[README](../README.md) for standalone service setup.
 
-### 2. Semantic Query Explanation
-Every generated SQL query is accompanied by a natural language explanation, allowing non-technical stakeholders to verify the logic.
+## Query planning and feedback
 
-### 3. Smart Join Planner
-V3 uses semantic similarity and naming conventions (e.g., `user_id` -> `id`) to automatically proposal JOIN paths between tables even when explicit foreign keys are missing.
+- Use `db.plan(question, tenant_id=...)` to inspect a plan and
+  `db.ask(question, ..., explain=True)` to request its explanation and run it.
+- Configure business aliases with `Config.plugins` or `db.register_plugin()`.
+  Join planning follows declared in-schema foreign keys, including composite keys.
+- Use `query_timeout`, `default_limit`, `max_limit`, and `max_rows_per_query` to
+  bound query execution. Set `enable_profiler=False` if the application should
+  avoid sampling data values and calculating column ranges.
+- Collect human-reviewed feedback in the authenticated standalone HTTP service.
+  Submissions go to `feedback_inbox.jsonl` under `NQL_DATA_DIR`. Review and approve
+  corrections before importing them into a training pipeline.
 
-### 4. Learning Engine & Feedback Loop
-Users can provide thumbs-up/down feedback or submit corrections. This data is stored in `nql/ml/data/feedback_v3.jsonl` and can be used to retrain the MiniLM model for domain-specific accuracy.
+## Release checks
 
-### 5. Production Monitoring
-Built-in telemetry tracks planning latency, execution time, and success rates. Logs are available for auditing and performance tuning.
-
-### 6. Developer Plugin Architecture
-Extend the engine with custom logic:
-- `register_matcher`: Custom token mapping.
-- `register_validator`: Custom SQL safety checks.
-- `register_planner_hook`: Modify plans before execution.
-
-## Deployment
-
-### Packaging
-Build the production-ready wheel:
 ```bash
-python setup.py sdist bdist_wheel
+python -m pytest
+python -m evaluation.report --execute --ci --min-accuracy 0.90
+python -m evaluation.reports.capabilities
+python -m build
 ```
 
-### CI/CD
-A GitHub Action is included in `.github/workflows/main.yml` that handles:
-- Multi-version Python testing.
-- Syntax linting.
-- Package building.
-
-## Advanced Usage
-
-```python
-from nql import ChatSQL
-from nql.enterprise.plugins import registry
-
-# Register a custom validator
-@registry.register_validator
-def limit_max_rows(sql, plan):
-    if "LIMIT" not in sql:
-        return "All enterprise queries must have a LIMIT clause for safety."
-    return None
-
-bot = ChatSQL("sqlite:///enterprise.db")
-response = bot.ask("Show top sales", session_id="user_123")
-```
-
----
-© 2026 nql Enterprise
+The corpus evaluation checks expected SQL fragments and executes the generated
+SELECT against seeded data. Correct result contents are checked in the targeted
+SQLite regression tests. Run PostgreSQL and MySQL integration tests in the target
+environment before rollout.

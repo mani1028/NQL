@@ -63,3 +63,7 @@ debug_*.py
 
 # Frontend application (per user request)
 frontend/
+
+# Generated schema snapshots and HTTP feedback inbox
+/cache/schema-*.json
+/data/feedback_inbox.jsonl

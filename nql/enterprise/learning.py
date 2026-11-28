@@ -1,6 +1,6 @@
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, Any, Optional
 
 
@@ -19,7 +19,7 @@ class FeedbackManager:
         user_correction: The corrected JSON plan if provided.
         """
         entry = {
-            "timestamp": datetime.utcnow().isoformat(),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
             "question": question,
             "prediction": predicted_plan,
             "correction": user_correction,

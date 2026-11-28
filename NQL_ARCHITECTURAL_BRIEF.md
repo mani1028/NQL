@@ -30,7 +30,7 @@ NQL operates as a pipeline, moving from **Ambiguous English** to **Verified SQL*
 5.  **Planner (`nql/ml_planner.py`):** Primary-entity detection, projection vs filter, value/comparison filters, join gating.
 6.  **Graph (`nql/graph.py`):** Dijkstra `JOIN` path discovery with semantic weights.
 7.  **Builder (`nql/builder.py`):** Rule-based assembly of the final SQL string.
-8.  **Validator (`nql/validator.py`):** SELECT-only security gatekeeper.
+8.  **Validator (`nql/validator.py`):** Checks plan references, operators and aggregates before compilation.
 
 ## 2. Key Components & Logic Focus
 
@@ -72,18 +72,7 @@ Uses an `EntityResolver` and a `schema_resolver` to ensure that `tenant_id` maps
 
 
 
-How to run (restart required)
-Terminal 1 — API:
-
-cd /Users/visys/Desktop/nlp2sql
-python api/main.py
-Terminal 2 — Frontend:
-
-cd /Users/visys/Desktop/nlp2sql/frontend
-npm run dev
-Or both at once:
-
-
-./scripts/dev.sh
-Then open http://localhost:5173, leave the connection as demo:school, click Connect, and try:
-
+To run the standalone REST service from this checkout, install `.[server]`
+and run `python -m api.main`. Open `http://127.0.0.1:8900/docs` to try the
+API with `demo:school`. See the [README](README.md) for authenticated source
+configuration and the multilingual adapter.
