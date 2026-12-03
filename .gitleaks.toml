@@ -1,0 +1,17 @@
+title = "NQL"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Local tooling and build outputs are not product source"
+paths = [
+  '''(^|/)\.venv(/|$)''',
+  '''(^|/)\.venv-nql(/|$)''',
+  '''(^|/)dist(/|$)''',
+  '''(^|/)build(/|$)''',
+  '''(^|/)\.eggs(/|$)''',
+  '''(^|/).*\.egg-info(/|$)''',
+  '''(^|/)\.pytest_cache(/|$)''',
+  '''(^|/)\.engineering/reports(/|$)''',
+]

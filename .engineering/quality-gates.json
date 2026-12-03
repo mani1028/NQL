@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "profile": "service",
+  "owner": "mani1028",
+  "profile_rationale": "NQL is a Python NL2SQL library with an optional FastAPI demo; no shipped browser UI or multi-tenant SaaS control plane.",
+  "discovery": {
+    "markers": [
+      "pyproject.toml",
+      "requirements.txt"
+    ],
+    "discovered_scripts": {},
+    "notice": "Inspect script bodies and test/scanner configurations before approving commands."
+  },
+  "checks": [
+    {
+      "id": "lint",
+      "category": "lint",
+      "status": "configured",
+      "command": [
+        "bash",
+        "scripts/with_quality_env.sh",
+        "flake8",
+        "nql",
+        "api",
+        "evaluation",
+        "tests",
+        "--count",
+        "--select=E9,F63,F7,F82",
+        "--show-source",
+        "--statistics"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 600,
+      "stages": ["change", "release"],
+      "purpose": "Match GitHub Actions flake8 syntax/undefined-name gate.",
+      "reason": ""
+    },
+    {
+      "id": "static_analysis",
+      "category": "static_analysis",
+      "status": "configured",
+      "command": [
+        "bash",
+        "scripts/with_quality_env.sh",
+        "python",
+        "-m",
+        "compileall",
+        "-q",
+        "nql",
+        "api",
+        "evaluation",
+        "tests"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 600,
+      "stages": ["change", "release"],
+      "purpose": "Bytecode-compile primary packages to catch syntax errors.",
+      "reason": ""
+    },
+    {
+      "id": "tests",
+      "category": "tests",
+      "status": "configured",
+      "command": [
+        "bash",
+        "scripts/with_quality_env.sh",
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 600,
+      "stages": ["change", "release"],
+      "purpose": "Run the repository pytest suite used by CI.",
+      "reason": ""
+    },
+    {
+      "id": "secret_scan",
+      "category": "secret_scan",
+      "status": "configured",
+      "command": ["bash", "scripts/run_secret_scan.sh"],
+      "cwd": ".",
+      "timeout_seconds": 600,
+      "stages": ["change", "release"],
+      "purpose": "Scan the working tree for secrets with a PATH-safe gitleaks wrapper.",
+      "reason": ""
+    },
+    {
+      "id": "dependency_scan",
+      "category": "dependency_scan",
+      "status": "not_applicable",
+      "command": [],
+      "cwd": ".",
+      "timeout_seconds": 600,
+      "stages": ["change", "release"],
+      "purpose": "",
+      "reason": "No project-owned dependency vulnerability scanner (e.g. pip-audit) is adopted in CI yet; track separately before release claims."
+    },
+    {
+      "id": "security_scan",
+      "category": "security_scan",
+      "status": "not_applicable",
+      "command": [],
+      "cwd": ".",
+      "timeout_seconds": 600,
+      "stages": ["change", "release"],
+      "purpose": "",
+      "reason": "No project-owned SAST command (e.g. bandit) is configured in CI yet; track separately before release claims."
+    },
+    {
+      "id": "build",
+      "category": "build",
+      "status": "configured",
+      "command": [
+        "bash",
+        "scripts/with_quality_env.sh",
+        "python",
+        "setup.py",
+        "sdist",
+        "bdist_wheel"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 600,
+      "stages": ["change", "release"],
+      "purpose": "Build sdist/wheel the same way CI does.",
+      "reason": ""
+    },
+    {
+      "id": "authorization",
+      "category": "authorization",
+      "status": "configured",
+      "command": [
+        "bash",
+        "scripts/with_quality_env.sh",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_production_paths.py::test_tenant_schema_and_session_are_isolated",
+        "tests/test_production_paths.py::test_mounted_router_uses_authenticated_tenant",
+        "tests/test_production_paths.py::test_fastapi_demo_routes_and_configured_source"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 600,
+      "stages": ["change", "release"],
+      "purpose": "Regression-check API key, tenant isolation, and demo route auth boundaries.",
+      "reason": ""
+    },
+    {
+      "id": "contracts",
+      "category": "contracts",
+      "status": "configured",
+      "command": [
+        "bash",
+        "scripts/with_quality_env.sh",
+        "python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_formats_safety.py",
+        "tests/test_capabilities.py"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 600,
+      "stages": ["change", "release"],
+      "purpose": "Verify plan/SQL safety and capability contract tests.",
+      "reason": ""
+    },
+    {
+      "id": "database",
+      "category": "database",
+      "status": "not_applicable",
+      "command": [],
+      "cwd": ".",
+      "timeout_seconds": 600,
+      "stages": ["change", "release"],
+      "purpose": "",
+      "reason": "NQL does not own application schema migrations; it introspects caller databases at runtime."
+    },
+    {
+      "id": "workflow",
+      "category": "workflow",
+      "status": "not_applicable",
+      "command": [],
+      "cwd": ".",
+      "timeout_seconds": 600,
+      "stages": ["change", "release"],
+      "purpose": "",
+      "reason": "No durable multi-step business workflow state machine ships in this library."
+    }
+  ],
+  "review_file": ".engineering/review.json"
+}

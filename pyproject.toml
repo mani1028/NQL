@@ -55,3 +55,6 @@ namespaces = false
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
+# Editable installs only expose the `nql` package; tests also import
+# repo-local `api` and `evaluation` modules from the project root.
+pythonpath = ["."]
