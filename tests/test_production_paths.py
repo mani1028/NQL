@@ -340,14 +340,25 @@ def test_everyday_questions_return_expected_answers(nql, question, expected):
     assert values == expected
 
 
+def test_or_and_grouped_count_queries_return_expected_results(nql):
+    or_resp = nql.ask("Show students with marks over 90 or below 80")
+    assert not or_resp.error, or_resp.error
+    assert "OR" in or_resp.sql.upper()
+    assert {row["name"] for row in or_resp.rows} == {"Alice", "Bob", "Diana"}
+
+    grp_resp = nql.ask("Count students by school")
+    assert not grp_resp.error, grp_resp.error
+    assert "GROUP BY" in grp_resp.sql.upper()
+    counts = {row["name"]: list(row.values())[-1] for row in grp_resp.rows}
+    assert counts == {"Greenwood": 2, "Riverside": 2}
+
+
 @pytest.mark.parametrize(
     "question",
     [
-        "Show students with marks over 90 or below 80",
         "Show students with no grades above 90",
         "Show no students",
         "Show schools in Atlantis",
-        "Count students by school",
         "List students ordered by popularity",
     ],
 )

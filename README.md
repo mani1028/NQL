@@ -212,9 +212,7 @@ An application can replace `normalize` with a trusted local model adapter
 `(question: str) -> str`. The adapter supplies a normalized natural-language
 question. The engine handles schema resolution, plan validation, compilation and
 execution. NQL returns rows, errors, clarification and an optional plan trace
-for the calling application to use in its reply. The runtime wheel contains the
-SDK. Training code, data, and checkpoints remain available in the source
-checkout.
+for the calling application to use in its reply. The runtime wheel contains the deterministic SDK with zero bundled ML checkpoints or training data.
 
 ---
 
@@ -249,17 +247,37 @@ See [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) for honest validation
 
 ---
 
+## Supported Question Patterns
+
+NQL compiles structured English into schema-validated, parameterised `SELECT` queries:
+
+| Capability | Example Questions |
+|---|---|
+| **List & Projections** | `show students`, `show school names`, `director names` |
+| **Comparisons & Ranges** | `students with marks over 80`, `students with marks >= 85 and id < 3`, `orders between 100 and 500` |
+| **`OR` & `IN` Filters** | `students with marks over 90 or below 80`, `students in grade A or B`, `customers from India or USA`, `orders with status pending or shipped` |
+| **Negation & Anti-joins** | `orders with status not cancelled`, `students not in grade A or B`, `customers not from USA`, `students without attendance` |
+| **`GROUP BY` Aggregations** | `count students per school`, `average marks by grade`, `sum of order amount grouped by status`, `total amount per month` |
+| **`HAVING` Filters** | `schools with more than 5 students`, `categories with average price over 50`, `count students per school having count > 2` |
+| **Relative Dates** | `orders today`, `orders last month`, `orders this quarter`, `orders last quarter`, `orders last 7 days`, `orders in Q1 2025` |
+| **Sorting & Limits** | `top 10 schools`, `give me 2 students`, `list students ordered by marks descending` |
+| **Multi-table Joins** | `show directors with schools`, `female students in Greenwood` |
+
+When a question cannot be safely grounded to the connected schema, NQL refuses to guess and suggests close table/column matches.
+
+---
+
 ## Evaluation
 
 ```bash
-python -m evaluation.report                              # 5 corpora, 77 queries
+python -m evaluation.report --execute                    # 10 corpora, 1,175 queries
 python -m evaluation.report --corpus chinook --corpus school
-python -m evaluation.report --ci --min-accuracy 0.85     # CI regression gate
+python -m evaluation.report --execute --ci --min-accuracy 0.90  # CI regression gate
 ```
 
-Corpora: `evaluation/chinook`, `school`, `ecommerce`, `crm`, `hospital` (+ northwind/sakila/spider planned).
+Corpora: `accounting`, `chinook`, `crm`, `ecommerce`, `hospital`, `hrms`, `northwind`, `pagila`, `sakila`, `school` (Spider setup instructions in `evaluation/datasets/spider/`).
 
-**Measured (lexical backend): 93.5% on 77 queries across 5 schemas.** See [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md).
+**Measured (lexical backend, built-in corpus): 100.0% (1,175/1,175) across 10 schemas.** See [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) for scope and limitations.
 
 ---
 
@@ -267,8 +285,8 @@ Corpora: `evaluation/chinook`, `school`, `ecommerce`, `crm`, `hospital` (+ north
 
 ```bash
 pip install -e ".[dev]"
-pytest -q
-python -m evaluation.report --ci --min-accuracy 0.75
+pytest -q                                                # 108 offline tests
+python -m evaluation.report --execute --ci --min-accuracy 0.90
 ```
 
 The full suite runs **completely offline** (no model downloads).

@@ -12,6 +12,7 @@ class QueryIntent(str, Enum):
     SORT = "sort"
     LIMIT = "limit"
 
+
 class OutputMode(str, Enum):
     AUTO = "auto"
     TABLE = "table"
@@ -23,6 +24,7 @@ class OutputMode(str, Enum):
     RAW = "raw"
     EXPLAIN = "explain"
     CHART = "chart"
+
 
 class ColumnSchema(BaseModel):
     name: str
@@ -36,11 +38,13 @@ class ColumnSchema(BaseModel):
     min_value: Optional[Any] = None
     max_value: Optional[Any] = None
 
+
 class ForeignKeySchema(BaseModel):
     columns: List[str]
     referred_schema: Optional[str] = None
     referred_table: str
     referred_columns: List[str]
+
 
 class TableSchema(BaseModel):
     name: str
@@ -52,10 +56,12 @@ class TableSchema(BaseModel):
     unique_constraints: List[List[str]] = []
     row_count: Optional[int] = None
 
+
 class DatabaseSchema(BaseModel):
     tables: List[TableSchema]
     schema_name: str = "public"
     hash: Optional[str] = None
+
 
 class MatchResult(BaseModel):
     token: str
@@ -65,23 +71,43 @@ class MatchResult(BaseModel):
     type: str  # 'table', 'column', 'value'
     reason: Optional[str] = None
 
+
 class FilterCondition(BaseModel):
     column: str
     table: str
     operator: str
     value: Any
 
+
+class FilterGroup(BaseModel):
+    """A boolean group of filter conditions (e.g. OR across conditions)."""
+    logic: str = "OR"  # "OR" or "AND"
+    conditions: List[FilterCondition] = []
+
+
+class HavingCondition(BaseModel):
+    """A HAVING aggregate predicate on a grouped query."""
+    agg: str
+    table: str
+    column: str
+    operator: str
+    value: Any
+
+
 class QueryPlan(BaseModel):
     model_config = ConfigDict(extra='allow')
-    
+
     action: str = "SELECT"
     planning_error: Optional[str] = None
     count_keys: List[str] = []
-    select_columns: List[Dict[str, Any]] # {"table": "...", "column": "...", "agg": "...", "projected": bool}
+    select_columns: List[Dict[str, Any]]  # {"table": "...", "column": "...", "agg": "...", "projected": bool}
     tables: List[str]
-    joins: List[Dict[str, Any]] 
+    joins: List[Dict[str, Any]]
     filters: List[FilterCondition] = []
-    sort: Optional[Dict[str, Any]] = None 
+    filter_groups: List[FilterGroup] = []
+    group_by: List[Dict[str, str]] = []
+    having: List[HavingCondition] = []
+    sort: Optional[Dict[str, Any]] = None
     limit: Optional[int] = None
     confidence_score: float = 0.0
     ml_metadata: Optional[Dict[str, Any]] = None
@@ -97,6 +123,9 @@ class PlanTrace(BaseModel):
     primary_entity_confidence: float = 0.0
     projections: List[Dict[str, Any]] = []
     filters: List[Dict[str, Any]] = []
+    filter_groups: List[Dict[str, Any]] = []
+    group_by: List[Dict[str, str]] = []
+    having: List[Dict[str, Any]] = []
     joins: List[Dict[str, Any]] = []
     sort: Optional[Dict[str, Any]] = None
     limit: Optional[int] = None
@@ -126,6 +155,9 @@ class PlanTrace(BaseModel):
                  "operator": f.get("operator"), "value": f.get("value"), "score": 0.96}
                 for f in self.filters
             ],
+            "filter_groups": self.filter_groups,
+            "group_by": self.group_by,
+            "having": self.having,
             "joins": self.joins,
             "not_exists": self.not_exists,
             "aggregate": self.aggregate,
@@ -154,7 +186,14 @@ class PlanTrace(BaseModel):
         if self.filters:
             for f in self.filters:
                 lines.append(f"✓ Filter: {f.get('table')}.{f.get('column')} {f.get('operator')} {f.get('value')}")
-        else:
+        if self.filter_groups:
+            for g in self.filter_groups:
+                logic = g.get("logic", "OR")
+                parts = [f"{c.get('table')}.{c.get('column')} {c.get('operator')} {c.get('value')}"
+                         for c in g.get("conditions", [])]
+                sep = f" {logic} "
+                lines.append(f"✓ Filter group ({logic}): {sep.join(parts)}")
+        if not self.filters and not self.filter_groups:
             lines.append("✓ Filters: None")
         if self.not_exists:
             for ne in self.not_exists:
@@ -166,6 +205,12 @@ class PlanTrace(BaseModel):
             lines.append("✓ Joins: Not required")
         if self.aggregate:
             lines.append(f"✓ Aggregate: {self.aggregate}")
+        if self.group_by:
+            cols = ", ".join(f"{g.get('table')}.{g.get('column')}" for g in self.group_by)
+            lines.append(f"✓ Group by: {cols}")
+        if self.having:
+            for h in self.having:
+                lines.append(f"✓ Having: {h.get('agg')}({h.get('table')}.{h.get('column')}) {h.get('operator')} {h.get('value')}")
         if self.sort:
             lines.append(f"✓ Sort: {self.sort.get('column')} {self.sort.get('direction', 'ASC')}")
         if self.limit:
@@ -178,6 +223,7 @@ class PlanTrace(BaseModel):
             lines.append("✓ Generated SQL:")
             lines.append(self.generated_sql)
         return "\n".join(lines)
+
 
 class SessionContext(BaseModel):
     """Phase 3/4 RC2-V2: Structured Session Context for absolute multi-turn determinism."""
@@ -192,6 +238,7 @@ class SessionContext(BaseModel):
     last_sql: Optional[str] = None
     resolved_entities: List[Dict[str, Any]] = []
 
+
 class ChatResponse(BaseModel):
     sql: str
     rows: List[Dict[str, Any]]
@@ -201,10 +248,11 @@ class ChatResponse(BaseModel):
     clarification: Optional[Dict[str, Any]] = None
     explanation: Optional[str] = None
     plan_trace: Optional[Dict[str, Any]] = None
+    ml_metadata: Optional[Dict[str, Any]] = None
     session_id: Optional[str] = None
     matched_terms: List[MatchResult] = []
     execution_time_ms: float = 0.0
-    confidence_details: Optional[Dict[str, float]] = None 
+    confidence_details: Optional[Dict[str, float]] = None
     output_mode: OutputMode = OutputMode.AUTO
     formatted_answer: Optional[str] = None
-    data_shape: Optional[str] = None 
+    data_shape: Optional[str] = None

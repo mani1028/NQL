@@ -1,35 +1,49 @@
 import json
 import os
 from datetime import datetime, timezone
-from typing import Dict, Any, Optional
+from typing import Dict, Any, Optional, List
 
 
 class FeedbackManager:
-    """Manages user feedback and creates retraining datasets."""
-    def __init__(self, feedback_file: str = "nql/ml/data/feedback_v3.jsonl"):
-        self.feedback_file = feedback_file
-        os.makedirs(os.path.dirname(self.feedback_file), exist_ok=True)
+    """Persists user query feedback and corrections as JSONL."""
 
-    def record_feedback(self, question: str, predicted_plan: Dict[str, Any],
-                        user_correction: Optional[Dict[str, Any]] = None,
-                        rating: int = 1):
-        """
-        Saves user feedback to a JSONL file.
-        Rating: 1 for correct, 0 for incorrect.
-        user_correction: The corrected JSON plan if provided.
-        """
+    def __init__(self, feedback_file: str = "data/feedback_inbox.jsonl"):
+        self.feedback_file = feedback_file
+        dirname = os.path.dirname(self.feedback_file)
+        if dirname:
+            os.makedirs(dirname, exist_ok=True)
+
+    def record_feedback(
+        self,
+        question: str,
+        predicted_plan: Dict[str, Any],
+        user_correction: Optional[Dict[str, Any]] = None,
+        rating: int = 1,
+    ) -> Dict[str, Any]:
+        """Save a user feedback record to the JSONL log."""
         entry = {
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "question": question,
             "prediction": predicted_plan,
             "correction": user_correction,
-            "rating": rating
+            "rating": rating,
         }
-
-        with open(self.feedback_file, 'a') as f:
+        with open(self.feedback_file, "a", encoding="utf-8") as f:
             f.write(json.dumps(entry) + "\n")
+        return entry
+
+    def load_feedback(self) -> List[Dict[str, Any]]:
+        """Read all recorded feedback entries."""
+        if not os.path.exists(self.feedback_file):
+            return []
+        entries: List[Dict[str, Any]] = []
+        with open(self.feedback_file, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line:
+                    entries.append(json.loads(line))
+        return entries
 
     def export_retraining_set(self) -> str:
-        """Processes corrections into a format for MiniLM fine-tuning."""
-        # Implementation for converting JSONL to dataset.json format
+        """Return the feedback JSONL path for offline analysis or regression tests."""
         return self.feedback_file

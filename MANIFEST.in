@@ -1,6 +1,3 @@
-include nql/ml/models/planner_v2.pt
-include nql/ml/data/*.json
-include nql/ml/data/*.jsonl
 recursive-include nql/enterprise *.py
 recursive-include nql/plugins *.py
 include requirements.txt

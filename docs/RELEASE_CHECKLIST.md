@@ -6,7 +6,7 @@ This checklist reflects **honest, measured** release criteria — not marketing 
 
 | Claim | Status | Evidence |
 |---|---|---|
-| Core runs offline | ✅ Verified | 49 pytest tests + evaluation harness |
+| Core runs offline | ✅ Verified | 108 pytest tests + evaluation harness |
 | Lightweight core | ✅ Verified | tracemalloc ~0.3–0.5MB heap per corpus |
 | Pluggable backends | ✅ Verified | `nql/semantic/` + factory |
 | Multi-turn memory | ✅ Verified | `tests/test_multiturn.py` |
@@ -18,19 +18,24 @@ This checklist reflects **honest, measured** release criteria — not marketing 
 | Labeled queries | ✅ **1,175 queries** | 10 schemas |
 | **CI regression gate** | ✅ **New** | `--ci --min-accuracy 0.90` in GitHub Actions |
 
-### Measured accuracy (lexical backend, 2026-06-26)
+### Measured accuracy (lexical backend, built-in corpus)
 
 ```
-Corpora:   5
-Queries:   77
-Correct:   72
-Accuracy:  93.5%
+Corpora:   10
+Queries:   1,175
+Correct:   1,175
+Accuracy:  100.0%
 
-  chinook     91.3%  (21/23)
-  school      94.7%  (18/19)
-  ecommerce   83.3%  (10/12)
-  crm        100.0%  (11/11)
-  hospital   100.0%  (12/12)
+  accounting 100.0%  (123/123)
+  chinook    100.0%  (140/140)
+  crm        100.0%  (86/86)
+  ecommerce  100.0%  (70/70)
+  hospital   100.0%  (85/85)
+  hrms       100.0%  (124/124)
+  northwind  100.0%  (167/167)
+  pagila     100.0%  (107/107)
+  sakila     100.0%  (148/148)
+  school     100.0%  (125/125)
 ```
 
 Run yourself: `python -m evaluation.report`
@@ -42,13 +47,13 @@ Run yourself: `python -m evaluation.report`
 | **Broad accuracy** | ⚠️ Partial | 500–1000 labeled queries across 6+ schemas |
 | **Cross-DB dialects** | ⚠️ SQLite only in CI | PostgreSQL, MySQL, SQL Server integration tests |
 | **Public benchmark DBs** | ❌ Not run | Chinook, Northwind, Sakila, Spider subsets |
-| **Complex SQL** | ⚠️ Partial | Nested OR, HAVING, subqueries beyond NOT EXISTS |
+| **Complex SQL** | ✅ Improved | `GROUP BY`, `HAVING`, `OR`/`IN`, negation verified (`tests/test_planner_upgrades.py`); nested subqueries beyond `NOT EXISTS` still out of scope |
 | **Fresh venv install** | ⚠️ Manual | CI matrix: `pip install .`, `[semantic]`, `[onnx]` |
 | **Packaged examples** | ⚠️ Partial | Example apps for each extra |
 
 ## Accuracy — honest numbers
 
-### Unit/integration tests: **47/47 pass** (offline, SQLite)
+### Unit/integration tests: **108/108 pass** (offline, SQLite)
 
 Covers: list, count, filter, projection, join, multi-turn, clarification, CSV/MD,
 validator, plugins, explain trace, acceptance queries.
@@ -147,16 +152,3 @@ API fields: `response.explanation` (text), `response.plan_trace` (JSON, with `ex
 5. Publish backend comparison table with measured accuracy/RAM per tier
 
 ## Scoring (honest, post-validation)
-
-| Area | Score | Notes |
-|---|---|---|
-| Architecture | 9.5/10 | Tiered backends, clean separation |
-| Offline design | 10/10 | Verified, no downloads |
-| Extensibility | 9/10 | Plugins + backends wired |
-| SQL safety | 9/10 | SELECT-only; edge cases remain |
-| Packaging | 9/10 | Extras defined; CI install matrix pending |
-| Performance design | 9/10 | Measured on small schemas |
-| Proven accuracy | **7.5/10** | Good on tested sets; broad eval missing |
-| Cross-schema validation | **6.5/10** | 2 synthetic schemas only |
-
-**Overall: ~88/100** — strong architecture, not yet proven at scale.

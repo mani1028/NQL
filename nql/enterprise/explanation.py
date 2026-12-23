@@ -39,6 +39,20 @@ class QueryExplainer:
             {"table": f.table, "column": f.column, "operator": f.operator, "value": f.value}
             for f in plan.filters
         ]
+        filter_groups = [
+            {
+                "logic": g.logic,
+                "conditions": [
+                    {"table": c.table, "column": c.column, "operator": c.operator, "value": c.value}
+                    for c in g.conditions
+                ],
+            }
+            for g in (getattr(plan, "filter_groups", None) or [])
+        ]
+        having = [
+            {"agg": h.agg, "table": h.table, "column": h.column, "operator": h.operator, "value": h.value}
+            for h in (getattr(plan, "having", None) or [])
+        ]
 
         agg = None
         for sc in plan.select_columns:
@@ -55,6 +69,9 @@ class QueryExplainer:
             primary_entity_confidence=round(primary_conf, 2),
             projections=projections,
             filters=filters,
+            filter_groups=filter_groups,
+            group_by=getattr(plan, "group_by", []) or [],
+            having=having,
             joins=plan.joins or [],
             sort=plan.sort,
             limit=plan.limit,

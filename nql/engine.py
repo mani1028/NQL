@@ -1,7 +1,9 @@
 from .scanner import SchemaScanner
 from .matcher import SemanticMatcher
 from .graph import RelationshipGraph
-from .ml_planner import MLPlanner
+from .rule_planner import RulePlanner
+from .text_utils import singularize, word_forms
+import difflib
 from .builder import SQLBuilder
 from .executor import QueryExecutor
 from .models import ChatResponse, OutputMode, SessionContext
@@ -125,7 +127,7 @@ class ERPBot:
             if self.config.enable_embeddings:
                 embeddings.index_schema(matcher.elements)
 
-            planner = MLPlanner(graph)
+            planner = RulePlanner(graph)
             if self.config.enable_embeddings:
                 planner.embeddings_engine = embeddings
             planner.data_profile = profile_data
@@ -207,12 +209,14 @@ class ERPBot:
                 )
 
         if not matches and not ctx.last_table:
-            return ChatResponse(sql="", rows=[], confidence=0.0, columns=[], error="No relevant entities found.", session_id=session_id)
+            hint = self._build_suggestion_hint(working_q, inst["schema"])
+            return ChatResponse(sql="", rows=[], confidence=0.0, columns=[], error=f"No relevant entities found.{hint}", session_id=session_id)
 
         if not ctx.last_table and not self._has_schema_grounding(working_q, matches, inst["schema"]):
+            hint = self._build_suggestion_hint(working_q, inst["schema"])
             return ChatResponse(
                 sql="", rows=[], confidence=0.0, columns=[],
-                error="I couldn't relate your question to the connected database.",
+                error=f"I couldn't relate your question to the connected database.{hint}",
                 session_id=session_id,
             )
         
@@ -363,7 +367,7 @@ class ERPBot:
         """Require explicit schema linkage — blocks spurious fuzzy-only matches."""
         q = question.lower()
         for t in schema.tables:
-            for name in (t.name.lower(), t.name.rstrip("s").lower()):
+            for name in word_forms(t.name):
                 if re.search(r"\b" + re.escape(name) + r"\b", q):
                     return True
         strong = [m for m in matches if m.score >= 110.0 and m.type in ("table", "column")]
@@ -378,29 +382,71 @@ class ERPBot:
         return bool(matches)
 
     @staticmethod
+    def _build_suggestion_hint(question: str, schema) -> str:
+        """Return a concise Did-you-mean / available-tables hint for refused queries."""
+        table_names = [t.name for t in schema.tables]
+        if not table_names:
+            return ""
+        vocab = list(dict.fromkeys(
+            table_names + [c.name for t in schema.tables for c in t.columns]
+        ))
+        stop = {"show", "list", "get", "all", "the", "for", "with", "from", "where", "count", "how", "many", "what"}
+        words = [w for w in re.findall(r"\b[a-zA-Z_]{3,}\b", question.lower()) if w not in stop]
+        suggestions = []
+        for w in words:
+            for match in difflib.get_close_matches(w, vocab, n=2, cutoff=0.65):
+                if match not in suggestions:
+                    suggestions.append(match)
+        parts = []
+        if suggestions:
+            parts.append(f"Did you mean: {', '.join(suggestions[:3])}?")
+        sample_tables = ", ".join(table_names[:5])
+        parts.append(f"Available tables: {sample_tables}.")
+        parts.append(
+            f"Try patterns like 'show {table_names[0]}', "
+            f"'count {table_names[0]} per <group>', or '{table_names[0]} with <column> > <value>'."
+        )
+        return " " + " ".join(parts)
+
+    @staticmethod
     def _token_coverage(question: str, plan, strong_words=None) -> float:
         """Fraction of meaningful query tokens that were resolved into the plan
         (columns/filters/tables) or covered by a strong match. Drives honest
         confidence: unmatched tokens lower the score instead of inflating it."""
         stop = {"show", "list", "get", "all", "the", "a", "an", "of", "for", "to",
-                "me", "please", "give", "with", "and", "or", "in", "on", "by",
+                "me", "please", "give", "with", "and", "or", "not", "no", "except",
+                "in", "on", "by", "per", "each", "group", "grouped", "having",
                 "from", "where", "only", "just", "display", "count", "how", "many",
-                "what", "is", "are", "like", "today", "that", "which", "who"}
+                "what", "is", "are", "like", "today", "that", "which", "who",
+                "over", "under", "above", "below", "more", "less", "than", "at", "least", "most"}
         tokens = [t for t in re.findall(r"\b\w+\b", question.lower()) if t not in stop and len(t) > 1]
         if not tokens:
             return 1.0
         resolved = set(strong_words or set())
         for t in plan.tables:
             resolved.update(re.findall(r"\b\w+\b", t.lower()))
+            resolved.add(singularize(t))
         for sc in plan.select_columns:
             if sc.get("column") and sc["column"] != "*":
                 resolved.update(re.findall(r"\b\w+\b", sc["column"].lower()))
+                resolved.add(singularize(sc["column"]))
         for f in plan.filters:
             resolved.update(re.findall(r"\b\w+\b", str(f.value).lower()))
             resolved.update(re.findall(r"\b\w+\b", f.column.lower()))
+        for g in (getattr(plan, "filter_groups", None) or []):
+            for f in g.conditions:
+                resolved.update(re.findall(r"\b\w+\b", str(f.value).lower()))
+                resolved.update(re.findall(r"\b\w+\b", f.column.lower()))
+        for grp in (getattr(plan, "group_by", None) or []):
+            resolved.update(re.findall(r"\b\w+\b", grp.get("column", "").lower()))
+            resolved.update(re.findall(r"\b\w+\b", grp.get("table", "").lower()))
+        for h in (getattr(plan, "having", None) or []):
+            resolved.update(re.findall(r"\b\w+\b", str(h.value).lower()))
+            resolved.update(re.findall(r"\b\w+\b", h.column.lower()))
         hit = 0
         for t in tokens:
-            if t in resolved or t.rstrip("s") in resolved or any(t in r or r in t for r in resolved):
+            ts = singularize(t)
+            if t in resolved or ts in resolved or any(t in r or r in t or ts in r for r in resolved):
                 hit += 1
         return hit / len(tokens)
 
